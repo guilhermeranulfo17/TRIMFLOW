@@ -146,21 +146,21 @@ begin
       valor_hora_extra_centavos, ordem, preco_confirmado_em)
     values (va, 'Clássico', 'Jantar completo',
       'Entrada, dois pratos principais, sobremesa e bebidas não alcoólicas.', true, 'por_pessoa',
-      12300, 50, 320, 300, 120000, 0, now() - interval '60 days')
+      12300, 10, 320, 300, 120000, 0, now() - interval '60 days')
     returning id into p_classico;
   insert into public.pacotes (empresa_id, nome, subtitulo, descricao, destaque, modelo_preco,
       preco_pessoa_centavos, min_convidados, max_convidados, duracao_inclusa_min,
       valor_hora_extra_centavos, ordem, preco_confirmado_em)
     values (va, 'Especial', 'Coquetel e jantar',
       'Coquetel de recepção, jantar, mesa de frutas e bebidas não alcoólicas.', false, 'por_pessoa',
-      16500, 50, 320, 300, 150000, 1, now() - interval '60 days')
+      16500, 10, 320, 300, 150000, 1, now() - interval '60 days')
     returning id into p_especial;
   insert into public.pacotes (empresa_id, nome, subtitulo, descricao, destaque, modelo_preco,
       preco_pessoa_centavos, min_convidados, max_convidados, duracao_inclusa_min,
       valor_hora_extra_centavos, ordem, preco_confirmado_em)
     values (va, 'Gala', 'Jantar empratado',
       'Coquetel volante, jantar empratado, mesa de doces finos e ilha de café.', false, 'por_pessoa',
-      23000, 50, 320, 300, 200000, 2, now() - interval '60 days')
+      23000, 10, 320, 300, 200000, 2, now() - interval '60 days')
     returning id into p_gala;
 
   insert into public.secoes_cardapio (empresa_id, pacote_id, nome, itens, ordem) values
@@ -448,7 +448,9 @@ begin
   insert into public.avisos (empresa_id, usuario_id, tipo, lead_id, chave, criado_em, agendado_para, dados)
   values (va, dono, 'pre_reserva_pedida', v_lead, 'local:aviso:pre:' || v_lead,
     now() - interval '2 hours', now() - interval '2 hours',
-    jsonb_build_object('lead_nome', 'Família Silva', 'data', '2026-12-20'));
+    jsonb_build_object('lead_nome', 'Família Silva', 'data', '2026-12-20', 'tipo_evento', 'Bodas',
+      'turno', 'Noite', 'convidados', 90, 'total_centavos', 90 * 12300,
+      'expira_em', now() + interval '46 hours'));
 
   -- Agro Sul · Confraternização · 200 · 12/12 · Reservado (Helena)
   v_numero := v_numero + 1;
