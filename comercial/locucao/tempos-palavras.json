@@ -1,351 +1,336 @@
 {
- "fonte": "ElevenLabs eleven_multilingual_v2, voz Renan Matheus (cCd5pjwRv69hyjEKrf0o), stability 0.45, similarity 0.8, style 0.25, speed 1.0, speaker boost; tempos devolvidos pela própria geração (segundos)",
- "palavras": [
-  {
-   "texto": "Orçamentos",
-   "inicio": 0,
-   "fim": 0.511
-  },
-  {
-   "texto": "aqui.",
-   "inicio": 0.557,
-   "fim": 1.01
-  },
-  {
-   "texto": "Agenda",
-   "inicio": 1.335,
-   "fim": 1.73
-  },
-  {
-   "texto": "ali.",
-   "inicio": 1.753,
-   "fim": 2.171
-  },
-  {
-   "texto": "Tudo",
-   "inicio": 2.496,
-   "fim": 2.728
-  },
-  {
-   "texto": "espalhado.",
-   "inicio": 2.752,
-   "fim": 3.46
-  },
-  {
-   "texto": "E",
-   "inicio": 3.704,
-   "fim": 3.796
-  },
-  {
-   "texto": "se",
-   "inicio": 3.866,
-   "fim": 3.947
-  },
-  {
-   "texto": "tudo",
-   "inicio": 4.005,
-   "fim": 4.191
-  },
-  {
-   "texto": "ficasse",
-   "inicio": 4.238,
-   "fim": 4.563
-  },
-  {
-   "texto": "junto?",
-   "inicio": 4.621,
-   "fim": 5.05
-  },
-  {
-   "texto": "Receba",
-   "inicio": 6.351,
-   "fim": 6.687
-  },
-  {
-   "texto": "orçamentos",
-   "inicio": 6.722,
-   "fim": 7.152
-  },
-  {
-   "texto": "prontos,",
-   "inicio": 7.233,
-   "fim": 7.755
-  },
-  {
-   "texto": "organize",
-   "inicio": 7.93,
-   "fim": 8.417
-  },
-  {
-   "texto": "cada",
-   "inicio": 8.475,
-   "fim": 8.707
-  },
-  {
-   "texto": "evento",
-   "inicio": 8.742,
-   "fim": 9.102
-  },
-  {
-   "texto": "e",
-   "inicio": 9.137,
-   "fim": 9.16
-  },
-  {
-   "texto": "acompanhe",
-   "inicio": 9.195,
-   "fim": 9.648
-  },
-  {
-   "texto": "tudo",
-   "inicio": 9.706,
-   "fim": 9.985
-  },
-  {
-   "texto": "com",
-   "inicio": 10.031,
-   "fim": 10.136
-  },
-  {
-   "texto": "a",
-   "inicio": 10.194,
-   "fim": 10.217
-  },
-  {
-   "texto": "sua",
-   "inicio": 10.252,
-   "fim": 10.414
-  },
-  {
-   "texto": "equipe.",
-   "inicio": 10.437,
-   "fim": 11.006
-  },
-  {
-   "texto": "Venda.",
-   "inicio": 11.447,
-   "fim": 11.993
-  },
-  {
-   "texto": "Organize.",
-   "inicio": 12.202,
-   "fim": 12.992
-  },
-  {
-   "texto": "Faça",
-   "inicio": 13.084,
-   "fim": 13.41
-  },
-  {
-   "texto": "a",
-   "inicio": 13.456,
-   "fim": 13.479
-  },
-  {
-   "texto": "festa.",
-   "inicio": 13.56,
-   "fim": 14.129
-  },
-  {
-   "texto": "Toda",
-   "inicio": 14.338,
-   "fim": 14.64
-  },
-  {
-   "texto": "a",
-   "inicio": 14.663,
-   "fim": 14.698
-  },
-  {
-   "texto": "equipe",
-   "inicio": 14.779,
-   "fim": 15.139
-  },
-  {
-   "texto": "na",
-   "inicio": 15.174,
-   "fim": 15.244
-  },
-  {
-   "texto": "mesma",
-   "inicio": 15.302,
-   "fim": 15.557
-  },
-  {
-   "texto": "tela.",
-   "inicio": 15.604,
-   "fim": 15.975
-  },
-  {
-   "texto": "Um",
-   "inicio": 16.091,
-   "fim": 16.231
-  },
-  {
-   "texto": "só",
-   "inicio": 16.277,
-   "fim": 16.37
-  },
-  {
-   "texto": "lugar.",
-   "inicio": 16.416,
-   "fim": 16.834
-  },
-  {
-   "texto": "Todo",
-   "inicio": 17.113,
-   "fim": 17.392
-  },
-  {
-   "texto": "o",
-   "inicio": 17.415,
-   "fim": 17.438
-  },
-  {
-   "texto": "seu",
-   "inicio": 17.496,
-   "fim": 17.612
-  },
-  {
-   "texto": "buffet.",
-   "inicio": 17.647,
-   "fim": 18.204
-  },
-  {
-   "texto": "Orquestra.",
-   "naTela": "Orkestra.",
-   "inicio": 18.413,
-   "fim": 19.156
-  },
-  {
-   "texto": "Comece",
-   "inicio": 19.4,
-   "fim": 19.807
-  },
-  {
-   "texto": "grátis.",
-   "inicio": 19.853,
-   "fim": 20.573
-  }
- ],
- "frases": [
-  {
-   "texto": "Orçamentos aqui.",
-   "inicio": 0,
-   "fim": 1.01
-  },
-  {
-   "texto": "Agenda ali.",
-   "inicio": 1.335,
-   "fim": 2.171
-  },
-  {
-   "texto": "Tudo espalhado.",
-   "inicio": 2.496,
-   "fim": 3.46
-  },
-  {
-   "texto": "E se tudo ficasse junto?",
-   "inicio": 3.704,
-   "fim": 5.05
-  },
-  {
-   "texto": "Receba orçamentos prontos, organize cada evento e acompanhe tudo com a sua equipe.",
-   "inicio": 6.351,
-   "fim": 11.006
-  },
-  {
-   "texto": "Venda.",
-   "inicio": 11.447,
-   "fim": 11.993
-  },
-  {
-   "texto": "Organize.",
-   "inicio": 12.202,
-   "fim": 12.992
-  },
-  {
-   "texto": "Faça a festa.",
-   "inicio": 13.084,
-   "fim": 14.129
-  },
-  {
-   "texto": "Toda a equipe na mesma tela.",
-   "inicio": 14.338,
-   "fim": 15.975
-  },
-  {
-   "texto": "Um só lugar.",
-   "inicio": 16.091,
-   "fim": 16.834
-  },
-  {
-   "texto": "Todo o seu buffet.",
-   "inicio": 17.113,
-   "fim": 18.204
-  },
-  {
-   "texto": "Orkestra.",
-   "inicio": 18.413,
-   "fim": 19.156
-  },
-  {
-   "texto": "Comece grátis.",
-   "inicio": 19.4,
-   "fim": 20.573
-  }
- ],
- "linhas": [
-  {
-   "arquivo": "linha-01.wav",
-   "texto": "Orçamentos aqui. Agenda ali. Tudo espalhado.",
-   "inicio": 0,
-   "fim": 3.46,
-   "corte": [
-    0,
-    3.582
-   ]
-  },
-  {
-   "arquivo": "linha-02.wav",
-   "texto": "E se tudo ficasse junto?",
-   "inicio": 3.704,
-   "fim": 5.05,
-   "corte": [
-    3.584,
-    5.3
-   ]
-  },
-  {
-   "arquivo": "linha-03.wav",
-   "texto": "Receba orçamentos prontos, organize cada evento e acompanhe tudo com a sua equipe.",
-   "inicio": 6.351,
-   "fim": 11.006,
-   "corte": [
-    6.231,
-    11.226
-   ]
-  },
-  {
-   "arquivo": "linha-04.wav",
-   "texto": "Venda. Organize. Faça a festa. Toda a equipe na mesma tela.",
-   "inicio": 11.447,
-   "fim": 15.975,
-   "corte": [
-    11.327,
-    16.033
-   ]
-  },
-  {
-   "arquivo": "linha-05.wav",
-   "texto": "Um só lugar. Todo o seu buffet. Orkestra. Comece grátis.",
-   "inicio": 16.091,
-   "fim": 20.573,
-   "corte": [
-    16.033,
-    20.61
-   ]
-  }
- ],
- "ganho_db": 17
+  "fonte": "ElevenLabs eleven_multilingual_v2, voz Renan Matheus (cCd5pjwRv69hyjEKrf0o), stability 0.45, similarity 0.8, style 0.25, speed 1.0, speaker boost; tempos devolvidos pela própria geração (segundos)",
+  "palavras": [
+    {
+      "texto": "Orçamentos",
+      "inicio": 0,
+      "fim": 0.511
+    },
+    {
+      "texto": "aqui.",
+      "inicio": 0.557,
+      "fim": 1.01
+    },
+    {
+      "texto": "Agenda",
+      "inicio": 1.335,
+      "fim": 1.73
+    },
+    {
+      "texto": "ali.",
+      "inicio": 1.753,
+      "fim": 2.171
+    },
+    {
+      "texto": "Tudo",
+      "inicio": 2.496,
+      "fim": 2.728
+    },
+    {
+      "texto": "espalhado.",
+      "inicio": 2.752,
+      "fim": 3.46
+    },
+    {
+      "texto": "E",
+      "inicio": 3.704,
+      "fim": 3.796
+    },
+    {
+      "texto": "se",
+      "inicio": 3.866,
+      "fim": 3.947
+    },
+    {
+      "texto": "tudo",
+      "inicio": 4.005,
+      "fim": 4.191
+    },
+    {
+      "texto": "ficasse",
+      "inicio": 4.238,
+      "fim": 4.563
+    },
+    {
+      "texto": "junto?",
+      "inicio": 4.621,
+      "fim": 5.05
+    },
+    {
+      "texto": "Receba",
+      "inicio": 6.351,
+      "fim": 6.687
+    },
+    {
+      "texto": "orçamentos",
+      "inicio": 6.722,
+      "fim": 7.152
+    },
+    {
+      "texto": "prontos,",
+      "inicio": 7.233,
+      "fim": 7.755
+    },
+    {
+      "texto": "organize",
+      "inicio": 7.93,
+      "fim": 8.417
+    },
+    {
+      "texto": "cada",
+      "inicio": 8.475,
+      "fim": 8.707
+    },
+    {
+      "texto": "evento",
+      "inicio": 8.742,
+      "fim": 9.102
+    },
+    {
+      "texto": "e",
+      "inicio": 9.137,
+      "fim": 9.16
+    },
+    {
+      "texto": "acompanhe",
+      "inicio": 9.195,
+      "fim": 9.648
+    },
+    {
+      "texto": "tudo",
+      "inicio": 9.706,
+      "fim": 9.985
+    },
+    {
+      "texto": "com",
+      "inicio": 10.031,
+      "fim": 10.136
+    },
+    {
+      "texto": "a",
+      "inicio": 10.194,
+      "fim": 10.217
+    },
+    {
+      "texto": "sua",
+      "inicio": 10.252,
+      "fim": 10.414
+    },
+    {
+      "texto": "equipe.",
+      "inicio": 10.437,
+      "fim": 11.006
+    },
+    {
+      "texto": "Venda.",
+      "inicio": 11.447,
+      "fim": 11.993
+    },
+    {
+      "texto": "Organize.",
+      "inicio": 12.202,
+      "fim": 12.992
+    },
+    {
+      "texto": "Faça",
+      "inicio": 13.084,
+      "fim": 13.41
+    },
+    {
+      "texto": "a",
+      "inicio": 13.456,
+      "fim": 13.479
+    },
+    {
+      "texto": "festa.",
+      "inicio": 13.56,
+      "fim": 14.129
+    },
+    {
+      "texto": "Toda",
+      "inicio": 14.338,
+      "fim": 14.64
+    },
+    {
+      "texto": "a",
+      "inicio": 14.663,
+      "fim": 14.698
+    },
+    {
+      "texto": "equipe",
+      "inicio": 14.779,
+      "fim": 15.139
+    },
+    {
+      "texto": "na",
+      "inicio": 15.174,
+      "fim": 15.244
+    },
+    {
+      "texto": "mesma",
+      "inicio": 15.302,
+      "fim": 15.557
+    },
+    {
+      "texto": "tela.",
+      "inicio": 15.604,
+      "fim": 15.975
+    },
+    {
+      "texto": "Um",
+      "inicio": 16.091,
+      "fim": 16.231
+    },
+    {
+      "texto": "só",
+      "inicio": 16.277,
+      "fim": 16.37
+    },
+    {
+      "texto": "lugar.",
+      "inicio": 16.416,
+      "fim": 16.834
+    },
+    {
+      "texto": "Todo",
+      "inicio": 17.113,
+      "fim": 17.392
+    },
+    {
+      "texto": "o",
+      "inicio": 17.415,
+      "fim": 17.438
+    },
+    {
+      "texto": "seu",
+      "inicio": 17.496,
+      "fim": 17.612
+    },
+    {
+      "texto": "buffet.",
+      "inicio": 17.647,
+      "fim": 18.204
+    },
+    {
+      "texto": "Orquestra.",
+      "naTela": "Orkestra.",
+      "inicio": 18.413,
+      "fim": 19.156
+    },
+    {
+      "texto": "Comece",
+      "inicio": 19.4,
+      "fim": 19.807
+    },
+    {
+      "texto": "grátis.",
+      "inicio": 19.853,
+      "fim": 20.573
+    }
+  ],
+  "frases": [
+    {
+      "texto": "Orçamentos aqui.",
+      "inicio": 0,
+      "fim": 1.01
+    },
+    {
+      "texto": "Agenda ali.",
+      "inicio": 1.335,
+      "fim": 2.171
+    },
+    {
+      "texto": "Tudo espalhado.",
+      "inicio": 2.496,
+      "fim": 3.46
+    },
+    {
+      "texto": "E se tudo ficasse junto?",
+      "inicio": 3.704,
+      "fim": 5.05
+    },
+    {
+      "texto": "Receba orçamentos prontos, organize cada evento e acompanhe tudo com a sua equipe.",
+      "inicio": 6.351,
+      "fim": 11.006
+    },
+    {
+      "texto": "Venda.",
+      "inicio": 11.447,
+      "fim": 11.993
+    },
+    {
+      "texto": "Organize.",
+      "inicio": 12.202,
+      "fim": 12.992
+    },
+    {
+      "texto": "Faça a festa.",
+      "inicio": 13.084,
+      "fim": 14.129
+    },
+    {
+      "texto": "Toda a equipe na mesma tela.",
+      "inicio": 14.338,
+      "fim": 15.975
+    },
+    {
+      "texto": "Um só lugar.",
+      "inicio": 16.091,
+      "fim": 16.834
+    },
+    {
+      "texto": "Todo o seu buffet.",
+      "inicio": 17.113,
+      "fim": 18.204
+    },
+    {
+      "texto": "Orkestra.",
+      "inicio": 18.413,
+      "fim": 19.156
+    },
+    {
+      "texto": "Comece grátis.",
+      "inicio": 19.4,
+      "fim": 20.573
+    }
+  ],
+  "linhas": [
+    {
+      "arquivo": "linha-01.wav",
+      "texto": "Orçamentos aqui. Agenda ali. Tudo espalhado.",
+      "inicio": 0,
+      "fim": 3.46,
+      "corte": [0, 3.582]
+    },
+    {
+      "arquivo": "linha-02.wav",
+      "texto": "E se tudo ficasse junto?",
+      "inicio": 3.704,
+      "fim": 5.05,
+      "corte": [3.584, 5.3]
+    },
+    {
+      "arquivo": "linha-03.wav",
+      "texto": "Receba orçamentos prontos, organize cada evento e acompanhe tudo com a sua equipe.",
+      "inicio": 6.351,
+      "fim": 11.006,
+      "corte": [6.231, 11.226]
+    },
+    {
+      "arquivo": "linha-04.wav",
+      "texto": "Venda. Organize. Faça a festa. Toda a equipe na mesma tela.",
+      "inicio": 11.447,
+      "fim": 15.975,
+      "corte": [11.327, 16.033]
+    },
+    {
+      "arquivo": "linha-05.wav",
+      "texto": "Um só lugar. Todo o seu buffet. Orkestra. Comece grátis.",
+      "inicio": 16.091,
+      "fim": 20.573,
+      "corte": [16.033, 20.61]
+    }
+  ],
+  "ganho_db": 17
 }

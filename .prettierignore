@@ -7,3 +7,6 @@ supabase/.temp
 supabase/.branches
 *.zip
 .claude/skills
+comercial/video/public
+comercial/video/saida
+comercial/video/package-lock.json

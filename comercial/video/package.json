@@ -1,0 +1,28 @@
+{
+  "name": "orkestra-comercial-16x9",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "estudio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Comercial saida/orkestra_comercial_16x9_sem_audio.mp4 --props='{\"comAudio\":false}' --muted",
+    "quadro": "remotion still src/index.ts Comercial",
+    "preparar": "bash scripts/preparar.sh",
+    "audio": "bash scripts/audio.sh",
+    "juntar": "bash scripts/juntar.sh",
+    "quadros": "node scripts/quadros.mjs"
+  },
+  "dependencies": {
+    "@fontsource/instrument-serif": "^5.3.0",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/motion-blur": "^4.0.548",
+    "@remotion/three": "^4.0.548",
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548",
+    "three": "^0.171.0",
+    "typescript": "^7.0.2"
+  }
+}

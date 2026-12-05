@@ -5,7 +5,9 @@ import { chromium } from '@playwright/test';
 const BASE = 'http://localhost:3000';
 const SAIDA = process.argv[2] ?? '.';
 
-const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+const browser = await chromium.launch(
+  process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {},
+);
 
 async function contexto() {
   const ctx = await browser.newContext({

@@ -56,7 +56,12 @@ async function caixa(loc) {
     if ((await loc.count()) === 0 || !(await l.isVisible())) return null;
     const b = await l.boundingBox();
     if (!b || b.width === 0) return null;
-    return { x: +b.x.toFixed(1), y: +b.y.toFixed(1), w: +b.width.toFixed(1), h: +b.height.toFixed(1) };
+    return {
+      x: +b.x.toFixed(1),
+      y: +b.y.toFixed(1),
+      w: +b.width.toFixed(1),
+      h: +b.height.toFixed(1),
+    };
   } catch {
     return null;
   }
@@ -70,7 +75,11 @@ async function caret(loc) {
       const c = document.createElement('canvas').getContext('2d');
       c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
       const r = el.getBoundingClientRect();
-      const x = r.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth) + c.measureText(el.value).width;
+      const x =
+        r.left +
+        parseFloat(cs.paddingLeft) +
+        parseFloat(cs.borderLeftWidth) +
+        c.measureText(el.value).width;
       return { x: +x.toFixed(1), y: +(r.top + r.height / 2).toFixed(1) };
     });
   } catch {
@@ -132,15 +141,30 @@ let dig = 0;
 for (const ch of '31900001919') {
   await page.keyboard.type(ch);
   dig++;
-  await cap(page, 'A', `whatsapp-${String(dig).padStart(2, '0')}`, { caret: whats, alvos: { campoWhatsApp: whats } }, { espera: 120 });
+  await cap(
+    page,
+    'A',
+    `whatsapp-${String(dig).padStart(2, '0')}`,
+    { caret: whats, alvos: { campoWhatsApp: whats } },
+    { espera: 120 },
+  );
 }
 await nome.click();
-await cap(page, 'A', 'whatsapp-preenchido-foco-no-nome', { caret: nome, alvos: { campoWhatsApp: whats } });
+await cap(page, 'A', 'whatsapp-preenchido-foco-no-nome', {
+  caret: nome,
+  alvos: { campoWhatsApp: whats },
+});
 let digitado = '';
 for (const ch of 'Ana Souza') {
   await page.keyboard.type(ch);
   digitado += ch;
-  await cap(page, 'A', `nome-${digitado.replace(/ /g, '_')}`, { caret: nome, alvos: { campoWhatsApp: whats } }, { espera: 120 });
+  await cap(
+    page,
+    'A',
+    `nome-${digitado.replace(/ /g, '_')}`,
+    { caret: nome, alvos: { campoWhatsApp: whats } },
+    { espera: 120 },
+  );
 }
 
 const casamento = page.getByRole('radio', { name: 'Casamento', exact: true });
@@ -182,9 +206,23 @@ await cap(page, 'A', 'salvar-hover');
 await salvar.click();
 await page.getByText(/Orçamento nº \d+ salvo/).waitFor({ timeout: 30000 });
 await page.evaluate(() => window.scrollTo(0, 0));
-await cap(page, 'A', 'orcamento-salvo', { alvos: { confirmacao: page.getByText(/Orçamento nº \d+ salvo/) } }, { espera: 800 });
-const href = await page.locator('a[href*="/b/villa-aurora/proposta/"]').first().getAttribute('href').catch(() => null);
-const textoLink = href ?? (await page.locator('body').innerText()).match(/\/b\/villa-aurora\/proposta\/[A-Za-z0-9_-]+/)?.[0];
+await cap(
+  page,
+  'A',
+  'orcamento-salvo',
+  { alvos: { confirmacao: page.getByText(/Orçamento nº \d+ salvo/) } },
+  { espera: 800 },
+);
+const href = await page
+  .locator('a[href*="/b/villa-aurora/proposta/"]')
+  .first()
+  .getAttribute('href')
+  .catch(() => null);
+const textoLink =
+  href ??
+  (await page.locator('body').innerText()).match(
+    /\/b\/villa-aurora\/proposta\/[A-Za-z0-9_-]+/,
+  )?.[0];
 const token = textoLink?.split('/proposta/')[1]?.split(/[/?#]/)[0];
 if (!token) throw new Error('token da proposta não encontrado');
 fs.writeFileSync(path.join(SAIDA, 'token.txt'), token);
@@ -209,13 +247,25 @@ await cap(cel, 'D', 'proposta-celular-meio', {}, { espera: 500, semPadrao: true 
 const visitar = cel.getByRole('button', { name: 'Quero visitar o espaço' });
 if (await visitar.count()) {
   await aoCentro(visitar);
-  await cap(cel, 'D', 'proposta-celular-acoes', { alvos: { visitar } }, { espera: 400, semPadrao: true });
+  await cap(
+    cel,
+    'D',
+    'proposta-celular-acoes',
+    { alvos: { visitar } },
+    { espera: 400, semPadrao: true },
+  );
   await visitar.click();
   await cel.getByLabel('Data preferida').fill(VISITA);
   await cel.getByText('Noite', { exact: true }).click();
   const pedir = cel.getByRole('button', { name: 'Pedir visita' });
   await aoCentro(pedir);
-  await cap(cel, 'D', 'proposta-celular-pedir-visita', { alvos: { pedir } }, { espera: 400, semPadrao: true });
+  await cap(
+    cel,
+    'D',
+    'proposta-celular-pedir-visita',
+    { alvos: { pedir } },
+    { espera: 400, semPadrao: true },
+  );
   await pedir.click();
   await cel.getByText('Pedido de visita enviado!').waitFor({ timeout: 20000 });
   await cap(cel, 'D', 'proposta-celular-visita-enviada', {}, { espera: 500, semPadrao: true });
@@ -225,7 +275,13 @@ if (await visitar.count()) {
 
 // B. O sino sobe sozinho com o pedido da Ana
 await page.waitForTimeout(21000); // o sino consulta a contagem a cada 20 s
-await cap(page, 'B', 'sino-com-contagem', { alvos: { contador: page.getByTestId('contador-avisos') } }, { espera: 300 });
+await cap(
+  page,
+  'B',
+  'sino-com-contagem',
+  { alvos: { contador: page.getByTestId('contador-avisos') } },
+  { espera: 300 },
+);
 
 async function arrastar(para, prefixo) {
   const origem = centro(await ana.first().boundingBox());
@@ -238,9 +294,13 @@ async function arrastar(para, prefixo) {
   const passos = 24;
   for (let i = 1; i <= passos; i++) {
     const t = i / passos;
-    const p = { x: origem.x + (destino.x - origem.x) * t, y: origem.y + (destino.y - origem.y) * t };
+    const p = {
+      x: origem.x + (destino.x - origem.x) * t,
+      y: origem.y + (destino.y - origem.y) * t,
+    };
     await page.mouse.move(p.x, p.y);
-    if (i === 8 || i === 16 || i === passos) await cap(page, 'B', `${prefixo}-arrastando-${i}`, { mouse: p }, { espera: 60 });
+    if (i === 8 || i === 16 || i === passos)
+      await cap(page, 'B', `${prefixo}-arrastando-${i}`, { mouse: p }, { espera: 60 });
   }
   await page.mouse.up();
   return destino;
@@ -250,20 +310,43 @@ async function arrastar(para, prefixo) {
 let fim = await arrastar('pre_reserva', 'pre');
 const confirmar = page.getByTestId('confirmar-pre-reserva');
 await confirmar.waitFor();
-await cap(page, 'B', 'folha-pre-reservar', { mouse: fim, alvos: { confirmarPreReserva: confirmar } }, { espera: 700 });
+await cap(
+  page,
+  'B',
+  'folha-pre-reservar',
+  { mouse: fim, alvos: { confirmarPreReserva: confirmar } },
+  { espera: 700 },
+);
 await confirmar.hover();
 await cap(page, 'B', 'folha-pre-reservar-hover', { alvos: { confirmarPreReserva: confirmar } });
 await confirmar.click();
 await page.getByText('Pré-reserva feita. Está na Agenda.').waitFor({ timeout: 20000 });
 await page.mouse.move(800, 860);
-await cap(page, 'B', 'toast-pre-reserva-feita', { alvos: { toast: page.getByText('Pré-reserva feita. Está na Agenda.') } }, { espera: 600 });
+await cap(
+  page,
+  'B',
+  'toast-pre-reserva-feita',
+  { alvos: { toast: page.getByText('Pré-reserva feita. Está na Agenda.') } },
+  { espera: 600 },
+);
 await page.waitForTimeout(4500);
 await cap(page, 'B', 'funil-ana-em-pre-reserva', {}, { espera: 300 });
 
 // B. Sino aberto, com o pedido da Ana
 await page.getByTestId('sino').click();
 await page.getByTestId('lista-avisos').waitFor();
-await cap(page, 'B', 'sino-lista-aberta', { alvos: { lista: page.getByTestId('lista-avisos'), avisoAna: page.getByTestId('item-aviso').filter({ hasText: 'Ana' }) } }, { espera: 800 });
+await cap(
+  page,
+  'B',
+  'sino-lista-aberta',
+  {
+    alvos: {
+      lista: page.getByTestId('lista-avisos'),
+      avisoAna: page.getByTestId('item-aviso').filter({ hasText: 'Ana' }),
+    },
+  },
+  { espera: 800 },
+);
 await page.keyboard.press('Escape');
 await page.waitForTimeout(500);
 
@@ -271,21 +354,42 @@ await page.waitForTimeout(500);
 fim = await arrastar('reservado', 'res');
 await page.waitForURL('**/app/leads/*', { timeout: 20000 });
 await page.waitForLoadState('networkidle');
-await cap(page, 'B', 'lead-confirme-o-sinal', { alvos: { toast: page.getByText('Confirme o sinal para reservar.'), reserva: page.getByTestId('reserva-lead') } }, { espera: 600 });
+await cap(
+  page,
+  'B',
+  'lead-confirme-o-sinal',
+  {
+    alvos: {
+      toast: page.getByText('Confirme o sinal para reservar.'),
+      reserva: page.getByTestId('reserva-lead'),
+    },
+  },
+  { espera: 600 },
+);
 const btnSinal = page.getByRole('button', { name: 'Confirmar (sinal pago)' });
 await aoCentro(btnSinal);
 await btnSinal.hover();
-await cap(page, 'B', 'lead-botao-sinal', { alvos: { btnSinal, reserva: page.getByTestId('reserva-lead') } });
+await cap(page, 'B', 'lead-botao-sinal', {
+  alvos: { btnSinal, reserva: page.getByTestId('reserva-lead') },
+});
 await btnSinal.click();
 const campoSinal = page.getByTestId('reserva-lead').locator('input[id^="sinal-"]');
 await campoSinal.click();
 await campoSinal.fill('');
 await page.keyboard.type('5535,00', { delay: 40 });
 const btnReserva = page.getByRole('button', { name: 'Confirmar reserva' });
-await cap(page, 'B', 'lead-sinal-preenchido', { alvos: { btnReserva, campoSinal, reserva: page.getByTestId('reserva-lead') } });
+await cap(page, 'B', 'lead-sinal-preenchido', {
+  alvos: { btnReserva, campoSinal, reserva: page.getByTestId('reserva-lead') },
+});
 await btnReserva.click();
 await page.waitForTimeout(3500);
-await cap(page, 'B', 'lead-reservado', { alvos: { reserva: page.getByTestId('reserva-lead') } }, { espera: 300 });
+await cap(
+  page,
+  'B',
+  'lead-reservado',
+  { alvos: { reserva: page.getByTestId('reserva-lead') } },
+  { espera: 300 },
+);
 
 await page.goto(`${BASE}/app/leads`);
 await page.waitForLoadState('networkidle');
@@ -316,7 +420,12 @@ if (await diaAgenda.count()) {
 }
 
 // ---------------------------------------------------------------- D. Proposta web (PC) e PDF
-const web = await ctxAna.browser().newContext({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: ESCALA, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' });
+const web = await ctxAna.browser().newContext({
+  viewport: { width: 1600, height: 900 },
+  deviceScaleFactor: ESCALA,
+  locale: 'pt-BR',
+  timezoneId: 'America/Sao_Paulo',
+});
 const pw = await web.newPage();
 await pw.goto(`${BASE}/b/villa-aurora/proposta/${token}`);
 await pw.waitForLoadState('networkidle');
@@ -327,7 +436,15 @@ const pdf = await pw.request.get(`${BASE}/b/villa-aurora/proposta/${token}/pdf`)
 if (pdf.ok()) {
   const arq = path.join(SAIDA, 'D', 'proposta-ana-souza.pdf');
   fs.writeFileSync(arq, await pdf.body());
-  execFileSync('pdftoppm', ['-jpeg', '-jpegopt', 'quality=92', '-r', '300', arq, path.join(SAIDA, 'D', 'proposta-pdf-pagina')]);
+  execFileSync('pdftoppm', [
+    '-jpeg',
+    '-jpegopt',
+    'quality=92',
+    '-r',
+    '300',
+    arq,
+    path.join(SAIDA, 'D', 'proposta-pdf-pagina'),
+  ]);
   console.log('PDF ok');
 } else {
   console.log('AVISO: PDF respondeu', pdf.status());
@@ -335,7 +452,16 @@ if (pdf.ok()) {
 
 fs.writeFileSync(
   path.join(SAIDA, 'indice.json'),
-  JSON.stringify({ viewport: { painel: [1600, 900], celular: [430, 932] }, escala: ESCALA, unidade: 'px CSS da janela', estados: indice }, null, 2),
+  JSON.stringify(
+    {
+      viewport: { painel: [1600, 900], celular: [430, 932] },
+      escala: ESCALA,
+      unidade: 'px CSS da janela',
+      estados: indice,
+    },
+    null,
+    2,
+  ),
 );
 await browser.close();
 console.log(`${indice.length} estados`);

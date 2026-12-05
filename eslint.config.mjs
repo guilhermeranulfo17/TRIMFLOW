@@ -15,6 +15,7 @@ const config = [
       'test-results/**',
       'supabase/.temp/**',
       '.claude/**',
+      'comercial/video/**',
     ],
   },
   ...compat.extends('next/core-web-vitals', 'next/typescript'),

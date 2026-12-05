@@ -31,7 +31,13 @@ const mais = page.getByRole('button', { name: 'Aumentar adultos' });
 for (let i = 0; i < 150; i++) await mais.click();
 await page.getByRole('radio', { name: /^Clássico/ }).click();
 await page.waitForTimeout(2000);
-console.log('rodape:', await page.locator('body').innerText().then((t) => t.split('Total').slice(-1)[0].slice(0, 200)));
+console.log(
+  'rodape:',
+  await page
+    .locator('body')
+    .innerText()
+    .then((t) => t.split('Total').slice(-1)[0].slice(0, 200)),
+);
 await page.waitForTimeout(2000);
 await page.screenshot({ path: `${SAIDA}/ensaio-2.png` });
 await page.getByRole('button', { name: 'Salvar orçamento' }).click();
