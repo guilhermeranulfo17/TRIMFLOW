@@ -218,7 +218,11 @@ export function criarAsaasFalso(o: OpcoesFalso) {
         return json({ deleted: true, id: s.id });
       }
       const b = await lerCorpo(req);
-      Object.assign(s, { value: b.value ?? s.value, cycle: b.cycle ?? s.cycle });
+      Object.assign(s, {
+        value: b.value ?? s.value,
+        cycle: b.cycle ?? s.cycle,
+        description: b.description ?? s.description,
+      });
       if (b.updatePendingPayments) for (const p of pendentes) p.value = Number(s.value);
       return json(s);
     }

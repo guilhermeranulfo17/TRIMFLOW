@@ -20,15 +20,21 @@ export type RecursosPlano = {
   numerosCompleto: boolean;
 };
 
+/**
+ * O plano à venda (desde dez/2026 o único, §99): o do teste grátis, o da landing e o destino de
+ * quem assina um plano que saiu de venda.
+ */
+export const PLANO_A_VENDA: CodigoPlano = 'profissional';
+
 /** Plano que vale para os limites: teste e cortesia sem assinatura = Profissional. */
 export function codigoPlanoVigente(o: {
   situacao: Situacao;
   isenta: boolean;
   planoAssinatura: string | null;
 }): string {
-  if (o.situacao === 'trial') return 'profissional';
+  if (o.situacao === 'trial') return PLANO_A_VENDA;
   if (o.planoAssinatura) return o.planoAssinatura;
-  return o.isenta ? 'profissional' : 'essencial';
+  return o.isenta ? PLANO_A_VENDA : 'essencial';
 }
 
 export function planoVigente(

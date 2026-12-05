@@ -22,13 +22,16 @@ type Props = {
 };
 
 /**
- * Assinar ou mudar de plano: planos lado a lado, mensal ou anual ("2 meses grátis"), cupom e
- * dados de cobrança. Assinar abre a fatura do Asaas (Pix, boleto ou cartão).
+ * Assinar ou mudar de plano: os planos à venda (desde dez/2026 um só, §99), mensal ou anual
+ * ("2 meses grátis"), cupom e dados de cobrança. Assinar abre a fatura do Asaas (Pix, boleto ou
+ * cartão). Com um plano só, quem já assina só troca o ciclo.
  */
 export function EscolherPlano({ planos, atual, dados, emailPadrao }: Props) {
   const toast = useToast();
   const [pendente, iniciar] = useTransition();
-  const [plano, setPlano] = useState(atual?.plano ?? 'profissional');
+  // quem assina um plano fora de venda começa com o primeiro à venda marcado
+  const inicial = planos.some((p) => p.codigo === atual?.plano) ? atual!.plano : planos[0]?.codigo;
+  const [plano, setPlano] = useState(inicial ?? 'profissional');
   const [ciclo, setCiclo] = useState<Ciclo>(atual?.ciclo ?? 'mensal');
   const [cupom, setCupom] = useState('');
   const [nome, setNome] = useState(dados?.nome ?? '');
@@ -90,7 +93,11 @@ export function EscolherPlano({ planos, atual, dados, emailPadrao }: Props) {
         ))}
       </div>
 
-      <div role="radiogroup" aria-label="Plano" className="grid gap-3 sm:grid-cols-2">
+      <div
+        role="radiogroup"
+        aria-label="Plano"
+        className={cn('grid gap-3', planos.length > 1 && 'sm:grid-cols-2')}
+      >
         {planos.map((p) => {
           const escolhido = plano === p.codigo;
           const preco = precoDoCiclo(p, ciclo);
@@ -193,7 +200,9 @@ export function EscolherPlano({ planos, atual, dados, emailPadrao }: Props) {
           : atual
             ? mesmo
               ? 'Este é o seu plano'
-              : 'Mudar de plano'
+              : atual.plano === plano
+                ? `Mudar para o ${ciclo}`
+                : 'Mudar de plano'
             : 'Assinar e pagar'}
       </button>
       {!atual && (

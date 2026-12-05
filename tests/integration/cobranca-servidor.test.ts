@@ -328,6 +328,72 @@ describe('mudar de plano, cancelar, reconciliar', () => {
       expect(a!.valor_centavos).toBe(4700);
     });
   });
+
+  it('§99: quem assinou a R$ 247 passa a R$ 47 (Asaas e banco), uma vez só', async () => {
+    await comEmpresa(async (e) => {
+      const { falso, deps } = preparar();
+      await assinar(deps, {
+        empresaId: e.empresaId,
+        usuarioId: e.donoId,
+        plano: 'profissional',
+        ciclo: 'mensal',
+        dados,
+      });
+      // como era antes do preço novo
+      const [sub] = [...falso.assinaturas.values()];
+      sub!.value = 247;
+      await sql`update public.assinaturas set valor_centavos = 24700 where empresa_id = ${e.empresaId}`;
+
+      const resumo = await reconciliar(deps);
+      expect(resumo.precosRealinhados).toBeGreaterThanOrEqual(1);
+      expect(sub!.value).toBe(47);
+      const [a] = await sql`select plano_codigo, valor_centavos from public.assinaturas
+        where empresa_id = ${e.empresaId}`;
+      expect(a).toEqual({ plano_codigo: 'profissional', valor_centavos: 4700 });
+      const [aud] = await sql`select dados from public.auditoria
+        where empresa_id = ${e.empresaId} and acao = 'assinatura.preco_reduzido'`;
+      expect(aud!.dados).toMatchObject({
+        antes: { valor_centavos: 24700 },
+        depois: { valor_centavos: 4700 },
+      });
+
+      await reconciliar(deps);
+      expect(
+        await sql`select 1 from public.auditoria
+          where empresa_id = ${e.empresaId} and acao = 'assinatura.preco_reduzido'`,
+      ).toHaveLength(1);
+    });
+  });
+
+  it('§99: quem assina o Essencial (fora de venda) passa ao Profissional a R$ 47', async () => {
+    await comEmpresa(async (e) => {
+      const { falso, deps } = preparar();
+      await assinar(deps, {
+        empresaId: e.empresaId,
+        usuarioId: e.donoId,
+        plano: 'profissional',
+        ciclo: 'anual',
+        dados,
+      });
+      const [sub] = [...falso.assinaturas.values()];
+      sub!.value = 1470;
+      await sql`update public.assinaturas set plano_codigo = 'essencial', valor_centavos = 147000
+        where empresa_id = ${e.empresaId}`;
+
+      await reconciliar(deps);
+      expect(sub).toMatchObject({
+        value: 470,
+        description: expect.stringContaining('Profissional'),
+      });
+      const [a] = await sql`select plano_codigo, ciclo, valor_centavos from public.assinaturas
+        where empresa_id = ${e.empresaId}`;
+      expect(a).toEqual({ plano_codigo: 'profissional', ciclo: 'anual', valor_centavos: 47000 });
+      expect(
+        await sql`select 1 from public.auditoria
+          where empresa_id = ${e.empresaId} and acao = 'assinatura.plano_fora_de_venda'`,
+      ).toHaveLength(1);
+    });
+  });
 });
 
 describe('/interno: implantação e cupom', () => {

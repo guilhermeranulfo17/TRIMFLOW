@@ -387,9 +387,3 @@ tema escuro, e a etiqueta passa para junto do nome.
 - **API de Conversões da Meta** (servidor) e conversões do Google Ads, se os anúncios pedirem.
 - **Conteúdo:** artigos ("como montar orçamento de buffet", "preço de buffet infantil por
   pessoa") e páginas por cidade, só quando houver texto de verdade para elas.
-
-## Preço de R$ 47 (§99)
-
-- Levar ao preço novo as assinaturas do Profissional criadas antes (R$ 247, sem cupom): hoje
-  "Mudar plano" recusa o mesmo plano e ciclo. Ação "Aplicar preço atual" no /interno
-  (atualiza o valor no Asaas e em `assinaturas`, com auditoria), se o dono quiser.

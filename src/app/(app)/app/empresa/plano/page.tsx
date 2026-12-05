@@ -123,7 +123,13 @@ export default async function PlanoPage({
       </section>
 
       <section className="bg-card rounded-card border p-4 sm:p-5">
-        <h2 className="mb-4 text-lg font-bold">{aberta ? 'Mudar de plano' : 'Assinar'}</h2>
+        <h2 className="mb-4 text-lg font-bold">
+          {!aberta
+            ? 'Assinar'
+            : t.planos.every((p) => p.codigo === aberta.planoCodigo)
+              ? 'Mensal ou anual'
+              : 'Mudar de plano'}
+        </h2>
         {t.cobrancaDisponivel ? (
           <EscolherPlano
             planos={t.planos}

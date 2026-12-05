@@ -34,6 +34,11 @@ O job `orkestra-cobranca-reconciliar` (04:10 em São Paulo) usa os mesmos segred
 avisos (`orkestra_site_url` e `orkestra_cron_secret`, ver `docs/AVISOS_CONFIGURACAO.md`). Sem
 eles, nada é chamado (o webhook continua funcionando).
 
+Além de registrar pagamentos sem webhook, ela leva cada assinatura ao preço de hoje (§99 da
+arquitetura): baixa quem paga mais que o preço atual do plano, passa quem está num plano fora
+de venda para o Profissional e volta ao preço cheio quando o cupom acaba. Nunca aumenta o valor
+de quem já assina por outro motivo. Tudo fica na auditoria da empresa.
+
 ## 4. /interno (equipe)
 
 1. Supabase → **Authentication → Users → Add user** com o e-mail da equipe (senha forte,
