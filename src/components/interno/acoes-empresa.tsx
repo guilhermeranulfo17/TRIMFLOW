@@ -133,7 +133,6 @@ export function AcoesEmpresa({
               value={plano}
               onChange={(e) => setPlano(e.target.value)}
             >
-              <option value="essencial">Essencial</option>
               <option value="profissional">Profissional</option>
             </select>
           </label>

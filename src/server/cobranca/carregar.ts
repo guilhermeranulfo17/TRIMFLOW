@@ -160,9 +160,8 @@ export async function carregarTelaPlano(dono: UsuarioAtual): Promise<TelaPlano> 
       })
       .from(empresas)
       .where(eq(empresas.id, dono.empresa.id));
-    const listaPlanos = (await tx.select().from(planos).orderBy(planos.ordem)).filter(
-      (p) => p.ativo,
-    );
+    // Todos os planos: o vigente pode ser um que saiu de venda (ex.: Essencial, dez/2026).
+    const listaPlanos = await tx.select().from(planos).orderBy(planos.ordem);
     const lista = await tx.select().from(assinaturas).orderBy(desc(assinaturas.criadaEm));
     const hoje = hojeNoFuso(e!.fuso);
     const ref = assinaturaDeReferencia(lista, hoje);
@@ -192,6 +191,7 @@ export async function carregarTelaPlano(dono: UsuarioAtual): Promise<TelaPlano> 
       .from(acessosSuporte)
       .where(sql`${acessosSuporte.revogadoEm} is null and ${acessosSuporte.expiraEm} > now()`);
     const telas = listaPlanos.map(paraRecursos);
+    const aVenda = listaPlanos.filter((p) => p.ativo).map(paraRecursos);
     const codigo = codigoPlanoVigente({
       situacao: e!.plano,
       isenta: e!.isenta,
@@ -203,8 +203,8 @@ export async function carregarTelaPlano(dono: UsuarioAtual): Promise<TelaPlano> 
       trialAte: e!.trialAte,
       isenta: e!.isenta,
       fuso: e!.fuso,
-      planos: telas,
-      vigente: telas.find((p) => p.codigo === codigo) ?? telas[0]!,
+      planos: aVenda,
+      vigente: telas.find((p) => p.codigo === codigo) ?? aVenda[0] ?? telas[0]!,
       assinatura: ref,
       assinaturaAberta: aberta,
       suspendeEm: suspensaoPrevista(ref),

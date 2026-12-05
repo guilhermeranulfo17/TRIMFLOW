@@ -26,7 +26,8 @@ describe('publico.planos_vitrine', () => {
       ];
       return v;
     });
-    expect(v.planos.map((p) => p.codigo)).toEqual(['essencial', 'profissional']);
+    // um plano só à venda desde dez/2026 (§99): Essencial inativo
+    expect(v.planos.map((p) => p.codigo)).toEqual(['profissional']);
     expect(Object.keys(v.planos[0]!).sort()).toEqual(
       [
         'codigo',
@@ -41,23 +42,26 @@ describe('publico.planos_vitrine', () => {
         'contratos_mes',
       ].sort(),
     );
-    expect(v.planos[1]).toMatchObject({ preco_mensal_centavos: 24700, max_espacos: null });
-    // limite de contratos do plano (Etapa 10): Essencial 10 por mês, Profissional sem limite
-    expect(v.planos[0]).toMatchObject({ contratos_mes: 10 });
-    expect(v.planos[1]).toMatchObject({ contratos_mes: null });
+    expect(v.planos[0]).toMatchObject({
+      preco_mensal_centavos: 4700,
+      preco_anual_centavos: 47000,
+      max_espacos: null,
+      // limite de contratos do plano (Etapa 10): Profissional sem limite
+      contratos_mes: null,
+    });
     expect(Object.keys(v)).toEqual(['planos']);
   });
 
   it('plano desativado some da vitrine', async () => {
     const codigos = await emTransacao(sql, async (tx) => {
-      await tx`update public.planos set ativo = false where codigo = 'essencial'`;
+      await tx`update public.planos set ativo = false where codigo = 'profissional'`;
       await assumirAnon(tx);
       const [{ v }] = (await tx`select publico.planos_vitrine() as v`) as unknown as [
         { v: { planos: { codigo: string }[] } },
       ];
       return v.planos.map((p) => p.codigo);
     });
-    expect(codigos).toEqual(['profissional']);
+    expect(codigos).toEqual([]);
   });
 
   it('só anon executa; anon não lê planos, cupons nem a contagem', async () => {

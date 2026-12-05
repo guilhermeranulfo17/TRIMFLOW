@@ -970,7 +970,8 @@ Regras gerais:
 - **Planos** em `planos` (editáveis só pelo /interno): Essencial 14700/147000 (2 usuários,
   1 espaço, sem WhatsApp nem follow-up, Números só cartões e funil) e Profissional 24700/247000
   (5 usuários, espaços ilimitados, tudo). Anual = 10 mensalidades ("2 meses grátis"). O teste
-  usa o Profissional. Conta de cortesia (`empresas.isenta`) fica ativa sem assinatura; o
+  usa o Profissional. **Desde dezembro de 2026 (§99):** Profissional 4700/47000 e Essencial
+  fora de venda. Conta de cortesia (`empresas.isenta`) fica ativa sem assinatura; o
   backfill marcou como cortesia quem já estava `ativo`.
 - **Cupom** = desconto fixo em centavos sobre o preço do ciclo, por `duracao_meses` a partir
   do 1º vencimento (`cupom_ate`). O FUNDADOR (15000 de desconto, 12 meses, 10 vagas) foi desativado: sem
@@ -2343,3 +2344,20 @@ tests/unit/proposta/pdf-premium.test.ts` grava os quatro PDFs (elegante e alegre
   landing. Antes de ligar os ids em produção, o advogado inclui a seção de cookies (Google e
   Meta, finalidade, prazo, como recusar), e `VERSAO_DOCUMENTOS` sobe. Passo a passo em
   `docs/SEO_E_PIXELS.md`.
+
+## 99. Preço de R$ 47 e um plano só (dezembro de 2026)
+
+- **Pedido do dono:** o Orkestra passa a custar R$ 47 por mês, no lugar de R$ 247.
+- **Migration `20261205000001_preco_47`:** Profissional 4700 (mensal) e 47000 (anual = 10
+  mensalidades, mantém "2 meses grátis"). A landing lê de `publico.planos_vitrine` (cache de
+  5 min), então o preço novo aparece sozinho, sem mudar código.
+- **Essencial fora de venda** (`ativo = false`): a R$ 147 ficaria mais caro que o Profissional.
+  Some da landing, da tela Plano e da troca de plano do /interno. Nada é apagado: quem assina o
+  Essencial continua nele (a tela Plano mostra o vigente mesmo inativo) e pode mudar para o
+  Profissional.
+- **Assinaturas já criadas** no Asaas mantêm o valor delas: a migration não chama o Asaas.
+  Quem tem cupom passa ao preço novo quando o cupom acaba (a reconciliação usa o preço do plano).
+  Quem já paga o Profissional sem cupom continua no valor antigo: "Mudar plano" recusa o mesmo
+  plano e ciclo (anotado em `PROXIMOS_PASSOS.md`).
+- **Cupons:** cupom ativo com desconto maior ou igual ao preço novo foi desativado (deixaria a
+  assinatura em R$ 0).
