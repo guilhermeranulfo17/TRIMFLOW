@@ -1052,13 +1052,13 @@ on conflict (empresa_id) do nothing;
 insert into public.assinaturas (id, empresa_id, asaas_assinatura_id, plano_codigo, ciclo,
   valor_centavos, status, criada_em)
 values ('5e000000-0000-4000-8000-000000000001', '11111111-1111-4111-8111-111111111111',
-        'sub_seed_demo', 'profissional', 'mensal', 24700, 'ativa', now() - interval '45 days')
+        'sub_seed_demo', 'profissional', 'mensal', 4700, 'ativa', now() - interval '45 days')
 on conflict (id) do nothing;
 
 insert into public.cobrancas (empresa_id, assinatura_id, asaas_cobranca_id, valor_centavos,
   vencimento, status, forma, link_fatura, pago_em)
 select '11111111-1111-4111-8111-111111111111', '5e000000-0000-4000-8000-000000000001',
-  c.asaas, 24700, current_date + c.dias, c.status, c.forma,
+  c.asaas, 4700, current_date + c.dias, c.status, c.forma,
   'https://sandbox.asaas.com/i/' || c.asaas,
   case when c.status = 'recebida' then (current_date + c.dias)::timestamptz end
 from (values ('pay_seed_demo_1', -40, 'recebida', 'PIX'),

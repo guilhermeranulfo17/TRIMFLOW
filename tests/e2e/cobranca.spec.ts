@@ -7,7 +7,7 @@ import { codigoTotp } from './totp';
 /*
  * Etapa 9A no celular (375x812), com a API falsa do Asaas (tests/support/asaas-fake*):
  *   1. o teste acaba (relógio simulado no banco) → faixa → painel somente leitura → assina o
- *      Profissional com um cupom (TESTE97, criado aqui) → paga a fatura → webhook → conta ativa a R$ 97;
+ *      Profissional com um cupom (TESTE37, criado aqui) → paga a fatura → webhook → conta ativa a R$ 37;
  *   2. /interno: fora da lista = 404; sem MFA não entra; com TOTP entra; suporte só com o
  *      consentimento do dono, com a faixa vermelha.
  */
@@ -34,7 +34,7 @@ test('teste acaba, conta fica somente leitura, assina com cupom e volta a ativa'
       where id = (select empresa_id from public.usuarios where email = ${email})`;
     await sql`select public.atualizar_situacoes()`;
     await sql`insert into public.cupons (codigo, plano_codigo, ciclo, desconto_centavos, duracao_meses)
-      values ('TESTE97', 'profissional', 'mensal', 15000, 12) on conflict do nothing`;
+      values ('TESTE37', 'profissional', 'mensal', 1000, 12) on conflict do nothing`;
   });
 
   await page.goto('/app/empresa/link');
@@ -52,7 +52,7 @@ test('teste acaba, conta fica somente leitura, assina com cupom e volta a ativa'
   await expect(page).toHaveURL(/\/app\/empresa\/plano$/);
   await expect(page.getByTestId('situacao-plano')).toContainText('Acesso suspenso');
   await page.getByTestId('plano-profissional').click();
-  await page.getByLabel('Cupom (opcional)').fill('teste97');
+  await page.getByLabel('Cupom (opcional)').fill('teste37');
   await page.getByLabel('Nome ou razão social').fill('Dona Cobrança');
   await page.getByLabel('CPF ou CNPJ').fill('52998224725');
   await expect(page.getByLabel('E-mail para a fatura')).toHaveValue(email);
@@ -60,14 +60,14 @@ test('teste acaba, conta fica somente leitura, assina com cupom e volta a ativa'
 
   // página de fatura do Asaas (falsa): paga por Pix
   await expect(page).toHaveURL(/localhost:4010\/fatura\//);
-  await expect(page.getByText('Valor: R$ 97,00')).toBeVisible();
+  await expect(page.getByText('Valor: R$ 37,00')).toBeVisible();
   await page.getByTestId('pagar-pix').click();
 
   await expect(page).toHaveURL(/\/app\/empresa\/plano\?pagamento=ok$/);
   const situacao = page.getByTestId('situacao-plano');
   await expect(situacao).toContainText('Assinatura ativa');
-  await expect(situacao).toContainText('R$ 97,00');
-  await expect(situacao).toContainText('TESTE97');
+  await expect(situacao).toContainText('R$ 37,00');
+  await expect(situacao).toContainText('TESTE37');
   await expect(page.getByTestId('faixa-conta')).toHaveCount(0);
   await expect(page.getByTestId('lista-faturas')).toContainText('Paga');
 

@@ -6,6 +6,7 @@ import {
   pagoAteDaCobranca,
   precoDoCiclo,
   primeiroVencimento,
+  realinharAssinatura,
   validarCupom,
   valorDaAssinatura,
   type Cupom,
@@ -48,7 +49,14 @@ describe('preços', () => {
 
   it('validação do cupom', () => {
     const v = (c: Cupom | null, o: Partial<Parameters<typeof validarCupom>[1]> = {}) =>
-      validarCupom(c, { plano: 'profissional', ciclo: 'mensal', agora, jaUsou: false, ...o });
+      validarCupom(c, {
+        plano: 'profissional',
+        ciclo: 'mensal',
+        precoCentavos: 24700,
+        agora,
+        jaUsou: false,
+        ...o,
+      });
     expect(v(cupom97).ok).toBe(true);
     expect(v(null)).toEqual({ ok: false, erro: 'Cupom não encontrado.' });
     expect(v({ ...cupom97, ativo: false }).ok).toBe(false);
@@ -64,6 +72,11 @@ describe('preços', () => {
     });
     expect(v(cupom97, { plano: 'essencial' }).ok).toBe(false);
     expect(normalizarCodigoCupom(' teste97! ')).toBe('TESTE97');
+    // §99: cupom que deixaria menos de R$ 5 não vale (o Asaas recusa a cobrança)
+    const naoCabe = { erro: 'Este cupom não vale para o preço atual do plano.' };
+    expect(v(cupom97, { precoCentavos: 4700 })).toMatchObject(naoCabe);
+    expect(v(cupom97, { precoCentavos: 15499 })).toMatchObject(naoCabe);
+    expect(v(cupom97, { precoCentavos: 15500 }).ok).toBe(true);
   });
 
   it('período coberto e 1º vencimento', () => {
@@ -73,5 +86,82 @@ describe('preços', () => {
     expect(primeiroVencimento('2026-11-10', '2026-11-15')).toBe('2026-11-15');
     expect(primeiroVencimento('2026-11-10', '2026-11-01')).toBe('2026-11-10');
     expect(primeiroVencimento('2026-11-10', null)).toBe('2026-11-10');
+  });
+});
+
+describe('realinhar assinaturas ao preço de hoje (§99)', () => {
+  const novo = { ...pro, precoMensalCentavos: 4700, precoAnualCentavos: 47000, ativo: true };
+  const essFora = { ...ess, ativo: false };
+  const base = {
+    planoCodigo: 'profissional',
+    ciclo: 'mensal' as const,
+    valorCentavos: 24700,
+    cupomVigente: null,
+    cupomEncerrado: false,
+  };
+  const cupom10 = { ...cupom97, descontoCentavos: 1000 };
+
+  it('preço caiu: baixa para o novo, mensal e anual', () => {
+    expect(realinharAssinatura(base, novo, novo)).toEqual({
+      plano: novo,
+      valorCentavos: 4700,
+      tirarCupom: false,
+      motivo: 'preco_reduzido',
+    });
+    expect(
+      realinharAssinatura({ ...base, ciclo: 'anual', valorCentavos: 247000 }, novo, novo),
+    ).toMatchObject({ valorCentavos: 47000, motivo: 'preco_reduzido' });
+  });
+
+  it('já no preço de hoje: nada muda (roda todo dia sem repetir)', () => {
+    expect(realinharAssinatura({ ...base, valorCentavos: 4700 }, novo, novo)).toBeNull();
+    expect(
+      realinharAssinatura({ ...base, valorCentavos: 3700, cupomVigente: cupom10 }, novo, novo),
+    ).toBeNull();
+  });
+
+  it('nunca sobe o valor de quem já assina (preço do plano maior que o pago)', () => {
+    expect(realinharAssinatura({ ...base, valorCentavos: 3000 }, novo, novo)).toBeNull();
+  });
+
+  it('com cupom no prazo: preço novo menos o desconto; cupom que não cabe deixa de contar', () => {
+    expect(
+      realinharAssinatura({ ...base, valorCentavos: 23700, cupomVigente: cupom10 }, novo, novo),
+    ).toMatchObject({ valorCentavos: 3700, motivo: 'preco_reduzido' });
+    // R$ 150 de desconto num plano de R$ 47: paga o preço novo, nunca R$ 0
+    expect(
+      realinharAssinatura({ ...base, valorCentavos: 9700, cupomVigente: cupom97 }, novo, novo),
+    ).toMatchObject({ valorCentavos: 4700, motivo: 'preco_reduzido' });
+  });
+
+  it('cupom acabou: volta ao preço cheio (como antes)', () => {
+    expect(
+      realinharAssinatura({ ...base, valorCentavos: 3700, cupomEncerrado: true }, novo, novo),
+    ).toMatchObject({ valorCentavos: 4700, motivo: 'cupom_encerrado' });
+    expect(
+      realinharAssinatura({ ...base, valorCentavos: 4700, cupomEncerrado: true }, novo, novo),
+    ).toBeNull();
+  });
+
+  it('plano fora de venda: passa ao plano à venda, mesmo ciclo, sem o cupom do antigo', () => {
+    const ess = { ...base, planoCodigo: 'essencial', valorCentavos: 14700 };
+    expect(realinharAssinatura(ess, essFora, novo)).toEqual({
+      plano: novo,
+      valorCentavos: 4700,
+      tirarCupom: true,
+      motivo: 'plano_fora_de_venda',
+    });
+    expect(
+      realinharAssinatura({ ...ess, ciclo: 'anual', valorCentavos: 147000 }, essFora, novo),
+    ).toMatchObject({ valorCentavos: 47000, plano: { codigo: 'profissional' } });
+    const cupomEss = { ...cupom10, planoCodigo: 'essencial' };
+    expect(
+      realinharAssinatura({ ...ess, valorCentavos: 13700, cupomVigente: cupomEss }, essFora, novo),
+    ).toMatchObject({ valorCentavos: 4700, tirarCupom: true });
+  });
+
+  it('plano fora de venda não muda se o à venda sair mais caro', () => {
+    const ess = { ...base, planoCodigo: 'essencial', valorCentavos: 3000 };
+    expect(realinharAssinatura(ess, essFora, novo)).toBeNull();
   });
 });

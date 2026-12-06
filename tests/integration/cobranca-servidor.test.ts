@@ -28,11 +28,11 @@ import {
 
 const sql = conectar();
 const { db, sql: sqlDrizzle } = criarDb(urlBancoTeste(), { max: 4 });
-// Cupom só dos testes: R$ 97/mês por 12 meses no Profissional mensal
-const CUPOM = 'TESTE97';
+// Cupom só dos testes: R$ 37/mês (R$ 10 de desconto) por 12 meses no Profissional mensal
+const CUPOM = 'TESTE37';
 beforeAll(async () => {
   await sql`insert into public.cupons (codigo, plano_codigo, ciclo, desconto_centavos, duracao_meses)
-    values (${CUPOM}, 'profissional', 'mensal', 15000, 12) on conflict do nothing`;
+    values (${CUPOM}, 'profissional', 'mensal', 1000, 12) on conflict do nothing`;
 });
 afterAll(async () => {
   await sql.end();
@@ -93,7 +93,7 @@ describe('webhook', () => {
 });
 
 describe('assinar e pagar', () => {
-  it('cupom, dois cliques, fatura, webhook repetido → conta ativa a R$ 97', async () => {
+  it('cupom, dois cliques, fatura, webhook repetido → conta ativa a R$ 37', async () => {
     await comEmpresa(async (e) => {
       const { falso, deps } = preparar();
       expect(await situacao(e.empresaId)).toBe('suspenso');
@@ -102,7 +102,7 @@ describe('assinar e pagar', () => {
         usuarioId: e.donoId,
         plano: 'profissional',
         ciclo: 'mensal' as const,
-        cupom: ' teste97 ',
+        cupom: ' teste37 ',
         dados,
       };
       const r1 = await assinar(deps, entrada);
@@ -115,7 +115,7 @@ describe('assinar e pagar', () => {
       expect(falso.assinaturas.size).toBe(1);
       const [sub] = [...falso.assinaturas.values()];
       expect(sub).toMatchObject({
-        value: 97,
+        value: 37,
         cycle: 'MONTHLY',
         billingType: 'UNDEFINED',
         externalReference: e.empresaId,
@@ -128,7 +128,7 @@ describe('assinar e pagar', () => {
         where empresa_id = ${e.empresaId}`;
       expect(a).toMatchObject({
         status: 'pendente',
-        valor_centavos: 9700,
+        valor_centavos: 3700,
         cupom_codigo: CUPOM,
       });
       expect(
@@ -141,7 +141,7 @@ describe('assinar e pagar', () => {
         and acao = 'assinatura.criada'`;
       expect(aud!.dados).toMatchObject({
         plano: 'profissional',
-        valor_centavos: 9700,
+        valor_centavos: 3700,
         cupom: CUPOM,
       });
 
@@ -160,7 +160,7 @@ describe('assinar e pagar', () => {
       expect(await situacao(e.empresaId)).toBe('ativo');
       const [cob] =
         await sql`select status, valor_centavos from public.cobrancas where asaas_cobranca_id = ${pid}`;
-      expect(cob).toEqual({ status: 'recebida', valor_centavos: 9700 });
+      expect(cob).toEqual({ status: 'recebida', valor_centavos: 3700 });
       // payload gravado sem dados pessoais
       const [ev] =
         await sql`select payload from public.cobranca_eventos where asaas_evento_id = 'evt_pago_1'`;
@@ -177,10 +177,15 @@ describe('assinar e pagar', () => {
       const base = {
         empresaId: e.empresaId,
         usuarioId: e.donoId,
-        plano: 'essencial',
-        ciclo: 'mensal' as const,
+        plano: 'profissional',
+        ciclo: 'anual' as const,
         dados,
       };
+      // Essencial fora de venda desde dez/2026 (§99)
+      expect(await assinar(deps, { ...base, plano: 'essencial' })).toEqual({
+        ok: false,
+        erro: 'Plano não encontrado.',
+      });
       expect(await assinar(deps, { ...base, dados: { ...dados, documento: '123' } })).toEqual({
         ok: false,
         erro: 'CPF ou CNPJ inválido. Confira os números.',
@@ -221,7 +226,7 @@ describe('assinar e pagar', () => {
         await assinar(deps, {
           empresaId: e.empresaId,
           usuarioId: e.donoId,
-          plano: 'essencial',
+          plano: 'profissional',
           ciclo: 'anual',
           dados,
         });
@@ -229,7 +234,7 @@ describe('assinar e pagar', () => {
         const [fim] =
           await sql`select ((trial_ate at time zone fuso)::date)::text as d from public.empresas
           where id = ${e.empresaId}`;
-        expect(sub).toMatchObject({ nextDueDate: fim!.d, cycle: 'YEARLY', value: 1470 });
+        expect(sub).toMatchObject({ nextDueDate: fim!.d, cycle: 'YEARLY', value: 470 });
         expect(await situacao(e.empresaId)).toBe('trial');
       },
       { trialDias: 6 },
@@ -238,7 +243,7 @@ describe('assinar e pagar', () => {
 });
 
 describe('mudar de plano, cancelar, reconciliar', () => {
-  it('mudar para o Essencial tira o cupom; cancelar mantém o acesso pago; reconciliação acha pagamento sem webhook', async () => {
+  it('mudar para o anual tira o cupom (o do mensal); cancelar mantém o acesso pago; reconciliação acha pagamento sem webhook', async () => {
     await comEmpresa(async (e) => {
       const { falso, deps } = preparar();
       const r = await assinar(deps, {
@@ -261,25 +266,29 @@ describe('mudar de plano, cancelar, reconciliar', () => {
         await mudarPlano(deps, {
           empresaId: e.empresaId,
           usuarioId: e.donoId,
-          plano: 'essencial',
-          ciclo: 'mensal',
+          plano: 'profissional',
+          ciclo: 'anual',
         }),
       ).toEqual({ ok: true });
       const [sub] = [...falso.assinaturas.values()];
-      expect(sub!.value).toBe(147);
+      expect(sub!.value).toBe(470);
       const [a] =
         await sql`select plano_codigo, valor_centavos, cupom_codigo from public.assinaturas
         where empresa_id = ${e.empresaId} and status <> 'cancelada'`;
-      expect(a).toEqual({ plano_codigo: 'essencial', valor_centavos: 14700, cupom_codigo: null });
+      expect(a).toEqual({
+        plano_codigo: 'profissional',
+        valor_centavos: 47000,
+        cupom_codigo: null,
+      });
       // fatura pendente do próximo ciclo foi atualizada no Asaas
       const pendente = [...falso.pagamentos.values()].find((p) => p.status === 'PENDING');
-      expect(pendente!.value).toBe(147);
+      expect(pendente!.value).toBe(470);
       expect(
         await mudarPlano(deps, {
           empresaId: e.empresaId,
           usuarioId: e.donoId,
-          plano: 'essencial',
-          ciclo: 'mensal',
+          plano: 'profissional',
+          ciclo: 'anual',
         }),
       ).toMatchObject({ ok: false, erro: 'Você já está neste plano.' });
 
@@ -313,10 +322,76 @@ describe('mudar de plano, cancelar, reconciliar', () => {
       await sql`update public.assinaturas set cupom_ate = current_date - 30 where empresa_id = ${e.empresaId}`;
       const resumo = await reconciliar(deps);
       expect(resumo.cuponsEncerrados).toBe(1);
-      expect([...falso.assinaturas.values()][0]!.value).toBe(247);
+      expect([...falso.assinaturas.values()][0]!.value).toBe(47);
       const [a] =
         await sql`select valor_centavos from public.assinaturas where empresa_id = ${e.empresaId}`;
-      expect(a!.valor_centavos).toBe(24700);
+      expect(a!.valor_centavos).toBe(4700);
+    });
+  });
+
+  it('§99: quem assinou a R$ 247 passa a R$ 47 (Asaas e banco), uma vez só', async () => {
+    await comEmpresa(async (e) => {
+      const { falso, deps } = preparar();
+      await assinar(deps, {
+        empresaId: e.empresaId,
+        usuarioId: e.donoId,
+        plano: 'profissional',
+        ciclo: 'mensal',
+        dados,
+      });
+      // como era antes do preço novo
+      const [sub] = [...falso.assinaturas.values()];
+      sub!.value = 247;
+      await sql`update public.assinaturas set valor_centavos = 24700 where empresa_id = ${e.empresaId}`;
+
+      const resumo = await reconciliar(deps);
+      expect(resumo.precosRealinhados).toBeGreaterThanOrEqual(1);
+      expect(sub!.value).toBe(47);
+      const [a] = await sql`select plano_codigo, valor_centavos from public.assinaturas
+        where empresa_id = ${e.empresaId}`;
+      expect(a).toEqual({ plano_codigo: 'profissional', valor_centavos: 4700 });
+      const [aud] = await sql`select dados from public.auditoria
+        where empresa_id = ${e.empresaId} and acao = 'assinatura.preco_reduzido'`;
+      expect(aud!.dados).toMatchObject({
+        antes: { valor_centavos: 24700 },
+        depois: { valor_centavos: 4700 },
+      });
+
+      await reconciliar(deps);
+      expect(
+        await sql`select 1 from public.auditoria
+          where empresa_id = ${e.empresaId} and acao = 'assinatura.preco_reduzido'`,
+      ).toHaveLength(1);
+    });
+  });
+
+  it('§99: quem assina o Essencial (fora de venda) passa ao Profissional a R$ 47', async () => {
+    await comEmpresa(async (e) => {
+      const { falso, deps } = preparar();
+      await assinar(deps, {
+        empresaId: e.empresaId,
+        usuarioId: e.donoId,
+        plano: 'profissional',
+        ciclo: 'anual',
+        dados,
+      });
+      const [sub] = [...falso.assinaturas.values()];
+      sub!.value = 1470;
+      await sql`update public.assinaturas set plano_codigo = 'essencial', valor_centavos = 147000
+        where empresa_id = ${e.empresaId}`;
+
+      await reconciliar(deps);
+      expect(sub).toMatchObject({
+        value: 470,
+        description: expect.stringContaining('Profissional'),
+      });
+      const [a] = await sql`select plano_codigo, ciclo, valor_centavos from public.assinaturas
+        where empresa_id = ${e.empresaId}`;
+      expect(a).toEqual({ plano_codigo: 'profissional', ciclo: 'anual', valor_centavos: 47000 });
+      expect(
+        await sql`select 1 from public.auditoria
+          where empresa_id = ${e.empresaId} and acao = 'assinatura.plano_fora_de_venda'`,
+      ).toHaveLength(1);
     });
   });
 });
@@ -369,10 +444,10 @@ describe('/interno: implantação e cupom', () => {
       expect(
         await aplicarCupom(deps, { empresaId: e.empresaId, codigo: CUPOM, admin: 'a@o.app' }),
       ).toEqual({ ok: true });
-      expect([...falso.assinaturas.values()][0]!.value).toBe(97);
+      expect([...falso.assinaturas.values()][0]!.value).toBe(37);
       const [a] =
         await sql`select valor_centavos, cupom_codigo from public.assinaturas where empresa_id = ${e.empresaId}`;
-      expect(a).toEqual({ valor_centavos: 9700, cupom_codigo: CUPOM });
+      expect(a).toEqual({ valor_centavos: 3700, cupom_codigo: CUPOM });
     });
   });
 });

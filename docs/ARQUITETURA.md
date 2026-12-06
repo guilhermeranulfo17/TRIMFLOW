@@ -970,7 +970,8 @@ Regras gerais:
 - **Planos** em `planos` (editáveis só pelo /interno): Essencial 14700/147000 (2 usuários,
   1 espaço, sem WhatsApp nem follow-up, Números só cartões e funil) e Profissional 24700/247000
   (5 usuários, espaços ilimitados, tudo). Anual = 10 mensalidades ("2 meses grátis"). O teste
-  usa o Profissional. Conta de cortesia (`empresas.isenta`) fica ativa sem assinatura; o
+  usa o Profissional. **Desde dezembro de 2026 (§99):** Profissional 4700/47000 e Essencial
+  fora de venda. Conta de cortesia (`empresas.isenta`) fica ativa sem assinatura; o
   backfill marcou como cortesia quem já estava `ativo`.
 - **Cupom** = desconto fixo em centavos sobre o preço do ciclo, por `duracao_meses` a partir
   do 1º vencimento (`cupom_ate`). O FUNDADOR (15000 de desconto, 12 meses, 10 vagas) foi desativado: sem
@@ -2343,3 +2344,36 @@ tests/unit/proposta/pdf-premium.test.ts` grava os quatro PDFs (elegante e alegre
   landing. Antes de ligar os ids em produção, o advogado inclui a seção de cookies (Google e
   Meta, finalidade, prazo, como recusar), e `VERSAO_DOCUMENTOS` sobe. Passo a passo em
   `docs/SEO_E_PIXELS.md`.
+
+## 99. Preço de R$ 47 e um plano só (dezembro de 2026)
+
+- **Pedido do dono:** o Orkestra passa a custar R$ 47 por mês, no lugar de R$ 247, e o sistema
+  se reorganiza em volta disso.
+- **Migration `20261205000001_preco_47`:** Profissional 4700 (mensal) e 47000 (anual = 10
+  mensalidades, mantém "2 meses grátis"). A landing e as páginas por tipo de buffet leem de
+  `publico.planos_vitrine` (cache de 5 min): o preço novo aparece sozinho.
+- **Um plano à venda:** `PLANO_A_VENDA` (`domain/cobranca/limites`) = `profissional`: o do
+  teste, o da landing e o destino de quem estava num plano que saiu de venda. Essencial com
+  `ativo = false` (a R$ 147 ficaria mais caro que o Profissional): some da landing, da tela Plano
+  e da troca do /interno; assinar e mudar recusam plano inativo. Nada é apagado: os limites
+  (`_plano_vigente`) continuam lendo a linha, e a tela Plano mostra o vigente mesmo inativo.
+- **Quem já assina vai ao preço de hoje sozinho:** a reconciliação diária (04:10) passa cada
+  assinatura não cancelada por `realinharAssinatura` (`domain/cobranca/precos`, função pura):
+  - preço do plano caiu → baixa para o novo (com o cupom no prazo, se ainda couber);
+  - plano fora de venda → Profissional no mesmo ciclo, só se não ficar mais caro (sai o cupom do
+    plano antigo);
+  - cupom acabou → preço cheio (como antes);
+  - fora isso **nunca sobe** o valor de quem já assina (aumento pede aviso ao cliente).
+    Atualiza o Asaas com `updatePendingPayments` (a fatura em aberto também cai), grava em
+    `assinaturas` e audita (`assinatura.preco_reduzido`, `assinatura.plano_fora_de_venda`,
+    `assinatura.cupom_encerrado`, com antes e depois). Idempotente: no dia seguinte não muda nada.
+    Contador `precosRealinhados` no resumo da rota.
+- **Cupom precisa deixar pelo menos R$ 5** (`VALOR_MINIMO_COBRANCA_CENTAVOS`, o mínimo do
+  Asaas): `validarCupom` recusa o que não cabe ("Este cupom não vale para o preço atual do
+  plano.") e o realinhamento ignora esse cupom (paga o preço novo, nunca R$ 0). A migration
+  desativou os cupons ativos que zerariam o preço.
+- **Tela Plano:** com um plano só, o cartão ocupa a largura toda; quem já assina vê "Mensal ou
+  anual" e o botão "Mudar para o anual/mensal".
+- **Seed:** a assinatura do Buffet Demo passa a R$ 47.
+- **Fica com o dono (não mudou):** implantação assistida de R$ 497 (`VALOR_IMPLANTACAO_CENTAVOS`,
+  mostrada na landing) e os preços dos módulos de Nossas soluções.

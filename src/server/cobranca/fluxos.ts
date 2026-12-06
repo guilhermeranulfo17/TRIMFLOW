@@ -15,9 +15,12 @@ import {
   precoDoCiclo,
   primeiroVencimento,
   VALOR_IMPLANTACAO_CENTAVOS,
+  type Realinhamento,
+  realinharAssinatura,
   validarCupom,
   valorDaAssinatura,
 } from '@/domain/cobranca/precos';
+import { PLANO_A_VENDA } from '@/domain/cobranca/limites';
 import { hojeNoFuso, somarDias } from '@/domain/dates';
 import type { Db } from '@/server/db/client';
 import {
@@ -309,6 +312,7 @@ export async function assinar(
     const v = validarCupom(lido, {
       plano: e.plano,
       ciclo: e.ciclo,
+      precoCentavos: precoDoCiclo(plano, e.ciclo),
       agora,
       // o uso reservado por uma pendente que será trocada volta antes de criar a nova
       jaUsou:
@@ -526,14 +530,15 @@ export async function aplicarCupom(
   if (!a?.asaasAssinaturaId) return { ok: false, erro: 'A empresa ainda não tem assinatura.' };
   const c = await lerCupom(d.db, e.codigo);
   const agora = agoraDe(d);
+  const [plano] = await d.db.select().from(planos).where(eq(planos.codigo, a.planoCodigo));
   const v = validarCupom(c, {
     plano: a.planoCodigo,
     ciclo: a.ciclo,
+    precoCentavos: precoDoCiclo(plano!, a.ciclo),
     agora,
     jaUsou: c ? await jaUsouCupom(d.db, c.id, e.empresaId) : false,
   });
   if (!v.ok || !c) return { ok: false, erro: v.ok ? 'Cupom não encontrado.' : v.erro };
-  const [plano] = await d.db.select().from(planos).where(eq(planos.codigo, a.planoCodigo));
   const valor = valorDaAssinatura(plano!, a.ciclo, c);
   try {
     await d.asaas.atualizarAssinatura(a.asaasAssinaturaId, { valorCentavos: valor });
@@ -604,6 +609,8 @@ export type ResumoReconciliacao = {
   assinaturas: number;
   cobrancas: number;
   cuponsEncerrados: number;
+  /** baixadas ao preço novo ou passadas do plano fora de venda ao plano à venda (§99) */
+  precosRealinhados: number;
   falhas: number;
 };
 
@@ -612,14 +619,67 @@ export type ResumoReconciliacao = {
  * implantações em aberto, registra o que mudou (eventos sintéticos idempotentes) e volta ao
  * preço cheio quando o cupom acaba. Uma falha não interrompe as outras.
  */
+/**
+ * Leva a assinatura ao preço de hoje (regra em `realinharAssinatura`): no Asaas (com as faturas
+ * em aberto) e aqui, com auditoria. Devolve o motivo ou null se nada mudou.
+ */
+async function realinhar(
+  d: DepsCobranca,
+  a: typeof assinaturas.$inferSelect,
+  planoAtual: typeof planos.$inferSelect,
+  aVenda: typeof planos.$inferSelect,
+  hoje: string,
+): Promise<Realinhamento['motivo'] | null> {
+  const noPrazo = !!a.cupomCodigo && !!a.cupomAte && a.cupomAte >= hoje;
+  const r = realinharAssinatura(
+    {
+      planoCodigo: a.planoCodigo,
+      ciclo: a.ciclo,
+      valorCentavos: a.valorCentavos,
+      cupomVigente: noPrazo ? await lerCupom(d.db, a.cupomCodigo!) : null,
+      cupomEncerrado: !!a.cupomAte && a.cupomAte < hoje,
+    },
+    planoAtual,
+    aVenda,
+  );
+  if (!r) return null;
+  const mudouPlano = r.plano.codigo !== a.planoCodigo;
+  await d.asaas.atualizarAssinatura(a.asaasAssinaturaId!, {
+    valorCentavos: r.valorCentavos,
+    ...(mudouPlano ? { descricao: descricao(r.plano.nome, a.ciclo) } : {}),
+  });
+  await d.db.transaction(async (tx) => {
+    await tx
+      .update(assinaturas)
+      .set({
+        planoCodigo: r.plano.codigo,
+        valorCentavos: r.valorCentavos,
+        ...(r.tirarCupom ? { cupomId: null, cupomCodigo: null, cupomAte: null } : {}),
+      })
+      .where(eq(assinaturas.id, a.id));
+    await auditar(tx, a.empresaId, null, `assinatura.${r.motivo}`, a.id, {
+      antes: { plano: a.planoCodigo, valor_centavos: a.valorCentavos, cupom: a.cupomCodigo },
+      depois: {
+        plano: r.plano.codigo,
+        valor_centavos: r.valorCentavos,
+        cupom: r.tirarCupom ? null : a.cupomCodigo,
+      },
+    });
+  });
+  return r.motivo;
+}
+
 export async function reconciliar(d: DepsCobranca): Promise<ResumoReconciliacao> {
   const agora = agoraDe(d);
   const resumo: ResumoReconciliacao = {
     assinaturas: 0,
     cobrancas: 0,
     cuponsEncerrados: 0,
+    precosRealinhados: 0,
     falhas: 0,
   };
+  const todosPlanos = new Map((await d.db.select().from(planos)).map((p) => [p.codigo, p]));
+  const aVenda = todosPlanos.get(PLANO_A_VENDA);
   const lista = await d.db
     .select({ a: assinaturas, fuso: empresas.fuso })
     .from(assinaturas)
@@ -636,24 +696,11 @@ export async function reconciliar(d: DepsCobranca): Promise<ResumoReconciliacao>
       }
       resumo.assinaturas++;
       const hoje = hojeNoFuso(fuso, agora);
-      if (a.status !== 'cancelada' && a.cupomAte && a.cupomAte < hoje) {
-        const [plano] = await d.db.select().from(planos).where(eq(planos.codigo, a.planoCodigo));
-        const cheio = precoDoCiclo(plano!, a.ciclo);
-        if (a.valorCentavos < cheio) {
-          await d.asaas.atualizarAssinatura(a.asaasAssinaturaId!, { valorCentavos: cheio });
-          await d.db.transaction(async (tx) => {
-            await tx
-              .update(assinaturas)
-              .set({ valorCentavos: cheio })
-              .where(eq(assinaturas.id, a.id));
-            await auditar(tx, a.empresaId, null, 'assinatura.cupom_encerrado', a.id, {
-              cupom: a.cupomCodigo,
-              antes: a.valorCentavos,
-              depois: cheio,
-            });
-          });
-          resumo.cuponsEncerrados++;
-        }
+      const planoAtual = todosPlanos.get(a.planoCodigo);
+      if (a.status !== 'cancelada' && planoAtual && aVenda) {
+        const r = await realinhar(d, a, planoAtual, aVenda, hoje);
+        if (r === 'cupom_encerrado') resumo.cuponsEncerrados++;
+        else if (r) resumo.precosRealinhados++;
       }
     } catch (erro) {
       resumo.falhas++;
