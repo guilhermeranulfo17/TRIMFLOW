@@ -5,7 +5,13 @@ import { obterDb } from '@/server/db/client';
 import { codigoDoErro, logar } from '@/server/log';
 import { clienteCrmDoAmbiente } from './cliente';
 import { avisarCadastro, avisarMarco, type DepsProspeccao } from './conta';
-import { abriuDemonstracao, montouOrcamento } from './rastreio';
+import { marcarEnviadoAoCrm } from '@/server/marketing/diagnostico';
+import {
+  abriuDemonstracao,
+  fezDiagnostico,
+  montouOrcamento,
+  type DiagnosticoFeito,
+} from './rastreio';
 
 /*
  * Rastreio para o CRM de prospecção (ARQUITETURA §81): a porta de entrada das ações e rotas.
@@ -69,4 +75,15 @@ export function rastrearMarco(
   if (dono.suporte || dono.empresa.demo) return;
   const empresaId = dono.empresa.id;
   emSegundoPlano(marco, (d) => avisarMarco(d, empresaId, marco));
+}
+
+/**
+ * 6. "Fez o diagnóstico" (§101): o contato deixado no quiz da landing vai ao CRM e, com o lead
+ * achado ou criado, a linha em diagnosticos_landing guarda o id dele.
+ */
+export function rastrearDiagnostico(diagnosticoId: string, d: DiagnosticoFeito): void {
+  emSegundoPlano('fez_diagnostico', async (dep) => {
+    const leadId = await fezDiagnostico(dep.crm, d);
+    if (leadId) await marcarEnviadoAoCrm(dep.db, diagnosticoId, leadId);
+  });
 }

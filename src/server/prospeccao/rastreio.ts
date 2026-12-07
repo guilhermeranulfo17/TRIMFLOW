@@ -1,8 +1,10 @@
 import 'server-only';
 import {
   camposDaConta,
+  camposDoDiagnostico,
   etapaAoAbrirDemonstracao,
   etapaAoCriarConta,
+  etapaAoFazerDiagnostico,
   mesmoTelefone,
   telefoneDoCrm,
   TEXTO_ABRIU_DEMONSTRACAO,
@@ -93,4 +95,47 @@ export async function criouConta(crm: ClienteCrm, conta: ContaCriada): Promise<s
 /** 4 e 5. "Cadastrou pacote" e "Publicou a página": uma linha na linha do tempo do lead. */
 export async function marcoDaConta(crm: ClienteCrm, leadId: string, marco: MarcoConta) {
   await crm.evento(leadId, TEXTO_MARCO[marco]);
+}
+
+export type DiagnosticoFeito = {
+  /** id do lead que veio no link (?r=), se veio */
+  r: string | null;
+  /** WhatsApp informado no diagnóstico, em E.164 */
+  whatsappE164: string;
+  nome: string;
+  /** linha do tempo: estado, encaixe e respostas (textoDiagnosticoCrm) */
+  texto: string;
+};
+
+/**
+ * 6. "Fez o diagnóstico" (§101): a dona do buffet deixou nome e WhatsApp no quiz da landing. Acha
+ * o lead pelo r ou pelo WhatsApp; se não existir, cria. Upsert com contato, quente, próximo passo
+ * e, se couber, etapa qualificado (nunca rebaixa), e o evento com as respostas. Devolve o id do
+ * lead, ou null se o WhatsApp não serve para o CRM.
+ */
+export async function fezDiagnostico(crm: ClienteCrm, d: DiagnosticoFeito): Promise<string | null> {
+  const informado = telefoneDoCrm(d.whatsappE164);
+  if (!informado) return null;
+
+  let lead: LeadCrm | null = d.r ? await crm.porId(d.r) : null;
+  lead ??= await crm.porTelefone(informado);
+
+  // upsert pelo telefone: no lead que já existe, o telefone DELE (senão nasceria outro lead)
+  const telefone = telefoneDoCrm(lead?.telefone) ?? informado;
+  const etapa = etapaAoFazerDiagnostico(lead?.etapa);
+  const gravado = await crm.upsert({
+    telefone,
+    ...camposDoDiagnostico({ nome: d.nome }),
+    ...(etapa ? { etapa } : {}),
+  });
+
+  const id = lead?.id ?? gravado?.id ?? (await crm.porTelefone(telefone))?.id ?? null;
+  if (!id) return null;
+
+  let texto = d.texto;
+  if (lead && !mesmoTelefone(lead.telefone, informado)) {
+    texto += `. WhatsApp informado ${formatPhoneBR(d.whatsappE164)}`;
+  }
+  await crm.evento(id, texto);
+  return id;
 }
