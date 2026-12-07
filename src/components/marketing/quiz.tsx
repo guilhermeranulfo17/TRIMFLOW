@@ -1,7 +1,9 @@
 'use client';
 
-import { ArrowDown, ArrowLeft, Check, RotateCcw } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, Check, LoaderCircle, RotateCcw } from 'lucide-react';
+import Link from 'next/link';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { mascaraTelefoneBR, pareceCelularBR } from '@/domain/mascara';
 import {
   avaliarQuiz,
   PERGUNTAS_QUIZ,
@@ -11,25 +13,47 @@ import {
   type RespostasQuiz,
 } from '@/domain/marketing/quiz';
 import { cn } from '@/lib/utils';
-import { BotaoTeste } from './ctas';
+import { BOTAO_LANDING, BotaoTeste } from './ctas';
+import { lerR } from './prospeccao';
 
 const TOTAL = PERGUNTAS_QUIZ.length;
 const BARRAS: Record<NivelEncaixe, number> = { parcial: 1, bom: 2, alto: 3 };
+const ROTA = '/api/landing/diagnostico';
+
+/** pendente: falta o contato; enviado: chegou; liberado: falhou do nosso lado e abrimos assim mesmo */
+type Situacao = 'pendente' | 'enviado' | 'liberado';
+type Contato = { nome: string; whatsapp: string };
+type ErrosContato = Partial<Record<keyof Contato | 'geral', string>>;
+
+function enviarDiagnostico(contato: Contato, respostas: RespostasQuiz, keepalive = false) {
+  return fetch(ROTA, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...contato, respostas, r: lerR() }),
+    keepalive,
+  });
+}
 
 /**
  * Quiz da landing, logo abaixo do topo (§100): cinco perguntas, uma por vez, e o diagnóstico no
  * fim (estado do atendimento, encaixe com o Orkestra e por quê). A regra é `avaliarQuiz` do
- * domínio; tudo fica no navegador, nenhuma resposta é enviada.
+ * domínio. O diagnóstico abre depois do nome e do WhatsApp (isca, §101), que vão ao servidor com
+ * as respostas; se o envio falhar do nosso lado, o resultado abre mesmo assim.
  */
 export function Quiz({ diasTeste }: { diasTeste: number }) {
   const id = useId();
   const [respostas, setRespostas] = useState<RespostasQuiz>({});
   const [passo, setPasso] = useState(0);
+  const [contato, setContato] = useState<Contato>({ nome: '', whatsapp: '' });
+  const [situacao, setSituacao] = useState<Situacao>('pendente');
+  const [enviando, setEnviando] = useState(false);
+  const [erros, setErros] = useState<ErrosContato>({});
   const cartao = useRef<HTMLDivElement>(null);
   const titulo = useRef<HTMLHeadingElement>(null);
   const mexeu = useRef(false);
 
-  const pronto = passo >= TOTAL && quizCompleto(respostas);
+  const completo = passo >= TOTAL && quizCompleto(respostas);
+  const pronto = completo && situacao !== 'pendente';
   const avaliacao = useMemo(() => (pronto ? avaliarQuiz(respostas) : null), [pronto, respostas]);
   const pergunta = PERGUNTAS_QUIZ[Math.min(passo, TOTAL - 1)]!;
 
@@ -43,12 +67,18 @@ export function Quiz({ diasTeste }: { diasTeste: number }) {
 
   function escolher(opcao: string) {
     mexeu.current = true;
-    setRespostas((r) => ({ ...r, [pergunta.id]: opcao }));
+    const novas = { ...respostas, [pergunta.id]: opcao };
+    setRespostas(novas);
     setPasso((p) => p + 1);
+    // refez o quiz depois de já ter deixado o contato: manda as respostas novas sem perguntar de novo
+    if (situacao === 'enviado' && passo + 1 >= TOTAL && quizCompleto(novas)) {
+      void enviarDiagnostico(contato, novas, true).catch(() => undefined);
+    }
   }
 
   function voltar() {
     mexeu.current = true;
+    setErros({});
     setPasso((p) => Math.max(0, p - 1));
   }
 
@@ -56,6 +86,35 @@ export function Quiz({ diasTeste }: { diasTeste: number }) {
     mexeu.current = true;
     setRespostas({});
     setPasso(0);
+    // quem não conseguiu enviar tenta de novo no fim; quem enviou não precisa
+    if (situacao === 'liberado') setSituacao('pendente');
+  }
+
+  async function enviarContato(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (enviando) return;
+    const nome = contato.nome.trim();
+    const novos: ErrosContato = {};
+    if (nome.length < 2) novos.nome = 'Informe seu nome.';
+    if (!pareceCelularBR(contato.whatsapp)) novos.whatsapp = 'Informe um celular com DDD.';
+    setErros(novos);
+    if (novos.nome || novos.whatsapp) {
+      document.getElementById(`${id}-${novos.nome ? 'nome' : 'whatsapp'}`)?.focus();
+      return;
+    }
+    setEnviando(true);
+    const resposta = await enviarDiagnostico({ ...contato, nome }, respostas).catch(() => null);
+    setEnviando(false);
+    mexeu.current = true;
+    if (resposta?.ok) {
+      setSituacao('enviado');
+    } else if (resposta?.status === 400) {
+      setErros({ whatsapp: 'Confira o WhatsApp: precisa ser um celular com DDD.' });
+      document.getElementById(`${id}-whatsapp`)?.focus();
+    } else {
+      // falha nossa (fora do ar, limite): não segura o diagnóstico de quem respondeu tudo
+      setSituacao('liberado');
+    }
   }
 
   return (
@@ -79,7 +138,7 @@ export function Quiz({ diasTeste }: { diasTeste: number }) {
             quanto o Orkestra combina com você e por quê.
           </p>
           <p className="mt-3 max-w-md text-sm text-white/50">
-            Suas respostas não saem desta página.
+            No fim, deixe seu nome e WhatsApp para ver o resultado.
           </p>
         </div>
 
@@ -92,7 +151,20 @@ export function Quiz({ diasTeste }: { diasTeste: number }) {
               key="resultado"
               avaliacao={avaliacao}
               diasTeste={diasTeste}
+              recebido={situacao === 'enviado'}
               refazer={refazer}
+              titulo={titulo}
+            />
+          ) : completo ? (
+            <FormularioContato
+              key="contato"
+              id={id}
+              contato={contato}
+              setContato={setContato}
+              erros={erros}
+              enviando={enviando}
+              enviar={enviarContato}
+              voltar={voltar}
               titulo={titulo}
             />
           ) : (
@@ -180,14 +252,141 @@ export function Quiz({ diasTeste }: { diasTeste: number }) {
   );
 }
 
+function FormularioContato({
+  id,
+  contato,
+  setContato,
+  erros,
+  enviando,
+  enviar,
+  voltar,
+  titulo,
+}: {
+  id: string;
+  contato: Contato;
+  setContato: React.Dispatch<React.SetStateAction<Contato>>;
+  erros: ErrosContato;
+  enviando: boolean;
+  enviar: (e: React.FormEvent<HTMLFormElement>) => void;
+  voltar: () => void;
+  titulo: React.RefObject<HTMLHeadingElement | null>;
+}) {
+  const campo =
+    'mt-2 block min-h-14 w-full rounded-2xl border bg-white/[0.04] px-4 text-base text-white placeholder:text-white/35 focus-visible:ring-2 focus-visible:ring-[var(--ld-limao)] focus-visible:outline-none';
+  return (
+    <form className="ld-chegar" onSubmit={enviar} noValidate data-testid="quiz-contato">
+      <div className="flex items-center justify-between gap-3 text-sm font-semibold text-white/60">
+        <span aria-live="polite">Último passo</span>
+        <button
+          type="button"
+          onClick={voltar}
+          className="-mr-2 inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none"
+          data-testid="quiz-voltar"
+        >
+          <ArrowLeft className="size-4" aria-hidden />
+          Voltar
+        </button>
+      </div>
+      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[var(--ld-limao)]" aria-hidden />
+      <h3
+        ref={titulo}
+        tabIndex={-1}
+        className="mt-6 text-2xl leading-tight font-bold text-balance focus:outline-none md:text-[1.75rem]"
+      >
+        Seu diagnóstico está pronto
+      </h3>
+      <p className="mt-2 text-white/70">
+        Deixe seu nome e WhatsApp para ver o resultado. A equipe do Orkestra pode te chamar para
+        mostrar como resolver o que aparecer.
+      </p>
+
+      <div className="mt-6 flex flex-col gap-4">
+        <div>
+          <label htmlFor={`${id}-nome`} className="text-sm font-semibold text-white/80">
+            Seu nome
+          </label>
+          <input
+            id={`${id}-nome`}
+            name="nome"
+            type="text"
+            autoComplete="name"
+            maxLength={80}
+            value={contato.nome}
+            onChange={(e) => setContato((c) => ({ ...c, nome: e.target.value }))}
+            aria-invalid={erros.nome ? true : undefined}
+            aria-describedby={erros.nome ? `${id}-nome-erro` : undefined}
+            className={cn(campo, erros.nome ? 'border-[var(--ld-erro)]' : 'border-white/15')}
+            data-testid="quiz-nome"
+          />
+          {erros.nome && (
+            <p id={`${id}-nome-erro`} className="mt-1.5 text-sm text-[var(--ld-erro)]">
+              {erros.nome}
+            </p>
+          )}
+        </div>
+        <div>
+          <label htmlFor={`${id}-whatsapp`} className="text-sm font-semibold text-white/80">
+            WhatsApp (com DDD)
+          </label>
+          <input
+            id={`${id}-whatsapp`}
+            name="whatsapp"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel-national"
+            placeholder="(34) 99135-5450"
+            value={contato.whatsapp}
+            onChange={(e) =>
+              setContato((c) => ({ ...c, whatsapp: mascaraTelefoneBR(e.target.value) }))
+            }
+            aria-invalid={erros.whatsapp ? true : undefined}
+            aria-describedby={erros.whatsapp ? `${id}-whatsapp-erro` : undefined}
+            className={cn(campo, erros.whatsapp ? 'border-[var(--ld-erro)]' : 'border-white/15')}
+            data-testid="quiz-whatsapp"
+          />
+          {erros.whatsapp && (
+            <p id={`${id}-whatsapp-erro`} className="mt-1.5 text-sm text-[var(--ld-erro)]">
+              {erros.whatsapp}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        disabled={enviando}
+        className={cn(BOTAO_LANDING, 'mt-6 w-full disabled:opacity-70')}
+        data-testid="quiz-ver-diagnostico"
+      >
+        <span>{enviando ? 'Enviando' : 'Ver meu diagnóstico'}</span>
+        {enviando ? (
+          <LoaderCircle className="size-5 shrink-0 animate-spin" aria-hidden />
+        ) : (
+          <ArrowRight className="size-5 shrink-0" aria-hidden />
+        )}
+      </button>
+      <p className="mt-3 text-xs text-white/50">
+        Ao enviar, você aceita que a equipe do Orkestra te chame no WhatsApp para falar do seu
+        diagnóstico. Veja a{' '}
+        <Link href="/privacidade" className="underline underline-offset-2 hover:text-white">
+          Privacidade
+        </Link>
+        .
+      </p>
+    </form>
+  );
+}
+
 function Resultado({
   avaliacao,
   diasTeste,
+  recebido,
   refazer,
   titulo,
 }: {
   avaliacao: AvaliacaoQuiz;
   diasTeste: number;
+  recebido: boolean;
   refazer: () => void;
   titulo: React.RefObject<HTMLHeadingElement | null>;
 }) {
@@ -207,6 +406,15 @@ function Resultado({
       </h3>
       <p className="mt-4 text-white/80">{estado.texto}</p>
       <p className="mt-3 text-sm text-white/60">{estado.volume}</p>
+      {recebido && (
+        <p
+          className="mt-4 flex gap-2 rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-sm text-white/80"
+          data-testid="quiz-recebido"
+        >
+          <Check className="mt-0.5 size-4 shrink-0 text-[var(--ld-limao)]" aria-hidden />
+          <span>Recebemos seu contato. A equipe do Orkestra vai te chamar no WhatsApp.</span>
+        </p>
+      )}
 
       <div
         className="mt-6 flex items-start gap-4 rounded-2xl border border-[var(--ld-limao)]/30 bg-[var(--ld-limao)]/[0.07] p-4"

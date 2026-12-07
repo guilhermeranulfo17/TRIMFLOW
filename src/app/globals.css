@@ -209,6 +209,8 @@
   --ld-verde-escuro: #1e7a3f;
   --ld-preto: #0a0a0a;
   --ld-gelo: #f4f4ee;
+  /* erro de formulário (isca do quiz, §101): rosado claro, legível sobre o preto */
+  --ld-erro: #ffb4a8;
 }
 
 /* "Seguir o sistema": os mesmos blocos, escolhidos pelo aparelho */

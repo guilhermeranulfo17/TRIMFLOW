@@ -69,13 +69,19 @@ test('é a landing (sem redirecionar), com todas as seções, e não chama o Aut
   expect(await semRolagemHorizontal(page)).toBe(true);
 });
 
-test('quiz logo abaixo do topo: cinco perguntas, voltar, diagnóstico e refazer, sem enviar nada', async ({
+test('quiz logo abaixo do topo: cinco perguntas, voltar, contato para ver o diagnóstico e refazer', async ({
   page,
 }) => {
   const envios: string[] = [];
   page.on('request', (r) => {
-    if (ehEnvio(r.method(), r.url())) envios.push(r.url());
+    if (ehEnvio(r.method(), r.url())) envios.push(new URL(r.url()).pathname);
   });
+  // um número por execução (celular e desktop rodam juntos)
+  const numero = `9${String(Math.floor(Math.random() * 1e8)).padStart(8, '0')}`;
+  const whatsapp = `(34) ${numero.slice(0, 5)}-${numero.slice(5)}`;
+  const e164 = `+5534${numero}`;
+  await noBanco((sql) => sql`delete from publico.tentativas where acao = 'diagnostico'`);
+
   await page.goto('/');
   // é a seção que vem logo depois do topo
   await expect(page.locator('main > section').nth(1)).toHaveAttribute('id', 'diagnostico');
@@ -93,14 +99,44 @@ test('quiz logo abaixo do topo: cinco perguntas, voltar, diagnóstico e refazer,
     'true',
   );
 
-  // tudo na pior situação: no limite, encaixe alto e três motivos
+  // tudo na pior situação; o diagnóstico só abre com nome e WhatsApp
   for (let i = 0; i < 5; i++) {
     await expect(quiz).toContainText(`Pergunta ${i + 1} de 5`);
     await quiz.getByTestId('quiz-opcao').nth(3).click();
   }
+  const contato = quiz.getByTestId('quiz-contato');
+  await expect(contato.getByRole('heading', { name: 'Seu diagnóstico está pronto' })).toBeFocused();
+  await expect(quiz.getByTestId('quiz-resultado')).toHaveCount(0);
+  await expect(contato.getByRole('link', { name: 'Privacidade' })).toHaveAttribute(
+    'href',
+    '/privacidade',
+  );
+
+  // sem nada e com telefone fixo: o navegador avisa e nada é enviado
+  await contato.getByTestId('quiz-ver-diagnostico').click();
+  await expect(contato).toContainText('Informe seu nome.');
+  await expect(contato.getByTestId('quiz-nome')).toBeFocused();
+  await contato.getByTestId('quiz-nome').fill('Ana Souza');
+  await contato.getByTestId('quiz-whatsapp').fill('3432135450');
+  await expect(contato.getByTestId('quiz-whatsapp')).toHaveValue('(34) 3213-5450');
+  await contato.getByTestId('quiz-ver-diagnostico').click();
+  await expect(contato).toContainText('Informe um celular com DDD.');
+  expect(envios).toEqual([]);
+
+  // voltar leva à última pergunta e o contato digitado continua lá
+  await quiz.getByTestId('quiz-voltar').click();
+  await expect(quiz).toContainText('Pergunta 5 de 5');
+  await quiz.getByTestId('quiz-opcao').nth(3).click();
+  await expect(contato.getByTestId('quiz-nome')).toHaveValue('Ana Souza');
+
+  await contato.getByTestId('quiz-whatsapp').fill(whatsapp);
+  await contato.getByTestId('quiz-ver-diagnostico').click();
   const resultado = quiz.getByTestId('quiz-resultado');
   await expect(resultado).toHaveAttribute('data-estado', 'limite');
   await expect(resultado.getByRole('heading', { name: 'No limite' })).toBeFocused();
+  await expect(resultado.getByTestId('quiz-recebido')).toContainText(
+    'A equipe do Orkestra vai te chamar no WhatsApp.',
+  );
   await expect(resultado.getByTestId('quiz-encaixe')).toHaveAttribute('data-encaixe', 'alto');
   await expect(resultado).toContainText('Com mais de 60 pedidos por mês');
   await expect(resultado.getByTestId('quiz-motivos').locator('li')).toHaveCount(3);
@@ -111,17 +147,49 @@ test('quiz logo abaixo do topo: cinco perguntas, voltar, diagnóstico e refazer,
     resultado.getByRole('link', { name: 'Ver o link de orçamento funcionando' }),
   ).toHaveAttribute('href', '#demonstracao');
   expect(normal(await resultado.innerText())).not.toMatch(/[—–]/);
+  expect(envios).toEqual(['/api/landing/diagnostico']);
 
-  // tudo em ordem: organizado, e o motivo é vender enquanto descansa
+  // o contato ficou no banco, com o diagnóstico calculado no servidor
+  const linha = async () =>
+    (
+      await noBanco(
+        (sql) => sql`select nome, estado, encaixe, pontos from public.diagnosticos_landing
+          where whatsapp_e164 = ${e164}`,
+      )
+    ).map((l) => ({ ...l }));
+  expect(await linha()).toEqual([
+    { nome: 'Ana Souza', estado: 'limite', encaixe: 'alto', pontos: 12 },
+  ]);
+
+  // refazer não pede o contato de novo: o diagnóstico novo abre direto e atualiza a mesma linha
   await resultado.getByTestId('quiz-refazer').click();
   await expect(quiz).toContainText('Pergunta 1 de 5');
   for (let i = 0; i < 5; i++) await quiz.getByTestId('quiz-opcao').nth(0).click();
   await expect(quiz.getByTestId('quiz-resultado')).toHaveAttribute('data-estado', 'organizado');
   await expect(quiz.getByTestId('quiz-encaixe')).toHaveAttribute('data-encaixe', 'parcial');
   await expect(quiz.getByTestId('quiz-motivos')).toContainText('Vender enquanto você descansa');
+  await expect
+    .poll(linha)
+    .toEqual([{ nome: 'Ana Souza', estado: 'organizado', encaixe: 'parcial', pontos: 0 }]);
 
   expect(await semRolagemHorizontal(page)).toBe(true);
-  expect(envios).toEqual([]);
+  await noBanco(
+    (sql) => sql`delete from public.diagnosticos_landing where whatsapp_e164 = ${e164}`,
+  );
+});
+
+test('quiz: se o envio falhar do nosso lado, o diagnóstico abre mesmo assim', async ({ page }) => {
+  await page.route('**/api/landing/diagnostico', (rota) =>
+    rota.fulfill({ status: 503, contentType: 'application/json', body: '{"ok":false}' }),
+  );
+  await page.goto('/');
+  const quiz = page.getByTestId('quiz');
+  for (let i = 0; i < 5; i++) await quiz.getByTestId('quiz-opcao').nth(1).click();
+  await quiz.getByTestId('quiz-nome').fill('Ana Souza');
+  await quiz.getByTestId('quiz-whatsapp').fill('(34) 99135-5450');
+  await quiz.getByTestId('quiz-ver-diagnostico').click();
+  await expect(quiz.getByTestId('quiz-resultado')).toBeVisible();
+  await expect(quiz.getByTestId('quiz-recebido')).toHaveCount(0);
 });
 
 test('um preço só, vindo do banco: sem outro plano, sem anual e sem valor de implantação', async ({
