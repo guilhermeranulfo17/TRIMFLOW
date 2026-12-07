@@ -387,3 +387,15 @@ tema escuro, e a etiqueta passa para junto do nome.
 - **API de Conversões da Meta** (servidor) e conversões do Google Ads, se os anúncios pedirem.
 - **Conteúdo:** artigos ("como montar orçamento de buffet", "preço de buffet infantil por
   pessoa") e páginas por cidade, só quando houver texto de verdade para elas.
+
+## Isca do quiz da landing (§101)
+
+- **Privacidade:** seção sobre o contato deixado no diagnóstico da landing (nome, WhatsApp e
+  respostas; finalidade: a equipe chamar; envio ao CRM de prospecção; apagado em 24 meses),
+  escrita pelo advogado. Subir `VERSAO_DOCUMENTOS` (e o seed) junto, de preferência com outra
+  mudança dos documentos. O CRM de prospecção entra na lista de subprocessadores, se ainda não
+  estiver.
+- **Contagem:** quantos começam o quiz, quantos chegam ao formulário e quantos enviam (pede um
+  evento novo em `publico.landing_contar`, com migration no check da contagem).
+- **Mensagem automática** pela API oficial do WhatsApp logo depois do envio (modelo aprovado pela
+  Meta), se a equipe não der conta de chamar todo mundo.

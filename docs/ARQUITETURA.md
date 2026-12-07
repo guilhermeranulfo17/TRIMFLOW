@@ -2403,3 +2403,31 @@ Orkestra e por que ele faz sentido para ela.
 - **Acessibilidade:** opções como `radio` num `radiogroup`, progresso em `progressbar`, contador
   com `aria-live`; a cada passo o foco vai ao título novo (só depois da 1ª interação, para não
   rolar a página na entrada).
+
+## 101. Isca do quiz: contato antes do diagnóstico (dezembro de 2026)
+
+O dono pediu uma isca digital: o diagnóstico do quiz (§100) só abre depois que a dona do buffet
+deixa **nome e WhatsApp**; o contato vai ao CRM de prospecção e a equipe chama no WhatsApp.
+
+- **Fluxo na tela:** as 5 perguntas, depois "Último passo: seu diagnóstico está pronto" com nome e
+  WhatsApp (máscara e conferência leve no navegador, `pareceCelularBR`, sem libphonenumber na
+  landing) e o aviso "Ao enviar, você aceita que a equipe do Orkestra te chame no WhatsApp…" com
+  link para a Privacidade. Com o envio aceito, o resultado abre com "Recebemos seu contato".
+  **Falha nossa** (fora do ar, limite, rede) abre o resultado mesmo assim: quem respondeu tudo não
+  fica preso. Refazer depois de enviar não pede o contato de novo (as respostas novas vão sozinhas).
+- **Rota:** `POST /api/landing/diagnostico` valida com `lerEnvioDiagnostico`
+  (`domain/marketing/diagnostico`: nome, celular com DDD existente, as cinco respostas com opções
+  que existem, r do link se for uuid), limite de 10 por hora por IP (`dentroDoLimite('diagnostico')`),
+  recalcula o diagnóstico com `avaliarQuiz` e grava por `publico.diagnostico_registrar` (anon, pelo
+  servidor). Responde na hora; o CRM roda depois (`rastrearDiagnostico`, `after()`, nunca lança).
+- **Tabela `public.diagnosticos_landing`:** dado da Orkestra, não de um buffet: sem `empresa_id`
+  (fora do `_exigir_escrita`), RLS ligado e nenhum grant para anon ou authenticated. O mesmo
+  WhatsApp em 24 horas atualiza a mesma linha. **LGPD:** a própria função apaga o que passou de 24
+  meses sem envio novo. Leitura só pela conexão administrativa, em `/interno/diagnosticos`.
+- **CRM (evento 6 de `docs/PROSPECCAO_CRM.md`):** lead pelo r ou pelo telefone (cria se não
+  existir), quente, próximo passo "Gui chamar: fez o diagnóstico na landing", etapa `qualificado`
+  para quem está antes dela (`etapaAoFazerDiagnostico`, nunca rebaixa) e a linha do tempo com
+  estado, encaixe e as cinco respostas. A linha guarda o id do lead (`crm_lead_id`).
+- **Privacidade:** a coleta tem aviso e link no próprio formulário. O texto da Privacidade ainda
+  não cita este contato: fica para o advogado (ver `PROXIMOS_PASSOS`), junto com a subida de
+  `VERSAO_DOCUMENTOS`, para não pedir novo aceite a todos os clientes por isso agora.

@@ -57,13 +57,15 @@ src/
     demo/entrar      POST da landing: entra na demo sem senha (sessão de 2 h)
     api/lgpd/        processar (POST, Bearer CRON_SECRET): exclusão definitiva das contas
     api/saude/       GET público para o monitor de disponibilidade (200/503)
-    api/landing/     contar (POST, visitas e cliques agregados da landing)
+    api/landing/     contar (POST, visitas e cliques agregados da landing) e diagnostico (POST,
+                     contato do quiz: isca, §101)
     api/prospeccao/  evento (POST público: abriu a demonstração e montou um orçamento, com ?r=)
     robots.ts, sitemap.ts  indexação (landing, termos, privacidade e vitrines)
     api/cobranca/    asaas (webhook, token no header) e reconciliar (POST, Bearer CRON_SECRET)
     interno/         equipe Orkestra (ORKESTRA_ADMINS + MFA): entrar, mfa, visão geral, radar (§92),
                      empresas/[id] (ações auditadas, "Entrar como esta empresa")
-                     e apresentacoes (uma conta de apresentação por modelo, §88)
+                     apresentacoes (uma conta de apresentação por modelo, §88) e diagnosticos
+                     (contatos do quiz da landing, §101)
     manifest.ts      PWA (ícones em public/icones; service worker em public/sw.js)
     auth/            rotas técnicas: confirm (link do e-mail), callback (Google), sair
     b/[slug]/        página pública do buffet (vitrine com estilo), orcamento (wizard),
@@ -171,7 +173,8 @@ src/
                      guard moduloComAcesso, leituras do OrkMargem
     marketing/       preços da landing (planos_vitrine em cache, tag planos-vitrine), exemplo da
                      demonstração, contagem
-    prospeccao/      CRM de prospecção: cliente (fetch), os cinco eventos, vínculo da empresa com
+    prospeccao/      CRM de prospecção: cliente (fetch), os seis eventos (o 6º: diagnóstico da
+                     landing, §101), vínculo da empresa com
                      o lead (empresas.prospeccao) e execução em segundo plano (§81)
     lgpd/            exportações (ZIP próprio), exclusão definitiva (deps injetadas), Privacidade
     seguranca/       limite de tentativas (publico.limite_acesso)
@@ -317,7 +320,9 @@ validam entrada, chamam o domínio, leem e gravam no banco.
   `domain/auth/destino`); conta nova completa em `/cadastro/completar` (`completar_conta_dono`).
 - **Landing (§62, §80 e §95):** `/` estática (ISR 5 min) e fora do middleware (não toca no
   Auth). Página completa (§95): cabeçalho fixo com "Testar grátis", topo, quiz de diagnóstico
-  (§100, regra em `domain/marketing/quiz`, nada sai da página), para quem é, rotina,
+  (§100, regra em `domain/marketing/quiz`; o resultado só abre com nome e WhatsApp, §101: rota
+  `/api/landing/diagnostico`, `publico.diagnostico_registrar`, tabela `diagnosticos_landing` sem
+  leitura fora do /interno, CRM em segundo plano, falha nossa abre o resultado), para quem é, rotina,
   demonstração e resultado, como funciona, recursos, painel por dentro, preço com o que inclui,
   dúvidas (também em JSON-LD FAQPage), chamada final e rodapé; sem travessão, feita para o
   celular; uma foto só, a do topo (`public/landing/topo-{640,1024,1672}.webp`, sem otimizador:
@@ -338,8 +343,8 @@ validam entrada, chamam o domínio, leem e gravam no banco.
   pessoal). Cadastro pede nome, buffet, tipo de buffet (infantil, casamento e 15 anos, eventos,
   domicílio: escolhe o modelo e o segmento, §90), WhatsApp, e-mail e senha.
 - **CRM de prospecção (§81, `docs/PROSPECCAO_CRM.md`):** o servidor avisa o CRM de prospecção em
-  cinco eventos (abriu a demonstração com `?r=<id do lead>`, montou um orçamento, criou conta,
-  cadastrou pacote, publicou a página). Só por `server/prospeccao` (token `CRM_PROSPECCAO_TOKEN`
+  seis eventos (abriu a demonstração com `?r=<id do lead>`, montou um orçamento, criou conta,
+  cadastrou pacote, publicou a página e, §101, deixou o contato no diagnóstico da landing). Só por `server/prospeccao` (token `CRM_PROSPECCAO_TOKEN`
   só no servidor; sem ele, desligado), sempre em segundo plano (`after()`) e sem nunca lançar: o
   CRM fora do ar não pode atrapalhar cadastro nem página. Etapa nunca é rebaixada
   (`domain/prospeccao`). O vínculo fica em `empresas.prospeccao` (só a conexão administrativa
