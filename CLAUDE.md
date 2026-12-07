@@ -35,7 +35,8 @@ src/
     (auth)/          login (+ verificacao: código da MFA), cadastro (+ completar, para quem entrou
                      pelo Google), recuperar-senha, nova-senha; layout dividido no PC
     (aceite)/app/aceite/  aceite dos Termos e da Privacidade novos (Etapa 9B)
-    (marketing)/     landing em `/` (§95): página de vendas estática completa, imagem de compartilhamento;
+    (marketing)/     landing em `/` (§95): página de vendas estática completa (quiz abaixo do topo, §100),
+                     imagem de compartilhamento;
                      páginas por tipo de buffet `/sistema-para-buffet-*` (§98, SEO)
     (onboarding)/app/comecar/  onboarding guiado: conversa por padrão (§91) ou 5 passos em formulário
     (app)/app/       área logada: leads (Início: funil por padrão ou Lista, §89) e leads/[id] (detalhe com ações), tarefas, agenda
@@ -315,7 +316,8 @@ validam entrada, chamam o domínio, leem e gravam no banco.
   `/auth/callback` → `decidirVoltaExterna` (`server/auth/volta-externa.ts`, regra em
   `domain/auth/destino`); conta nova completa em `/cadastro/completar` (`completar_conta_dono`).
 - **Landing (§62, §80 e §95):** `/` estática (ISR 5 min) e fora do middleware (não toca no
-  Auth). Página completa (§95): cabeçalho fixo com "Testar grátis", topo, para quem é, rotina,
+  Auth). Página completa (§95): cabeçalho fixo com "Testar grátis", topo, quiz de diagnóstico
+  (§100, regra em `domain/marketing/quiz`, nada sai da página), para quem é, rotina,
   demonstração e resultado, como funciona, recursos, painel por dentro, preço com o que inclui,
   dúvidas (também em JSON-LD FAQPage), chamada final e rodapé; sem travessão, feita para o
   celular; uma foto só, a do topo (`public/landing/topo-{640,1024,1672}.webp`, sem otimizador:
