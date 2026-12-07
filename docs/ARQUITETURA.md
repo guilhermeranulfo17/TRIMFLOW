@@ -2377,3 +2377,29 @@ tests/unit/proposta/pdf-premium.test.ts` grava os quatro PDFs (elegante e alegre
 - **Seed:** a assinatura do Buffet Demo passa a R$ 47.
 - **Fica com o dono (não mudou):** implantação assistida de R$ 497 (`VALOR_IMPLANTACAO_CENTAVOS`,
   mostrada na landing) e os preços dos módulos de Nossas soluções.
+
+## 100. Quiz de diagnóstico na landing (dezembro de 2026)
+
+Logo abaixo do topo, a seção `#diagnostico` (`components/marketing/quiz.tsx`) faz cinco perguntas,
+uma por vez, à dona do buffet e termina com um diagnóstico: o estado do atendimento, o encaixe com o
+Orkestra e por que ele faz sentido para ela.
+
+- **Regra no domínio:** `domain/marketing/quiz` (`PERGUNTAS_QUIZ`, `avaliarQuiz`), testada em
+  `tests/unit/marketing/quiz.test.ts`. A 1ª pergunta (pedidos por mês) mede o volume; as outras
+  quatro, uma área cada (resposta, retorno, agenda, documentos), valem de 0 a 3 pontos.
+  - **Estado** pela soma das áreas (0 a 12): até 3 "Operação organizada", até 7 "Crescendo no
+    improviso", acima disso "No limite".
+  - **Encaixe** por soma + volume: 8 ou mais alto, 4 ou mais bom, abaixo parcial.
+  - **Motivos:** as áreas com ponto, da mais grave para a menos (empate na ordem das áreas), no
+    máximo três; cada uma com o sinal que ela contou e o que o Orkestra faz **hoje** para isso.
+    Sem nenhuma área com ponto, o motivo é o link que vende fora do horário.
+- **Sem número inventado:** nada de "você perde X festas" ou "R$ Y por mês". O texto fala só do
+  que ela respondeu e do que o produto já faz. Sem travessão (o teste confere).
+- **Nada sai da página:** as respostas ficam no estado do componente; não há contagem nem envio
+  (o e2e confere que nenhuma requisição sai). Contar quem termina o quiz pediria um evento novo em
+  `publico.landing_contar` (migration no check da contagem): fica para quando for preciso.
+- **Saídas do resultado:** "Testar grátis por N dias" (o mesmo `BotaoTeste`, contado como clique de
+  teste), "Ver o link de orçamento funcionando" (`#demonstracao`) e "Refazer o diagnóstico".
+- **Acessibilidade:** opções como `radio` num `radiogroup`, progresso em `progressbar`, contador
+  com `aria-live`; a cada passo o foco vai ao título novo (só depois da 1ª interação, para não
+  rolar a página na entrada).

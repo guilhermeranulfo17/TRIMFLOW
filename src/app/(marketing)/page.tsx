@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Demonstracao } from '@/components/marketing/demonstracao';
 import { CapturaProspeccao } from '@/components/marketing/prospeccao';
+import { Quiz } from '@/components/marketing/quiz';
 import { RastreioLanding } from '@/components/marketing/rastreio';
 import {
   Cabecalho,
@@ -60,8 +61,8 @@ function whatsappVendas(): string | null {
 }
 
 /**
- * Landing completa (§95): cabeçalho fixo com "Testar grátis", topo com o link no celular, para
- * quem é, a rotina sem e com o Orkestra, demonstração (o "Buffet Exemplo" com os passos reais do
+ * Landing completa (§95): cabeçalho fixo com "Testar grátis", topo com o link no celular, o quiz
+ * de diagnóstico (§100), para quem é, a rotina sem e com o Orkestra, demonstração (o "Buffet Exemplo" com os passos reais do
  * link público) e o resultado, como funciona, recursos, painel por dentro, um preço com o que
  * inclui, dúvidas, chamada final e rodapé completo.
  */
@@ -84,6 +85,7 @@ export default async function Landing() {
       <Cabecalho />
       <main>
         <Topo diasTeste={DIAS_TESTE_GRATIS} />
+        <Quiz diasTeste={DIAS_TESTE_GRATIS} />
         <ParaQuem />
         <Rotina />
         <Demonstracao exemplo={exemplo} />

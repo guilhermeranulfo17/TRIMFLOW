@@ -44,10 +44,11 @@ test('é a landing (sem redirecionar), com todas as seções, e não chama o Aut
     'href',
     '#demonstracao',
   );
-  // topo, para quem, rotina, demonstração, resultado, como funciona, recursos, painel, preço,
-  // dúvidas e chamada final
-  await expect(page.locator('main > section')).toHaveCount(11);
+  // topo, diagnóstico (quiz), para quem, rotina, demonstração, resultado, como funciona,
+  // recursos, painel, preço, dúvidas e chamada final
+  await expect(page.locator('main > section')).toHaveCount(12);
   for (const titulo of [
+    'Onde o seu buffet está perdendo festas?',
     'Você conhece essa rotina.',
     'É assim que o pedido chega pra você.',
     'Do cadastro ao primeiro pedido.',
@@ -66,6 +67,61 @@ test('é a landing (sem redirecionar), com todas as seções, e não chama o Aut
   await page.waitForLoadState('networkidle');
   expect(auth).toEqual([]);
   expect(await semRolagemHorizontal(page)).toBe(true);
+});
+
+test('quiz logo abaixo do topo: cinco perguntas, voltar, diagnóstico e refazer, sem enviar nada', async ({
+  page,
+}) => {
+  const envios: string[] = [];
+  page.on('request', (r) => {
+    if (ehEnvio(r.method(), r.url())) envios.push(r.url());
+  });
+  await page.goto('/');
+  // é a seção que vem logo depois do topo
+  await expect(page.locator('main > section').nth(1)).toHaveAttribute('id', 'diagnostico');
+  const quiz = page.getByTestId('quiz');
+  await expect(quiz).toContainText('Pergunta 1 de 5');
+  await expect(quiz.getByTestId('quiz-voltar')).toHaveCount(0);
+
+  // responde a 1ª, volta e a escolha continua marcada
+  await quiz.getByRole('radio', { name: 'Mais de 60' }).click();
+  await expect(quiz).toContainText('Pergunta 2 de 5');
+  await quiz.getByTestId('quiz-voltar').click();
+  await expect(quiz).toContainText('Pergunta 1 de 5');
+  await expect(quiz.getByRole('radio', { name: 'Mais de 60' })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  );
+
+  // tudo na pior situação: no limite, encaixe alto e três motivos
+  for (let i = 0; i < 5; i++) {
+    await expect(quiz).toContainText(`Pergunta ${i + 1} de 5`);
+    await quiz.getByTestId('quiz-opcao').nth(3).click();
+  }
+  const resultado = quiz.getByTestId('quiz-resultado');
+  await expect(resultado).toHaveAttribute('data-estado', 'limite');
+  await expect(resultado.getByRole('heading', { name: 'No limite' })).toBeFocused();
+  await expect(resultado.getByTestId('quiz-encaixe')).toHaveAttribute('data-encaixe', 'alto');
+  await expect(resultado).toContainText('Com mais de 60 pedidos por mês');
+  await expect(resultado.getByTestId('quiz-motivos').locator('li')).toHaveCount(3);
+  const teste = resultado.getByRole('link', { name: 'Testar grátis por 14 dias' });
+  await expect(teste).toHaveAttribute('href', '/cadastro');
+  await expect(teste).toHaveAttribute('data-cta-teste');
+  await expect(
+    resultado.getByRole('link', { name: 'Ver o link de orçamento funcionando' }),
+  ).toHaveAttribute('href', '#demonstracao');
+  expect(normal(await resultado.innerText())).not.toMatch(/[—–]/);
+
+  // tudo em ordem: organizado, e o motivo é vender enquanto descansa
+  await resultado.getByTestId('quiz-refazer').click();
+  await expect(quiz).toContainText('Pergunta 1 de 5');
+  for (let i = 0; i < 5; i++) await quiz.getByTestId('quiz-opcao').nth(0).click();
+  await expect(quiz.getByTestId('quiz-resultado')).toHaveAttribute('data-estado', 'organizado');
+  await expect(quiz.getByTestId('quiz-encaixe')).toHaveAttribute('data-encaixe', 'parcial');
+  await expect(quiz.getByTestId('quiz-motivos')).toContainText('Vender enquanto você descansa');
+
+  expect(await semRolagemHorizontal(page)).toBe(true);
+  expect(envios).toEqual([]);
 });
 
 test('um preço só, vindo do banco: sem outro plano, sem anual e sem valor de implantação', async ({

@@ -5,3 +5,4 @@ export * from './demonstracao';
 export * from './landing';
 export * from './segmentos';
 export * from './pixels';
+export * from './quiz';
