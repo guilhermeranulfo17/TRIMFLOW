@@ -1,8 +1,9 @@
 /*
  * Quiz da landing (§100): cinco perguntas para a dona do buffet logo abaixo do topo e, no fim, o
- * diagnóstico do atendimento, o encaixe com o Orkestra e por que ele faz sentido. Tudo roda no
- * navegador: nenhuma resposta sai da página. Só promete o que o produto faz hoje e nunca usa
- * número inventado (estatística, nota, porcentagem).
+ * diagnóstico do atendimento, o encaixe com o Orkestra e por que ele faz sentido. O diagnóstico
+ * abre depois que ela deixa nome e WhatsApp (isca, §101: domain/marketing/diagnostico); o servidor
+ * recalcula com esta mesma função. Só promete o que o produto faz hoje e nunca usa número
+ * inventado (estatística, nota, porcentagem).
  */
 
 /** As quatro frentes que o Orkestra resolve, na ordem de desempate. */

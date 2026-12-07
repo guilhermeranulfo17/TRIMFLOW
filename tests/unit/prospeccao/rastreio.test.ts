@@ -3,6 +3,7 @@ import { criarClienteCrm, ErroCrm } from '@/server/prospeccao/cliente';
 import {
   abriuDemonstracao,
   criouConta,
+  fezDiagnostico,
   marcoDaConta,
   montouOrcamento,
 } from '@/server/prospeccao/rastreio';
@@ -189,6 +190,55 @@ describe('4 e 5. marcos da conta', () => {
     await marcoDaConta(crm, lead.id, 'pagina');
     expect(falso.textosDe(lead.id)).toEqual(['Cadastrou pacote', 'Publicou a página']);
     expect(falso.leads.get(lead.id)!.etapa).toBe('demo_marcada');
+  });
+});
+
+describe('6. fez o diagnóstico da landing', () => {
+  const DIAG = {
+    r: null,
+    whatsappE164: '+5534991355450',
+    nome: 'Ana Souza',
+    texto: 'Fez o diagnóstico da landing: No limite, encaixe alto. Pedidos por mês: Mais de 60',
+  };
+
+  it('sem lead: cria quente e qualificado, com o texto do diagnóstico', async () => {
+    const { falso, crm } = montar();
+    const id = await fezDiagnostico(crm, DIAG);
+    expect(id).not.toBeNull();
+    expect(falso.leads.get(id!)).toMatchObject({
+      telefone: '5534991355450',
+      contato: 'Ana Souza',
+      temperatura: 'quente',
+      proximo_passo: 'Gui chamar: fez o diagnóstico na landing',
+      etapa: 'qualificado',
+    });
+    expect(falso.textosDe(id!)).toEqual([DIAG.texto]);
+  });
+
+  it('lead do link com outro número: atualiza o do link, não rebaixa e anota o número', async () => {
+    const { falso, crm } = montar();
+    const lead = falso.semear({ telefone: '5511988887777', etapa: 'demo_marcada' });
+    expect(await fezDiagnostico(crm, { ...DIAG, r: lead.id })).toBe(lead.id);
+    expect(falso.leads.size).toBe(1);
+    expect(falso.leads.get(lead.id)).toMatchObject({
+      etapa: 'demo_marcada',
+      temperatura: 'quente',
+    });
+    expect(falso.textosDe(lead.id)).toEqual([`${DIAG.texto}. WhatsApp informado (34) 99135-5450`]);
+  });
+
+  it('sem r: acha o lead pelo WhatsApp e sobe abordado para qualificado', async () => {
+    const { falso, crm } = montar();
+    const lead = falso.semear({ telefone: '553491355450', etapa: 'abordado' });
+    expect(await fezDiagnostico(crm, DIAG)).toBe(lead.id);
+    expect(falso.leads.size).toBe(1);
+    expect(falso.leads.get(lead.id)!.etapa).toBe('qualificado');
+  });
+
+  it('WhatsApp que não é do Brasil: não envia nada', async () => {
+    const { falso, crm } = montar();
+    expect(await fezDiagnostico(crm, { ...DIAG, whatsappE164: '+351912345678' })).toBeNull();
+    expect(falso.chamadas).toEqual([]);
   });
 });
 

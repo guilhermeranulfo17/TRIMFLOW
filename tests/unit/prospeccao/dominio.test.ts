@@ -4,6 +4,9 @@ import {
   ETAPAS_CRM,
   etapaAoAbrirDemonstracao,
   etapaAoCriarConta,
+  etapaAoFazerDiagnostico,
+  camposDoDiagnostico,
+  PROXIMO_PASSO_DIAGNOSTICO,
   eventoDemonstracao,
   idDoLead,
   mesmoTelefone,
@@ -113,5 +116,34 @@ describe('textos e campos do cadastro', () => {
     });
     expect(camposDaConta({ nome: 'Ana', buffet: 'Buffet Sol', leadNovo: false })).toEqual(fixo);
     expect(PROXIMO_PASSO_CONTA).toBe('Gui chamar: criou conta no teste');
+  });
+});
+
+describe('fez o diagnóstico da landing (§101)', () => {
+  it('lead novo, frio e etapas antes de qualificado viram qualificado; o resto fica', () => {
+    for (const e of [null, undefined, '', 'frio', 'novo', 'abordado', 'respondeu']) {
+      expect(etapaAoFazerDiagnostico(e)).toBe('qualificado');
+    }
+    for (const e of [
+      'qualificado',
+      'demo_marcada',
+      'demo_feita',
+      'proposta',
+      'fechado',
+      'perdido',
+      'outra',
+    ]) {
+      expect(etapaAoFazerDiagnostico(e)).toBeNull();
+    }
+  });
+
+  it('campos: contato, WhatsApp, quente e o próximo passo da equipe', () => {
+    expect(camposDoDiagnostico({ nome: ' Ana ' })).toEqual({
+      contato: 'Ana',
+      tem_whatsapp: 'sim',
+      temperatura: 'quente',
+      proximo_passo: PROXIMO_PASSO_DIAGNOSTICO,
+    });
+    expect(PROXIMO_PASSO_DIAGNOSTICO).toBe('Gui chamar: fez o diagnóstico na landing');
   });
 });

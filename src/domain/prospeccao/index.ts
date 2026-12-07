@@ -44,6 +44,18 @@ export function etapaAoCriarConta(atual: string | null | undefined): EtapaCrm | 
   return i >= 0 && i < ordem('demo_marcada') ? 'demo_marcada' : null;
 }
 
+/**
+ * Fez o diagnóstico da landing e deixou o contato (§101): lead novo, `frio` ou antes de
+ * `qualificado` vira `qualificado`. Daí em diante (e `perdido`) fica como está. Nunca rebaixa.
+ */
+export function etapaAoFazerDiagnostico(atual: string | null | undefined): EtapaCrm | null {
+  if (atual === null || atual === undefined || atual === '' || atual === 'frio') {
+    return 'qualificado';
+  }
+  const i = ordem(atual);
+  return i >= 0 && i < ordem('qualificado') ? 'qualificado' : null;
+}
+
 // ---------------------------------------------------------------------------
 // Link com ?r=<id do lead no CRM>
 // ---------------------------------------------------------------------------
@@ -137,5 +149,17 @@ export function camposDaConta(o: { nome: string; buffet: string; leadNovo: boole
     tem_whatsapp: 'sim',
     temperatura: 'quente',
     proximo_passo: PROXIMO_PASSO_CONTA,
+  };
+}
+
+export const PROXIMO_PASSO_DIAGNOSTICO = 'Gui chamar: fez o diagnóstico na landing';
+
+/** Campos do lead quando ela deixa o contato no diagnóstico (fora telefone e etapa). */
+export function camposDoDiagnostico(o: { nome: string }) {
+  return {
+    contato: o.nome.trim(),
+    tem_whatsapp: 'sim',
+    temperatura: 'quente',
+    proximo_passo: PROXIMO_PASSO_DIAGNOSTICO,
   };
 }

@@ -23,3 +23,13 @@ export function mascaraCpf(entrada: string): string {
   if (d.length <= 9) return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6)}`;
   return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;
 }
+
+/**
+ * Conferência leve no navegador (sem libphonenumber): DDD + 9 dígitos começando com 9. A validação
+ * de verdade (DDD existente) é do servidor, com `celularBRParaE164`.
+ */
+export function pareceCelularBR(entrada: string): boolean {
+  let d = entrada.replace(/\D/g, '');
+  if (d.startsWith('55') && d.length === 13) d = d.slice(2);
+  return /^[1-9]\d9\d{8}$/.test(d);
+}
