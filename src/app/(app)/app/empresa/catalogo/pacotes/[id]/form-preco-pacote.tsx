@@ -86,14 +86,14 @@ export function FormPrecoPacote({
             <label
               key={m.valor}
               className={cn(
-                'rounded-card flex min-h-11 cursor-pointer gap-3 border p-3 text-sm',
-                modelo === m.valor && 'border-primary bg-accent/50',
+                'rounded-card denso:min-h-9 flex min-h-11 cursor-pointer gap-3 border p-3 text-sm',
+                modelo === m.valor && 'border-primary-texto bg-accent/50',
               )}
             >
               <input
                 type="radio"
                 value={m.valor}
-                className="accent-primary mt-0.5 size-5 shrink-0"
+                className="mt-0.5 shrink-0"
                 {...form.register('modeloPreco', {
                   // Faixas só valem no modelo por faixa: some com elas no outro modelo (e o
                   // formulário não fica preso em erros escondidos).
@@ -139,7 +139,10 @@ export function FormPrecoPacote({
           )}
           <ul className="space-y-2">
             {fields.map((campo, i) => (
-              <li key={campo.id} className="rounded-card flex items-start gap-2 border p-3">
+              <li
+                key={campo.id}
+                className="flex items-start gap-2 border-b pb-4 last:border-b-0 last:pb-0"
+              >
                 <div className="grid min-w-0 flex-1 grid-cols-2 gap-3">
                   <Campo
                     id={`faixa-ate-${i}`}

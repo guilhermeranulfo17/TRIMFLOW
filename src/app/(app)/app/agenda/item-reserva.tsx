@@ -6,8 +6,9 @@ import { useState, useTransition } from 'react';
 import { SeloEstado } from '@/components/app/agenda/estados';
 import Link from 'next/link';
 import { CampoDinheiro } from '@/components/app/campos/campo-dinheiro';
+import { Selo } from '@/components/app/selo';
 import { useToast } from '@/components/app/toast';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { prazoRestante } from '@/domain/agenda';
@@ -50,9 +51,9 @@ export function ItemReserva({
     });
 
   return (
-    <div className="bg-muted/40 space-y-2 rounded-md border p-3" data-testid="item-reserva">
+    <div className="bg-card rounded-card space-y-2.5 border p-4" data-testid="item-reserva">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-semibold break-words">{reserva.clienteNome}</p>
+        <p className="font-medium break-words">{reserva.clienteNome}</p>
         <span className="flex items-center gap-1.5">
           {reserva.veioDoLink && <SeloLink />}
           {reserva.contratoStatus && <SeloStatusContrato status={reserva.contratoStatus} curto />}
@@ -64,7 +65,7 @@ export function ItemReserva({
           Lead:{' '}
           <Link
             href={`/app/leads/${reserva.leadId}`}
-            className="text-primary-texto font-semibold underline-offset-2 hover:underline"
+            className="text-primary-texto font-medium underline-offset-2 hover:underline"
             data-testid="abrir-lead"
           >
             {reserva.leadNome ?? 'Abrir lead'}
@@ -80,7 +81,7 @@ export function ItemReserva({
         {reserva.clienteWhatsapp && (
           <div className="col-span-2">
             <a
-              className="text-primary-texto underline-offset-2 hover:underline"
+              className="text-foreground font-medium tabular-nums underline-offset-2 hover:underline"
               href={`https://wa.me/${reserva.clienteWhatsapp.replace('+', '')}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -110,14 +111,14 @@ export function ItemReserva({
         <div className="flex flex-wrap items-center gap-2" data-testid="ficha-cozinha">
           <a
             href={`/app/agenda/ficha/${reserva.id}/pdf`}
-            className="rounded-control hover:bg-accent inline-flex min-h-9 items-center gap-1.5 border px-3 text-sm font-semibold"
+            className={buttonVariants({ variant: 'outline', size: 'sm' })}
           >
-            <ChefHat className="size-4" aria-hidden />
+            <ChefHat aria-hidden />
             Ficha da cozinha
           </a>
           <a
             href={`/app/agenda/ficha/${reserva.id}/csv`}
-            className="text-primary-texto inline-flex min-h-9 items-center px-1 text-sm font-semibold underline-offset-2 hover:underline"
+            className={buttonVariants({ variant: 'ghost', size: 'sm' })}
           >
             Planilha
           </a>
@@ -143,7 +144,7 @@ export function ItemReserva({
       )}
 
       {modo === 'confirmar' && (
-        <div className="bg-card space-y-2 rounded-md border p-3">
+        <div className="bg-muted/50 rounded-control space-y-3 border p-3">
           <div className="grid grid-cols-2 gap-2">
             <label className="space-y-1 text-sm">
               <span className="font-medium">Sinal</span>
@@ -175,7 +176,7 @@ export function ItemReserva({
       )}
 
       {modo === 'estender' && (
-        <div className="bg-card flex flex-wrap items-center gap-2 rounded-md border p-3">
+        <div className="bg-muted/50 rounded-control flex flex-wrap items-center gap-2 border p-3">
           <span className="text-sm font-medium">Mais</span>
           {[12, 24, 48].map((h) => (
             <Button
@@ -196,7 +197,7 @@ export function ItemReserva({
       )}
 
       {modo === 'cancelar' && (
-        <div className="bg-card space-y-2 rounded-md border p-3">
+        <div className="bg-muted/50 rounded-control space-y-3 border p-3">
           <label className="block space-y-1 text-sm">
             <span className="font-medium">Motivo do cancelamento (opcional)</span>
             <Textarea rows={2} value={motivo} onChange={(e) => setMotivo(e.target.value)} />
@@ -226,12 +227,5 @@ export function ItemReserva({
 
 /** Reserva pedida pelo próprio cliente no link público. */
 export function SeloLink() {
-  return (
-    <span
-      className="bg-accent text-accent-foreground rounded-full px-2 py-0.5 text-xs font-semibold"
-      data-testid="selo-link"
-    >
-      Veio do link
-    </span>
-  );
+  return <Selo data-testid="selo-link">Veio do link</Selo>;
 }

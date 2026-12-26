@@ -56,7 +56,7 @@ export function LembretePush() {
     >
       <BellRing className="text-info mt-0.5 size-5 shrink-0" aria-hidden />
       <div className="min-w-0 flex-1">
-        <p className="font-semibold">Receba os avisos neste aparelho</p>
+        <p className="font-medium">Receba os avisos neste aparelho</p>
         <p className="text-muted-foreground">
           {mostrar === 'iphone'
             ? 'No iPhone, instale o Orkestra na Tela de Início (Compartilhar → Adicionar à Tela de Início) e ative os avisos.'
@@ -64,7 +64,7 @@ export function LembretePush() {
         </p>
         <Link
           href="/app/conta/avisos"
-          className="text-primary-texto mt-1 inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline"
+          className="text-primary-texto denso:min-h-9 mt-1 inline-flex min-h-11 items-center font-medium underline-offset-4 hover:underline"
         >
           Ativar agora
         </Link>
@@ -72,7 +72,7 @@ export function LembretePush() {
       <button
         type="button"
         onClick={pausar}
-        className="text-muted-foreground hover:text-foreground grid size-11 shrink-0 place-items-center"
+        className="text-muted-foreground hover:text-foreground denso:size-9 grid size-11 shrink-0 place-items-center"
         aria-label="Agora não"
       >
         <X className="size-4" aria-hidden />

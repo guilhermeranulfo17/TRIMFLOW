@@ -21,7 +21,7 @@ import {
 import { ResultadoSimulacao } from './resultado';
 
 const campo =
-  'h-11 w-full min-w-0 rounded-control border border-input bg-card px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm';
+  'h-11 denso:h-9 w-full min-w-0 rounded-control border border-input bg-card px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm';
 
 function Campo({
   id,
@@ -149,11 +149,11 @@ export function Simulador({
   }
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-2">
+    <div className="grid items-start gap-6 lg:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_22rem]">
       <Card>
         <CardHeader>
           <CardTitle>
-            <h2 className="text-lg">Festa</h2>
+            <h2 className="text-sm font-semibold">Festa</h2>
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -237,8 +237,8 @@ export function Simulador({
               )}
             </div>
 
-            <fieldset className="rounded-control space-y-3 border p-3">
-              <legend className="px-1 text-sm font-semibold">Convidados</legend>
+            <fieldset className="space-y-3 pt-2">
+              <legend className="text-sm font-semibold">Convidados</legend>
               <div className="grid grid-cols-2 gap-3">
                 <Campo id="sim-adultos" rotulo="Adultos">
                   <input
@@ -284,8 +284,8 @@ export function Simulador({
             </Campo>
 
             {extras.length > 0 && (
-              <fieldset className="rounded-control space-y-3 border p-3">
-                <legend className="px-1 text-sm font-semibold">Opcionais (quantidade)</legend>
+              <fieldset className="space-y-3 pt-2">
+                <legend className="text-sm font-semibold">Opcionais (quantidade)</legend>
                 {extras.map((o) => (
                   <div key={o.id} className="flex items-center justify-between gap-3">
                     <label htmlFor={`sim-opcional-${o.id}`} className="min-w-0 flex-1 text-sm">

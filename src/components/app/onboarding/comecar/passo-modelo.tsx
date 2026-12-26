@@ -100,7 +100,7 @@ export function PassoModelo({
           <li key={i.titulo} className="flex items-start gap-3 p-4">
             <i.icone className="text-primary-texto mt-0.5 size-5 shrink-0" aria-hidden />
             <div className="min-w-0">
-              <p className="font-semibold">{i.titulo}</p>
+              <p className="font-medium">{i.titulo}</p>
               <p className="text-muted-foreground text-sm">{i.texto}</p>
             </div>
           </li>
@@ -115,14 +115,14 @@ export function PassoModelo({
           {!trocando ? (
             <button
               type="button"
-              className="text-primary-texto min-h-11 text-left text-sm font-semibold"
+              className="text-primary-texto denso:min-h-9 min-h-11 text-left text-sm font-medium"
               onClick={() => setTrocando(true)}
             >
               Seu buffet é de outro tipo? Trocar o modelo
             </button>
           ) : (
             <fieldset disabled={carregando}>
-              <legend className="font-semibold">Escolha o modelo do seu buffet</legend>
+              <legend className="font-medium">Escolha o modelo do seu buffet</legend>
               <p className="text-muted-foreground text-sm">
                 O catálogo de exemplo de agora é trocado pelo do modelo escolhido.
               </p>
@@ -131,8 +131,8 @@ export function PassoModelo({
                   <label
                     key={m.chave}
                     className={cn(
-                      'rounded-control hover:border-ring has-focus-visible:ring-ring/50 flex min-h-11 cursor-pointer flex-col gap-1 border p-3 has-focus-visible:ring-[3px]',
-                      escolhido === m.chave && 'border-primary bg-secondary',
+                      'rounded-control hover:border-ring has-focus-visible:ring-ring/50 denso:min-h-9 flex min-h-11 cursor-pointer flex-col gap-1 border p-3 has-focus-visible:ring-[3px]',
+                      escolhido === m.chave && 'border-primary-texto bg-secondary',
                     )}
                     data-testid={`modelo-${m.chave}`}
                   >
@@ -144,7 +144,7 @@ export function PassoModelo({
                       checked={escolhido === m.chave}
                       onChange={() => setEscolhido(m.chave)}
                     />
-                    <span className="font-semibold">{m.rotulo}</span>
+                    <span className="font-medium">{m.rotulo}</span>
                     <span className="text-muted-foreground text-xs">{m.descricao}</span>
                   </label>
                 ))}

@@ -17,7 +17,7 @@ import { ativarModeloContrato, salvarModeloContrato } from '@/server/actions/con
  */
 
 const CAMPO =
-  'rounded-control border-input bg-background focus-visible:ring-ring/50 mt-1 block w-full border px-3 text-base font-normal focus-visible:ring-[3px] focus-visible:outline-none';
+  'rounded-control border-input bg-card focus-visible:ring-ring/50 mt-1 block w-full border px-3 text-base font-normal md:text-sm focus-visible:ring-[3px] focus-visible:outline-none';
 
 type Modelo = {
   id: string | null;
@@ -93,10 +93,10 @@ export function EditorModelo({
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
       <div className="bg-card rounded-card flex min-w-0 flex-col gap-4 border p-4">
-        <label className="text-sm font-semibold">
+        <label className="text-sm font-medium">
           Nome do modelo
           <input
-            className={`${CAMPO} h-11`}
+            className={`${CAMPO} denso:h-9 h-11`}
             value={titulo}
             maxLength={120}
             onChange={(e) => setTitulo(e.target.value)}
@@ -107,7 +107,7 @@ export function EditorModelo({
           {ROTULO_SEGMENTO[modelo.segmento]}
           {modelo.id && ` · versão ${modelo.versao}`}
         </p>
-        <label className="text-sm font-semibold">
+        <label className="text-sm font-medium">
           Texto
           <textarea
             ref={texto}
@@ -126,7 +126,7 @@ export function EditorModelo({
           orçamento.
         </p>
         {!analise.ok && (
-          <ul className="text-erro text-sm font-semibold" role="alert" data-testid="erros-modelo">
+          <ul className="text-erro text-sm font-medium" role="alert" data-testid="erros-modelo">
             {analise.erros.map((e) => (
               <li key={e}>{e}</li>
             ))}
@@ -136,18 +136,18 @@ export function EditorModelo({
 
       <aside className="flex flex-col gap-4 lg:sticky lg:top-6">
         <section className="bg-card rounded-card flex flex-col gap-3 border p-4">
-          <h2 className="font-bold">Multas de cancelamento</h2>
+          <h2 className="text-sm font-semibold">Multas de cancelamento</h2>
           <ul className="flex flex-col gap-2">
             {faixas.map((f, i) => (
               <li key={i} className="flex items-end gap-2">
-                <label className="flex-1 text-xs font-semibold">
+                <label className="flex-1 text-xs font-medium">
                   A partir de (dias antes)
                   <input
                     type="number"
                     min={0}
                     max={730}
                     inputMode="numeric"
-                    className={`${CAMPO} h-11`}
+                    className={`${CAMPO} denso:h-9 h-11`}
                     value={f.diasAntes}
                     onChange={(e) =>
                       setFaixas((l) =>
@@ -160,14 +160,14 @@ export function EditorModelo({
                     }
                   />
                 </label>
-                <label className="w-20 text-xs font-semibold">
+                <label className="w-20 text-xs font-medium">
                   Multa (%)
                   <input
                     type="number"
                     min={0}
                     max={100}
                     inputMode="numeric"
-                    className={`${CAMPO} h-11`}
+                    className={`${CAMPO} denso:h-9 h-11`}
                     value={Math.round(f.multaBp / 100)}
                     onChange={(e) =>
                       setFaixas((l) =>
@@ -186,7 +186,7 @@ export function EditorModelo({
                 </label>
                 <button
                   type="button"
-                  className="hover:bg-accent grid size-11 shrink-0 place-items-center rounded-full"
+                  className="hover:bg-accent denso:size-9 rounded-control grid size-11 shrink-0 place-items-center"
                   aria-label={`Tirar a faixa ${i + 1}`}
                   disabled={faixas.length <= 1}
                   onClick={() => setFaixas((l) => l.filter((_, j) => j !== i))}
@@ -199,34 +199,34 @@ export function EditorModelo({
           {faixas.length < 6 && (
             <button
               type="button"
-              className="text-primary-texto inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-semibold"
+              className="text-primary-texto denso:min-h-9 inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-medium"
               onClick={() => setFaixas((l) => [...l, { diasAntes: 0, multaBp: 0 }])}
             >
               <Plus className="size-4" aria-hidden />
               Faixa
             </button>
           )}
-          <label className="text-sm font-semibold">
+          <label className="text-sm font-medium">
             Prazo para remarcar (dias antes)
             <input
               type="number"
               min={0}
               max={365}
               inputMode="numeric"
-              className={`${CAMPO} h-11`}
+              className={`${CAMPO} denso:h-9 h-11`}
               value={remarcacao}
               onChange={(e) => setRemarcacao(Math.max(0, Number(e.target.value) || 0))}
             />
           </label>
-          <label className="flex min-h-11 items-start gap-3 text-sm">
+          <label className="denso:min-h-9 flex min-h-11 items-start gap-3 text-sm">
             <input
               type="checkbox"
-              className="accent-primary mt-0.5 size-5"
+              className="mt-0.5 shrink-0"
               checked={usoImagem}
               onChange={(e) => setUsoImagem(e.target.checked)}
             />
             <span>
-              <span className="font-semibold">Cláusula de uso de imagem</span>
+              <span className="font-medium">Cláusula de uso de imagem</span>
               <span className="text-muted-foreground block">
                 Liga o trecho entre {'{{#uso_imagem}}'} e {'{{/uso_imagem}}'}.
               </span>
@@ -235,17 +235,17 @@ export function EditorModelo({
         </section>
 
         <section className="bg-card rounded-card flex flex-col gap-2 border p-4">
-          <h2 className="font-bold">Variáveis</h2>
+          <h2 className="text-sm font-semibold">Variáveis</h2>
           <p className="text-muted-foreground text-sm">Toque para inserir no texto.</p>
           <ul className="flex max-h-72 flex-col overflow-y-auto">
             {variaveis.map((v) => (
               <li key={v.nome}>
                 <button
                   type="button"
-                  className="hover:bg-accent flex min-h-11 w-full flex-col items-start rounded-md px-2 text-left text-sm"
+                  className="hover:bg-accent denso:min-h-9 flex min-h-11 w-full flex-col items-start rounded-md px-2 text-left text-sm"
                   onClick={() => inserir(`{{${v.nome}}}`)}
                 >
-                  <span className="font-semibold">{v.rotulo}</span>
+                  <span className="font-medium">{v.rotulo}</span>
                   <span className="text-muted-foreground font-mono text-xs">{`{{${v.nome}}}`}</span>
                 </button>
               </li>
@@ -254,10 +254,10 @@ export function EditorModelo({
               <li key={b.nome}>
                 <button
                   type="button"
-                  className="hover:bg-accent flex min-h-11 w-full flex-col items-start rounded-md px-2 text-left text-sm"
+                  className="hover:bg-accent denso:min-h-9 flex min-h-11 w-full flex-col items-start rounded-md px-2 text-left text-sm"
                   onClick={() => inserir(`{{#${b.nome}}}\n\n{{/${b.nome}}}`)}
                 >
-                  <span className="font-semibold">{b.rotulo} (bloco)</span>
+                  <span className="font-medium">{b.rotulo} (bloco)</span>
                   <span className="text-muted-foreground font-mono text-xs">{`{{#${b.nome}}} … {{/${b.nome}}}`}</span>
                 </button>
               </li>
@@ -266,7 +266,7 @@ export function EditorModelo({
         </section>
 
         {erro && (
-          <p className="text-erro text-sm font-semibold" role="alert">
+          <p className="text-erro text-sm font-medium" role="alert">
             {erro}
           </p>
         )}
@@ -274,7 +274,7 @@ export function EditorModelo({
           type="button"
           onClick={salvar}
           disabled={pendente || !analise.ok}
-          className="min-h-12 w-full"
+          className="denso:min-h-10 min-h-12 w-full"
           data-testid="salvar-modelo"
         >
           {pendente ? (
@@ -298,11 +298,11 @@ export function AlternarModelo({ id, ativo }: { id: string; ativo: boolean }) {
   const router = useRouter();
   const [pendente, iniciar] = useTransition();
   return (
-    <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
+    <label className="denso:min-h-9 flex min-h-11 items-center gap-2 text-sm font-medium">
       <input
         type="checkbox"
         role="switch"
-        className="accent-primary size-5"
+        className="shrink-0"
         checked={ativo}
         disabled={pendente}
         onChange={(e) =>

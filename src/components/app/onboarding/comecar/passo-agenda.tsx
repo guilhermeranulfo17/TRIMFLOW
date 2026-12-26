@@ -52,7 +52,7 @@ export function PassoAgenda({ inicial }: { inicial: AgendaRapida }) {
       </p>
       {soNoCliente ? (
         <section className="flex flex-col gap-3" data-testid="atendimento-no-cliente">
-          <h2 className="font-semibold">Atendimento na casa do cliente</h2>
+          <h2 className="font-medium">Atendimento na casa do cliente</h2>
           {espacos.map((e, i) => (
             <div key={e.id} className="bg-card rounded-card grid grid-cols-2 gap-3 border p-4">
               <label className="flex flex-col gap-1.5 text-sm font-medium">
@@ -93,7 +93,7 @@ export function PassoAgenda({ inicial }: { inicial: AgendaRapida }) {
         </section>
       ) : (
         <section className="flex flex-col gap-3">
-          <h2 className="font-semibold">Espaços</h2>
+          <h2 className="font-medium">Espaços</h2>
           {espacos.map((e, i) => (
             <div
               key={e.id}
@@ -132,7 +132,7 @@ export function PassoAgenda({ inicial }: { inicial: AgendaRapida }) {
         </section>
       )}
       <section className="flex flex-col gap-3">
-        <h2 className="font-semibold">Turnos</h2>
+        <h2 className="font-medium">Turnos</h2>
         {turnos.map((t, i) => (
           <div
             key={t.id}

@@ -19,7 +19,7 @@ export function LinkEntrar() {
   return (
     <Link
       href={logado ? '/app/leads' : '/login'}
-      className="focus-visible:ring-ring/60 -mr-3 inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-white/80 transition-colors hover:text-white focus-visible:ring-[3px] focus-visible:outline-none"
+      className="focus-visible:ring-ring/60 inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-white/80 transition-colors hover:text-white focus-visible:ring-[3px] focus-visible:outline-none"
       data-testid={logado ? 'ir-para-painel' : 'entrar'}
     >
       {logado ? 'Ir para o painel' : 'Entrar'}

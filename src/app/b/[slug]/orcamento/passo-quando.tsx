@@ -92,7 +92,7 @@ export default function PassoQuando({ slug, vitrine, escolhas, alterar }: PropsP
     <div className="flex flex-col gap-8">
       {vitrine.espacos.length > 1 && (
         <fieldset>
-          <legend className="text-lg font-bold">Onde vai ser?</legend>
+          <legend className="text-lg font-semibold">Onde vai ser?</legend>
           <div className="mt-3 flex flex-col gap-2" role="radiogroup">
             {vitrine.espacos.map((e) => (
               <button
@@ -104,7 +104,7 @@ export default function PassoQuando({ slug, vitrine, escolhas, alterar }: PropsP
                 className={classeOpcao(escolhas.espacoId === e.id)}
               >
                 <span className="flex-1">
-                  <span className="block font-bold">{e.nome}</span>
+                  <span className="block font-semibold">{e.nome}</span>
                   <span className="text-muted-foreground text-sm">
                     {e.noLocalDoCliente ? 'No local da festa · ' : ''}até {e.capacidadeMax} pessoas
                   </span>
@@ -118,7 +118,7 @@ export default function PassoQuando({ slug, vitrine, escolhas, alterar }: PropsP
       {espaco && (
         <section aria-labelledby="titulo-data">
           <div className="flex items-center justify-between">
-            <h2 id="titulo-data" className="text-lg font-bold whitespace-nowrap">
+            <h2 id="titulo-data" className="text-lg font-semibold whitespace-nowrap">
               Data da festa
             </h2>
             <div className="flex items-center gap-1">
@@ -209,7 +209,7 @@ export default function PassoQuando({ slug, vitrine, escolhas, alterar }: PropsP
 
       {escolhas.data && (
         <fieldset>
-          <legend className="text-lg font-bold">Horário</legend>
+          <legend className="text-lg font-semibold">Horário</legend>
           <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup">
             {turnosDoDia.map((t) => {
               const livre = livresNoDia?.has(t.id) ?? false;
@@ -226,7 +226,7 @@ export default function PassoQuando({ slug, vitrine, escolhas, alterar }: PropsP
                   data-testid="turno"
                 >
                   <span className="flex-1">
-                    <span className="block font-bold">{t.nome}</span>
+                    <span className="block font-semibold">{t.nome}</span>
                     <span className="text-muted-foreground text-sm">
                       {livre ? `começa às ${t.horaInicio}` : 'Indisponível'}
                     </span>
@@ -240,7 +240,7 @@ export default function PassoQuando({ slug, vitrine, escolhas, alterar }: PropsP
 
       {escolhas.turnoId && (
         <fieldset data-testid="datas-alternativas">
-          <legend className="text-lg font-bold">Outras datas possíveis</legend>
+          <legend className="text-lg font-semibold">Outras datas possíveis</legend>
           <p className="text-muted-foreground mt-1 text-sm">
             Opcional. O preço é o da data acima; as outras ajudam o buffet a achar uma opção se ela
             não der.
@@ -274,7 +274,7 @@ export default function PassoQuando({ slug, vitrine, escolhas, alterar }: PropsP
 
       {escolhas.turnoId && (
         <fieldset>
-          <legend className="text-lg font-bold">Quantos convidados?</legend>
+          <legend className="text-lg font-semibold">Quantos convidados?</legend>
           <div className="mt-2 divide-y">
             <Contador
               id="adultos"
@@ -302,7 +302,7 @@ export default function PassoQuando({ slug, vitrine, escolhas, alterar }: PropsP
 
       {escolhas.turnoId && espaco?.noLocalDoCliente && (
         <div>
-          <label htmlFor="local" className="text-lg font-bold">
+          <label htmlFor="local" className="text-lg font-semibold">
             Bairro e cidade da festa
           </label>
           <input

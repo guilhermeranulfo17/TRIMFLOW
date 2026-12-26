@@ -1,3 +1,4 @@
+import { TituloPagina } from '@/components/app/titulo-pagina';
 import { TriangleAlert } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -43,9 +44,9 @@ async function AvisoPendencias({ usuario }: { usuario: UsuarioAtual }) {
   return (
     <div
       role="status"
-      className="rounded-card border-alerta/40 bg-alerta/10 mb-5 border p-4 text-sm"
+      className="rounded-card border-alerta/30 bg-alerta/10 mb-5 border p-4 text-sm"
     >
-      <p className="mb-2 flex items-center gap-2 font-semibold">
+      <p className="mb-2 flex items-center gap-2 font-medium">
         <TriangleAlert className="text-alerta size-4" aria-hidden />
         Falta pouco para o link do seu buffet funcionar
       </p>
@@ -67,21 +68,28 @@ export default async function EmpresaLayout({ children }: { children: React.Reac
   const dono = usuario.perfil === 'dono';
 
   return (
-    // a tela do Link (editor + prévia) marca data-tela-larga e ganha mais largura no PC
-    <div className="mx-auto max-w-4xl has-[[data-tela-larga]]:max-w-7xl">
-      <h1 className="mb-4 text-2xl font-extrabold tracking-tight">Minha empresa</h1>
-      <Suspense fallback={<NavEmpresa secoes={secoesDe(dono)} />}>
-        <NavComPendencias usuario={usuario} />
-      </Suspense>
-      {!dono && (
-        <p className="rounded-control bg-muted text-muted-foreground mb-5 border px-3 py-2.5 text-sm">
-          Você está vendo a configuração em modo leitura. Só o dono do buffet pode alterar.
-        </p>
-      )}
-      <Suspense fallback={null}>
-        <AvisoPendencias usuario={usuario} />
-      </Suspense>
-      {children}
+    // no PC as seções ficam numa coluna à esquerda; a tela do Link (editor + prévia) marca
+    // data-tela-larga e usa a largura toda
+    <div className="max-w-5xl has-[[data-tela-larga]]:max-w-none">
+      <TituloPagina>Minha empresa</TituloPagina>
+      <div className="lg:grid lg:grid-cols-[11.5rem_minmax(0,1fr)] lg:gap-8">
+        <div>
+          <Suspense fallback={<NavEmpresa secoes={secoesDe(dono)} />}>
+            <NavComPendencias usuario={usuario} />
+          </Suspense>
+        </div>
+        <div className="min-w-0">
+          {!dono && (
+            <p className="rounded-control bg-muted text-muted-foreground mb-5 border px-3 py-2.5 text-sm">
+              Você está vendo a configuração em modo leitura. Só o dono do buffet pode alterar.
+            </p>
+          )}
+          <Suspense fallback={null}>
+            <AvisoPendencias usuario={usuario} />
+          </Suspense>
+          {children}
+        </div>
+      </div>
     </div>
   );
 }

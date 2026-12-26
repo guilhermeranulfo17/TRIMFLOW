@@ -1,5 +1,6 @@
 'use client';
 
+import { CLASSE_LISTA } from '@/components/app/lista';
 import { UserCheck, UserX } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
@@ -78,23 +79,18 @@ export function ListaUsuarios({
 
   return (
     <>
-      <ul className="space-y-3">
+      <ul className={CLASSE_LISTA}>
         {usuarios.map((u) => (
-          <li
-            key={u.id}
-            className="rounded-card bg-card space-y-3 border p-4"
-            data-testid="usuario"
-            aria-label={u.nome}
-          >
+          <li key={u.id} className="space-y-3 p-4" data-testid="usuario" aria-label={u.nome}>
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="flex flex-wrap items-center gap-2 font-semibold">
+                <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
                   <span className="break-words">{u.nome}</span>
-                  <span className="bg-accent text-accent-foreground rounded-full px-2 py-0.5 text-xs font-medium">
+                  <span className="bg-accent text-accent-foreground inline-flex min-h-5.5 items-center rounded-md px-1.5 text-xs font-medium">
                     {u.perfil === 'dono' ? 'Dono' : 'Vendedor'}
                   </span>
                   {!u.ativo && (
-                    <span className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-xs font-medium">
+                    <span className="bg-muted text-muted-foreground inline-flex min-h-5.5 items-center rounded-md px-1.5 text-xs font-medium">
                       Desativado
                     </span>
                   )}

@@ -42,7 +42,7 @@ export default async function AgendaConfigPage() {
     <div className="space-y-8">
       <section aria-labelledby="titulo-espacos" className="space-y-3">
         <div>
-          <h2 id="titulo-espacos" className="text-lg font-bold">
+          <h2 id="titulo-espacos" className="text-base font-semibold tracking-[-0.01em]">
             Espaços
           </h2>
           <p className="text-muted-foreground text-sm">
@@ -57,7 +57,7 @@ export default async function AgendaConfigPage() {
       </section>
       <section aria-labelledby="titulo-turnos" className="space-y-3">
         <div>
-          <h2 id="titulo-turnos" className="text-lg font-bold">
+          <h2 id="titulo-turnos" className="text-base font-semibold tracking-[-0.01em]">
             Turnos
           </h2>
           <p className="text-muted-foreground text-sm">

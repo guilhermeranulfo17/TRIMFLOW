@@ -94,7 +94,10 @@ export function FormAjustes({
       )}
       <ul className="space-y-3">
         {fields.map((campo, i) => (
-          <li key={campo.id} className="rounded-card flex items-start gap-2 border p-3">
+          <li
+            key={campo.id}
+            className="flex items-start gap-2 border-b pb-4 last:border-b-0 last:pb-0"
+          >
             <div className="grid min-w-0 flex-1 gap-3 sm:grid-cols-3">
               <Campo
                 id={`ajuste-quando-${i}`}

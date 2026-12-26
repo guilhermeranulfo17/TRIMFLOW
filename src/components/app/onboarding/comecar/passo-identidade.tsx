@@ -87,7 +87,7 @@ export function PassoIdentidade({
           type="color"
           value={dados.corMarca}
           onChange={(e) => mudar('corMarca', e.target.value.toUpperCase())}
-          className="size-11 cursor-pointer rounded-md border bg-transparent"
+          className="denso:size-9 size-11 cursor-pointer rounded-md border bg-transparent"
           aria-label="Cor da marca"
         />
         Cor da marca <span className="text-muted-foreground font-normal">({dados.corMarca})</span>

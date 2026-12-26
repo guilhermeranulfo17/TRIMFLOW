@@ -12,7 +12,7 @@ export function BadgePendencia({
   return (
     <span
       className={cn(
-        'bg-destructive text-destructive-foreground inline-grid min-w-5 place-items-center rounded-full px-1.5 text-[11px] leading-5 font-bold',
+        'bg-alerta/15 text-alerta inline-grid min-w-5 place-items-center rounded-md px-1 text-[11px] leading-5 font-semibold tabular-nums',
         className,
       )}
       aria-label={`${quantidade} ${quantidade === 1 ? 'pendência' : 'pendências'}`}

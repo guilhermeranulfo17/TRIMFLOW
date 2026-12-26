@@ -17,6 +17,8 @@ export type ItemNav = {
   soDono?: boolean;
   /** rótulo na barra do celular (5 itens não cabem com o nome longo) */
   curto?: string;
+  /** no menu lateral, itens de configuração ficam num grupo à parte, no pé */
+  configuracao?: boolean;
   /** fora da barra do celular (cabem 5): o acesso no celular é por atalho (Início, Agenda, lead) */
   soMenuLateral?: boolean;
 };
@@ -34,9 +36,21 @@ export const ITENS_NAV: readonly ItemNav[] = [
     soMenuLateral: true,
   },
   { href: '/app/numeros', rotulo: 'Números', icone: BarChart3 },
-  { href: '/app/empresa', rotulo: 'Minha empresa', icone: Building2, curto: 'Empresa' },
+  {
+    href: '/app/empresa',
+    rotulo: 'Minha empresa',
+    icone: Building2,
+    curto: 'Empresa',
+    configuracao: true,
+  },
   // no celular, pelo menu da conta (a barra inferior já tem 5 itens)
-  { href: '/app/solucoes', rotulo: 'Nossas soluções', icone: Sparkles, soMenuLateral: true },
+  {
+    href: '/app/solucoes',
+    rotulo: 'Nossas soluções',
+    icone: Sparkles,
+    soMenuLateral: true,
+    configuracao: true,
+  },
 ];
 
 export function itemAtivo(pathname: string, href: string): boolean {

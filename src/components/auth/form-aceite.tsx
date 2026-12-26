@@ -54,7 +54,7 @@ export function FormAceite() {
             setMarcado(e.target.checked);
             setErro(undefined);
           }}
-          className="accent-primary mt-0.5 size-4 shrink-0"
+          className="mt-0.5 shrink-0"
         />
         <span>Li e aceito os Termos de Uso e a Política de Privacidade.</span>
       </label>

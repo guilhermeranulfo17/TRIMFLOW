@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FormOrcamento } from '@/components/app/orcamento/form-orcamento';
 import { TituloPagina } from '@/components/app/titulo-pagina';
@@ -27,17 +26,12 @@ export default async function EditarOrcamentoPage({ params }: Props) {
 
   return (
     <>
-      <TituloPagina>Orçamento nº {numeroProposta(o.numero)} · nova versão</TituloPagina>
-      <p className="text-muted-foreground -mt-4 mb-6 max-w-2xl text-sm">
-        A versão {o.versao} continua guardada no lead. Ao salvar, o link antigo passa a mostrar esta
-        nova versão.{' '}
-        <Link
-          href={`/app/leads/${o.cliente.leadId}`}
-          className="text-primary-texto font-semibold underline-offset-2 hover:underline"
-        >
-          Voltar ao lead
-        </Link>
-      </p>
+      <TituloPagina
+        voltar={{ href: `/app/leads/${o.cliente.leadId}`, rotulo: 'Voltar ao lead' }}
+        descricao={`A versão ${o.versao} continua guardada no lead. Ao salvar, o link antigo passa a mostrar esta nova versão.`}
+      >
+        Orçamento nº {numeroProposta(o.numero)} · nova versão
+      </TituloPagina>
       <FormOrcamento
         vitrine={montarVitrine(base.ctx, {}, base.hoje)}
         fuso={usuario.empresa.fuso}

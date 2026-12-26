@@ -21,7 +21,7 @@ export default async function MfaInterno() {
       className="bg-card rounded-card mx-auto mt-10 max-w-sm border p-5"
       data-testid="mfa-interno"
     >
-      <h1 className="mb-1 text-xl font-bold">
+      <h1 className="mb-1 text-xl font-semibold">
         {admin.temFator ? 'Código de verificação' : 'Cadastre o código de verificação'}
       </h1>
       <p className="text-muted-foreground mb-5 text-sm">

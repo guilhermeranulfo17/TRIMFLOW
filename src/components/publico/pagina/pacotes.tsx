@@ -51,7 +51,7 @@ export function PacotesPublicos({ pacotes, linkOrcamento }: Props) {
         {pacotes.map((p) => (
           <li
             key={p.id}
-            className="rounded-card flex flex-col overflow-hidden border bg-white shadow-sm"
+            className="rounded-card flex flex-col overflow-hidden border bg-white"
             data-testid="pacote-publico"
           >
             <div className="bg-accent relative aspect-[4/3]">
@@ -71,7 +71,7 @@ export function PacotesPublicos({ pacotes, linkOrcamento }: Props) {
                 </div>
               )}
               {p.destaque && (
-                <span className="bg-primary text-primary-foreground absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-bold shadow">
+                <span className="bg-primary text-primary-foreground absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-semibold">
                   Mais pedido
                 </span>
               )}
@@ -80,8 +80,9 @@ export function PacotesPublicos({ pacotes, linkOrcamento }: Props) {
               <h3 className="font-titulo text-xl leading-tight font-bold">{p.nome}</h3>
               {p.subtitulo && <p className="text-muted-foreground text-sm">{p.subtitulo}</p>}
               {p.aPartirDeCentavos !== null && (
-                <p className="text-primary-texto text-base font-bold">
-                  a partir de {formatBRL(p.aPartirDeCentavos)}
+                <p className="mt-1 text-lg font-semibold tabular-nums">
+                  <span className="text-muted-foreground text-sm font-normal">a partir de </span>
+                  {formatBRL(p.aPartirDeCentavos)}
                 </p>
               )}
               <ul className="text-muted-foreground mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
@@ -94,7 +95,7 @@ export function PacotesPublicos({ pacotes, linkOrcamento }: Props) {
                   {duracao(p.duracaoInclusaMin)}
                 </li>
               </ul>
-              <div className="mt-auto flex gap-2 pt-3">
+              <div className="mt-auto flex gap-2 pt-4">
                 <button
                   type="button"
                   className={`${BOTAO_SECUNDARIO} flex-1`}
@@ -150,7 +151,7 @@ export function PacotesPublicos({ pacotes, linkOrcamento }: Props) {
             <div className="flex flex-1 flex-col gap-4 p-5 text-sm">
               {aberto.subtitulo && <p className="text-muted-foreground">{aberto.subtitulo}</p>}
               {aberto.aPartirDeCentavos !== null && (
-                <p className="text-primary-texto text-lg font-bold">
+                <p className="text-primary-texto text-lg font-semibold">
                   a partir de {formatBRL(aberto.aPartirDeCentavos)}
                 </p>
               )}
@@ -166,13 +167,13 @@ export function PacotesPublicos({ pacotes, linkOrcamento }: Props) {
               </ul>
               {aberto.descricao && (
                 <div>
-                  <h3 className="font-bold">O que está incluso</h3>
+                  <h3 className="font-semibold">O que está incluso</h3>
                   <p className="mt-1 whitespace-pre-line">{aberto.descricao}</p>
                 </div>
               )}
               {aberto.secoes.some((s) => s.itens.length > 0) && (
                 <div>
-                  <h3 className="font-bold">Cardápio</h3>
+                  <h3 className="font-semibold">Cardápio</h3>
                   {resumoCardapio(aberto.secoes) && (
                     <p className="text-muted-foreground">{resumoCardapio(aberto.secoes)}</p>
                   )}

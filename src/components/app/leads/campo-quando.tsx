@@ -1,7 +1,7 @@
 'use client';
 
+import { classeFiltro } from '@/components/app/segmentado';
 import { classeCampo } from '@/components/app/form/estilos';
-import { cn } from '@/lib/utils';
 
 const ATALHOS = ['hoje 18h', 'amanhã 9h', 'amanhã 14h', 'em 3 dias', 'em 7 dias'];
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
@@ -33,10 +33,7 @@ export function CampoQuando({
             role="radio"
             aria-checked={valor === a}
             onClick={() => onChange(a)}
-            className={cn(
-              'min-h-10 rounded-full border px-3 text-sm font-semibold',
-              valor === a ? 'bg-primary text-primary-foreground border-primary' : 'hover:bg-accent',
-            )}
+            className={classeFiltro(valor === a)}
           >
             {a}
           </button>

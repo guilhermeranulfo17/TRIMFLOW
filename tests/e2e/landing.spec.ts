@@ -318,14 +318,14 @@ test('nada inventado e nenhum travessão na página', async ({ page }) => {
   expect(texto).not.toMatch(/[—–]/);
   // o exemplo é identificado como exemplo
   await expect(page.getByText(/Valores fictícios/)).toBeVisible();
-  await expect(page.getByText('Exemplo ilustrativo')).toBeVisible();
-  // uma imagem só: a foto do topo (com texto alternativo); nenhum vídeo
+  await expect(page.getByText('Exemplo ilustrativo').last()).toBeVisible();
+  // uma imagem só: a foto da chamada final (com texto alternativo); nenhum vídeo
   await expect(page.locator('video')).toHaveCount(0);
   await expect(page.locator('img')).toHaveCount(1);
-  await expect(page.getByTestId('foto-topo')).toHaveAttribute('alt', /avental do Orkestra/);
+  await expect(page.getByTestId('foto-buffet')).toHaveAttribute('alt', /avental do Orkestra/);
   expect(
     await page
-      .getByTestId('foto-topo')
+      .getByTestId('foto-buffet')
       .evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0),
   ).toBe(true);
 });

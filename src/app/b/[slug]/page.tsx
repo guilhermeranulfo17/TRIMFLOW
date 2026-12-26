@@ -1,14 +1,4 @@
-import {
-  CalendarCheck,
-  CalendarDays,
-  Check,
-  ExternalLink,
-  ListChecks,
-  MapPin,
-  Quote,
-  Sparkles,
-  Wallet,
-} from 'lucide-react';
+import { CalendarDays, Check, ChevronDown, ExternalLink, MapPin } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -77,30 +67,31 @@ function Secao({
   id,
   titulo,
   subtitulo,
-  centro = false,
   className = '',
   children,
 }: {
   id: string;
   titulo: string;
   subtitulo?: string;
-  centro?: boolean;
   className?: string;
   children: React.ReactNode;
 }) {
   return (
     <section
       aria-labelledby={`titulo-${id}`}
-      className={`entrada mx-auto max-w-6xl px-4 py-12 md:px-8 md:py-16 ${className}`}
+      className={`entrada mx-auto max-w-6xl px-4 py-10 md:px-8 md:py-14 ${className}`}
       data-secao={id}
     >
-      <div className={centro ? 'centro text-center' : ''}>
-        <h2 id={`titulo-${id}`} className="titulo-secao font-titulo text-2xl font-bold md:text-3xl">
+      <div>
+        <h2
+          id={`titulo-${id}`}
+          className="font-titulo text-2xl font-bold tracking-tight md:text-3xl"
+        >
           {titulo}
         </h2>
-        {subtitulo && <p className="text-muted-foreground mt-3 max-w-prose">{subtitulo}</p>}
+        {subtitulo && <p className="text-muted-foreground mt-2 max-w-prose">{subtitulo}</p>}
       </div>
-      <div className="mt-8">{children}</div>
+      <div className="mt-6 md:mt-8">{children}</div>
     </section>
   );
 }
@@ -245,41 +236,20 @@ export default async function PaginaPublicaBuffet({ params, searchParams }: Prop
                 ) : (
                   <div
                     className="absolute inset-0"
-                    style={{
-                      background:
-                        'linear-gradient(135deg, var(--marca-destaque) 0%, var(--primary) 100%)',
-                    }}
+                    style={{ background: 'var(--marca-destaque)' }}
                   />
                 )}
-                <div
-                  aria-hidden
-                  className="absolute inset-0 md:hidden"
-                  style={{
-                    background:
-                      'linear-gradient(to bottom, rgb(0 0 0 / 0.35), transparent 35%, transparent 70%, rgb(255 255 255 / 0.15))',
-                  }}
-                />
-                <div
-                  aria-hidden
-                  className="absolute inset-0 hidden md:block"
-                  style={{
-                    background:
-                      'linear-gradient(90deg, var(--marca-destaque) 0%, color-mix(in srgb, var(--marca-destaque) 88%, transparent) 38%, color-mix(in srgb, var(--marca-destaque) 25%, transparent) 70%, transparent 100%)',
-                  }}
-                />
-                <svg
-                  aria-hidden
-                  className="formas-festivas absolute -right-10 -bottom-10 hidden size-72 opacity-30 md:block"
-                  viewBox="0 0 200 200"
-                >
-                  <circle cx="60" cy="60" r="50" fill="var(--primary)" />
-                  <circle cx="150" cy="120" r="36" fill="white" />
-                  <circle cx="90" cy="160" r="22" fill="var(--accent)" />
-                </svg>
+                {/* no PC, o texto fica sobre a foto: escurece só a esquerda, sem pintar a foto */}
+                {buffet.capaUrl && (
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(10_12_10/0.86)_0%,rgb(10_12_10/0.72)_45%,rgb(10_12_10/0.2)_85%)] md:block"
+                  />
+                )}
               </div>
               <div className="relative mx-auto flex max-w-6xl px-4 md:min-h-[min(640px,80vh)] md:items-center md:px-8 md:py-24">
                 <div className="flex w-full max-w-[640px] flex-col items-center text-center md:items-start md:text-left md:text-white">
-                  <div className="relative -mt-10 size-20 shrink-0 overflow-hidden rounded-full border-4 border-white bg-white shadow-md md:mt-0 md:size-24">
+                  <div className="relative -mt-10 size-20 shrink-0 overflow-hidden rounded-full border-4 border-white bg-white md:mt-0 md:size-24">
                     {buffet.logoUrl ? (
                       <Image
                         src={buffet.logoUrl}
@@ -308,7 +278,10 @@ export default async function PaginaPublicaBuffet({ params, searchParams }: Prop
                     </p>
                   )}
                   {pagina?.slogan && (
-                    <p className="mt-4 text-lg font-semibold md:text-2xl" data-testid="slogan">
+                    <p
+                      className="mt-4 text-lg font-medium text-balance md:text-2xl"
+                      data-testid="slogan"
+                    >
                       {pagina.slogan}
                     </p>
                   )}
@@ -318,14 +291,16 @@ export default async function PaginaPublicaBuffet({ params, searchParams }: Prop
                     </p>
                   )}
                   {orcamentoDisponivel && vitrine?.aPartirDeCentavos != null && (
-                    <p className="text-primary-texto mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-base font-bold shadow-sm">
-                      <Sparkles className="size-5" aria-hidden />
+                    <p className="mt-6 text-lg font-semibold tabular-nums">
                       Festas a partir de {formatBRL(vitrine.aPartirDeCentavos)}
                     </p>
                   )}
                   {orcamentoDisponivel && (
-                    <div className="mt-6 hidden gap-3 md:flex">
-                      <Link href={linkOrcamento} className={`${BOTAO_CLARO} min-h-14 px-7 text-lg`}>
+                    <div className="mt-5 hidden gap-3 md:flex">
+                      <Link
+                        href={linkOrcamento}
+                        className={`${buffet.capaUrl ? BOTAO_PRINCIPAL : BOTAO_CLARO} min-h-14 px-7 text-lg`}
+                      >
                         <CalendarDays className="size-5" aria-hidden />
                         Montar meu orçamento
                       </Link>
@@ -334,7 +309,7 @@ export default async function PaginaPublicaBuffet({ params, searchParams }: Prop
                           href={whatsapp}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="rounded-control inline-flex min-h-14 items-center gap-2 border-2 border-white/80 px-6 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:ring-[3px] focus-visible:ring-white/60 focus-visible:outline-none"
+                          className="rounded-control inline-flex min-h-14 items-center gap-2 border border-white/50 px-6 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:ring-[3px] focus-visible:ring-white/60 focus-visible:outline-none"
                         >
                           <IconeWhatsApp />
                           WhatsApp
@@ -347,8 +322,8 @@ export default async function PaginaPublicaBuffet({ params, searchParams }: Prop
             </section>
 
             {orcamentoDisponivel && vitrine && vitrine.tiposEvento.length > 0 && (
-              <nav aria-labelledby="titulo-tipos" className="mx-auto max-w-6xl px-4 pt-8 md:px-8">
-                <h2 id="titulo-tipos" className="text-muted-foreground text-sm font-semibold">
+              <nav aria-labelledby="titulo-tipos" className="mx-auto max-w-6xl px-4 pt-10 md:px-8">
+                <h2 id="titulo-tipos" className="text-base font-semibold">
                   Que festa você vai fazer?
                 </h2>
                 <ul className="mt-3 flex flex-wrap gap-2">
@@ -359,7 +334,7 @@ export default async function PaginaPublicaBuffet({ params, searchParams }: Prop
                       <li key={t.id}>
                         <Link
                           href={`/b/${slug}/orcamento?${p}`}
-                          className="bg-accent text-accent-foreground hover:border-ring inline-flex min-h-12 items-center rounded-full border border-transparent px-5 font-semibold"
+                          className="border-input hover:border-primary-texto hover:bg-accent/60 rounded-control inline-flex min-h-12 items-center border px-5 font-medium transition-colors"
                         >
                           {t.nome}
                         </Link>
@@ -375,7 +350,7 @@ export default async function PaginaPublicaBuffet({ params, searchParams }: Prop
                 className="rounded-card mx-4 mt-8 border p-5 text-center md:mx-auto md:max-w-2xl"
                 aria-live="polite"
               >
-                <h2 className="text-lg font-bold">
+                <h2 className="text-lg font-semibold">
                   {buffet.suspenso
                     ? 'O orçamento online está indisponível no momento'
                     : 'Este buffet está finalizando o orçamento online'}
@@ -399,39 +374,30 @@ export default async function PaginaPublicaBuffet({ params, searchParams }: Prop
 
             {/* 2. Como funciona */}
             {orcamentoDisponivel && (
-              <Secao id="como-funciona" titulo="Como funciona" centro>
-                <ol className="grid gap-4 md:grid-cols-3 md:gap-6">
+              <Secao id="como-funciona" titulo="Como funciona">
+                <ol className="grid gap-6 md:grid-cols-3 md:gap-8">
                   {[
                     {
-                      icone: ListChecks,
                       titulo: 'Escolha o pacote e a data',
                       texto: 'Veja as datas livres e monte a festa do seu jeito.',
                     },
                     {
-                      icone: Wallet,
                       titulo: 'Veja o valor na hora',
                       texto: 'O preço aparece na tela, sem esperar resposta.',
                     },
                     {
-                      icone: CalendarCheck,
                       titulo: 'Reserve a data',
                       texto: 'Peça a pré-reserva e a equipe confirma com você.',
                     },
                   ].map((p, i) => (
-                    <li
-                      key={p.titulo}
-                      className="rounded-card bg-accent/60 flex items-start gap-4 p-5 md:flex-col md:items-center md:text-center"
-                    >
-                      <span className="bg-primary text-primary-foreground grid size-12 shrink-0 place-items-center rounded-full">
-                        <p.icone className="size-6" aria-hidden />
+                    <li key={p.titulo} className="flex gap-4 border-t pt-5 md:block">
+                      <span className="font-titulo text-primary-texto text-2xl leading-none font-bold tabular-nums">
+                        {i + 1}
                       </span>
-                      <span>
-                        <span className="text-primary-texto block text-xs font-bold tracking-wide uppercase">
-                          Passo {i + 1}
-                        </span>
-                        <span className="font-titulo block text-lg font-bold">{p.titulo}</span>
-                        <span className="text-muted-foreground block text-sm">{p.texto}</span>
-                      </span>
+                      <div className="md:mt-5">
+                        <h3 className="text-lg font-semibold">{p.titulo}</h3>
+                        <p className="text-muted-foreground mt-1">{p.texto}</p>
+                      </div>
                     </li>
                   ))}
                 </ol>
@@ -465,14 +431,11 @@ export default async function PaginaPublicaBuffet({ params, searchParams }: Prop
 
             {/* 5. Diferenciais */}
             {(pagina?.diferenciais.length ?? 0) > 0 && (
-              <Secao id="diferenciais" titulo="Por que escolher a gente" centro>
-                <ul className="flex flex-wrap justify-center gap-2 md:gap-3">
+              <Secao id="diferenciais" titulo="Por que escolher a gente">
+                <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
                   {pagina!.diferenciais.map((d) => (
-                    <li
-                      key={d}
-                      className="bg-accent text-accent-foreground inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-semibold"
-                    >
-                      <Check className="size-4" aria-hidden />
+                    <li key={d} className="flex min-h-14 items-center gap-3 border-t font-medium">
+                      <Check className="text-primary-texto size-5 shrink-0" aria-hidden />
                       {d}
                     </li>
                   ))}
@@ -485,14 +448,11 @@ export default async function PaginaPublicaBuffet({ params, searchParams }: Prop
               <Secao id="depoimentos" titulo="Quem fez a festa aqui">
                 <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {pagina!.depoimentos.map((d) => (
-                    <li key={d.id} className="rounded-card border bg-white p-6 shadow-sm">
-                      <figure>
-                        <Quote className="text-primary-texto size-6" aria-hidden />
-                        <blockquote className="mt-3 text-base leading-relaxed">
-                          {d.texto}
-                        </blockquote>
-                        <figcaption className="mt-4 text-sm">
-                          <span className="font-bold">{d.nome}</span>
+                    <li key={d.id} className="rounded-card border bg-white p-6">
+                      <figure className="flex h-full flex-col">
+                        <blockquote className="text-base leading-relaxed">{d.texto}</blockquote>
+                        <figcaption className="mt-auto pt-5 text-sm">
+                          <span className="font-semibold">{d.nome}</span>
                           {d.tipoFesta && (
                             <span className="text-muted-foreground"> · {d.tipoFesta}</span>
                           )}
@@ -507,17 +467,15 @@ export default async function PaginaPublicaBuffet({ params, searchParams }: Prop
             {/* 7. Perguntas frequentes */}
             {perguntas.length > 0 && (
               <Secao id="perguntas" titulo="Perguntas frequentes">
-                <div className="rounded-card max-w-3xl divide-y border bg-white">
+                <div className="max-w-3xl divide-y border-y">
                   {perguntas.map((p) => (
-                    <details key={p.pergunta} className="group px-5">
+                    <details key={p.pergunta} className="group">
                       <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
                         {p.pergunta}
-                        <span
+                        <ChevronDown
                           aria-hidden
-                          className="text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"
-                        >
-                          ▾
-                        </span>
+                          className="text-muted-foreground size-5 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                        />
                       </summary>
                       <p className="text-muted-foreground pb-4 whitespace-pre-line">{p.resposta}</p>
                     </details>
@@ -573,7 +531,7 @@ export default async function PaginaPublicaBuffet({ params, searchParams }: Prop
 
             {/* Barra fixa no celular */}
             {orcamentoDisponivel && (
-              <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-white/95 p-3 backdrop-blur supports-[backdrop-filter]:bg-white/80 md:hidden">
+              <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-white p-3 md:hidden">
                 <div className="mx-auto flex max-w-2xl gap-2">
                   <Link href={linkOrcamento} className={`${BOTAO_PRINCIPAL} flex-1`}>
                     <CalendarDays className="size-5" aria-hidden />

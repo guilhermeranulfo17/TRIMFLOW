@@ -37,7 +37,7 @@ export function EditorFaixasIdade({
         {fields.map((campo, i) => {
           const id = `${prefixoId}-faixa-${i}`;
           return (
-            <li key={campo.id} className="rounded-card space-y-3 border p-3">
+            <li key={campo.id} className="space-y-3 border-b pb-5 last:border-b-0">
               <div className="flex items-start gap-2">
                 <Campo
                   id={`${id}-rotulo`}

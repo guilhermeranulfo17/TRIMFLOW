@@ -52,16 +52,11 @@ function OpcoesRadio<T extends string>({
           <label
             key={o.valor}
             className={cn(
-              'rounded-card flex min-h-11 cursor-pointer gap-3 border p-3 text-sm',
-              atual === o.valor && 'border-primary bg-accent/50',
+              'rounded-card denso:min-h-9 flex min-h-11 cursor-pointer gap-3 border p-3 text-sm',
+              atual === o.valor && 'border-primary-texto bg-accent/50',
             )}
           >
-            <input
-              type="radio"
-              value={o.valor}
-              className="accent-primary mt-0.5 size-5 shrink-0"
-              {...registrar}
-            />
+            <input type="radio" value={o.valor} className="mt-0.5 shrink-0" {...registrar} />
             <span>
               <span className="block font-medium">{o.titulo}</span>
               {o.texto && <span className="text-muted-foreground text-xs">{o.texto}</span>}

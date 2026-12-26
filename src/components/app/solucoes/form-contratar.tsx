@@ -3,11 +3,11 @@
 import { ExternalLink, Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { contratarSolucao } from '@/server/actions/modulos';
 
 const CAMPO =
-  'rounded-control border-input bg-background focus-visible:ring-ring/50 mt-1 block h-11 w-full border px-3 text-base font-normal focus-visible:ring-[3px] focus-visible:outline-none';
+  'rounded-control border-input bg-card focus-visible:ring-ring/50 mt-1 block h-11 denso:h-9 w-full border px-3 text-base font-normal md:text-sm focus-visible:ring-[3px] focus-visible:outline-none';
 
 export type FestaOpcao = { id: string; rotulo: string };
 
@@ -70,7 +70,7 @@ export function FormContratar({
   if (concluido) {
     return (
       <div className="bg-card rounded-card flex flex-col gap-3 border p-5" role="status">
-        <h2 className="font-bold">Fatura criada</h2>
+        <h2 className="text-sm font-semibold">Fatura criada</h2>
         <p className="text-muted-foreground text-sm">
           Pague pelo link do provedor (Pix, boleto ou cartão). O {nome} é liberado quando o
           pagamento for confirmado; você pode acompanhar em Nossas soluções.
@@ -81,17 +81,14 @@ export function FormContratar({
               href={concluido.fatura}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-primary text-primary-foreground inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold"
+              className={buttonVariants()}
               data-testid="abrir-fatura"
             >
               Abrir a fatura
               <ExternalLink className="size-4" aria-hidden />
             </a>
           )}
-          <a
-            href={`/app/solucoes/${codigo}`}
-            className="hover:bg-accent inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold"
-          >
+          <a href={`/app/solucoes/${codigo}`} className={buttonVariants({ variant: 'outline' })}>
             Acompanhar a situação
           </a>
         </div>
@@ -106,7 +103,7 @@ export function FormContratar({
       data-testid="form-contratar"
     >
       {festas && (
-        <label className="text-sm font-semibold">
+        <label className="text-sm font-medium">
           Festa que será ativada
           <select
             className={CAMPO}
@@ -128,7 +125,7 @@ export function FormContratar({
 
       {pedirDados && (
         <fieldset className="grid gap-3 sm:grid-cols-3">
-          <legend className="mb-2 text-sm font-bold">Dados de cobrança</legend>
+          <legend className="mb-2 text-sm font-semibold">Dados de cobrança</legend>
           {(
             [
               ['nome', 'Nome ou razão social', 'text'],
@@ -136,7 +133,7 @@ export function FormContratar({
               ['email', 'E-mail', 'email'],
             ] as const
           ).map(([k, rotulo, tipo]) => (
-            <label key={k} className="text-sm font-semibold">
+            <label key={k} className="text-sm font-medium">
               {rotulo}
               <input
                 className={CAMPO}
@@ -157,7 +154,7 @@ export function FormContratar({
       <label className="flex items-start gap-3 text-sm">
         <input
           type="checkbox"
-          className="accent-primary-texto mt-0.5 size-5 shrink-0"
+          className="mt-0.5 shrink-0"
           checked={aceite}
           onChange={(e) => setAceite(e.target.checked)}
           data-testid="aceite-compra"
@@ -168,14 +165,14 @@ export function FormContratar({
       </label>
 
       {erro && (
-        <p className="text-erro text-sm font-semibold" role="alert">
+        <p className="text-erro text-sm font-medium" role="alert">
           {erro}
         </p>
       )}
       <Button
         type="submit"
         disabled={pendente}
-        className="min-h-12 sm:w-fit"
+        className="denso:min-h-10 min-h-12 sm:w-fit"
         data-testid="confirmar-compra"
       >
         {pendente && <Loader2 className="size-4 animate-spin" aria-hidden />}

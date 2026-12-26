@@ -15,7 +15,7 @@ export default async function RecuperarSenhaPage({
     <Card>
       <CardHeader>
         <CardTitle>
-          <h1 className="text-xl">Esqueceu a senha?</h1>
+          <h1 className="text-2xl tracking-[-0.02em]">Esqueceu a senha?</h1>
         </CardTitle>
         <CardDescription>
           Informe seu e-mail e enviaremos um link para criar uma nova.

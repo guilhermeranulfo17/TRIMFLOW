@@ -8,7 +8,7 @@ export function TextosProntos({ textos }: { textos: TextoPronto[] }) {
       {textos.map((t) => (
         <li key={t.chave} className="flex flex-col gap-2" data-testid={`texto-${t.chave}`}>
           <div className="flex items-center justify-between gap-2">
-            <p className="text-sm font-semibold">{t.titulo}</p>
+            <p className="text-sm font-medium">{t.titulo}</p>
             <BotaoCopiar texto={t.texto} rotuloAcessivel={`Copiar: ${t.titulo}`} />
           </div>
           <p className="rounded-control bg-muted text-muted-foreground px-3 py-2 text-sm break-words whitespace-pre-line">

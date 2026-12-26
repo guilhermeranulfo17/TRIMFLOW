@@ -72,7 +72,7 @@ export function WhatsappAvisos({
             });
           }}
         >
-          <label className="text-sm font-semibold" htmlFor="whatsapp-avisos-numero">
+          <label className="text-sm font-medium" htmlFor="whatsapp-avisos-numero">
             Seu WhatsApp
           </label>
           <Input
@@ -84,10 +84,10 @@ export function WhatsappAvisos({
             aria-invalid={!!erro || undefined}
             className="max-w-xs"
           />
-          <label className="flex min-h-11 items-start gap-3 text-sm">
+          <label className="denso:min-h-9 flex min-h-11 items-start gap-3 text-sm">
             <input
               type="checkbox"
-              className="accent-primary mt-0.5 size-5"
+              className="mt-0.5 shrink-0"
               checked={aceite}
               onChange={(e) => setAceite(e.target.checked)}
             />

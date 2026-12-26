@@ -12,7 +12,10 @@ export function mover<T>(itens: T[], de: number, para: number): T[] {
   return copia;
 }
 
-/** Lista reordenável com botões subir/descer (funciona no celular, sem arrastar). */
+/**
+ * Lista reordenável com botões subir/descer (funciona no celular, sem arrastar). A lista desenha a
+ * moldura e as divisórias; cada item vem sem borda própria.
+ */
 export function ListaOrdenavel<T>({
   itens,
   chave,
@@ -29,16 +32,17 @@ export function ListaOrdenavel<T>({
   children: (item: T, indice: number) => React.ReactNode;
 }) {
   return (
-    <ul className="space-y-3">
+    <ul className="bg-card rounded-card divide-y overflow-hidden border">
       {itens.map((item, i) => (
-        <li key={chave(item, i)} className="flex items-start gap-2">
+        <li key={chave(item, i)} className="flex items-center">
           <div className="min-w-0 flex-1">{children(item, i)}</div>
           {!disabled && itens.length > 1 && (
-            <div className="flex shrink-0 flex-col gap-1">
+            <div className="text-muted-foreground flex shrink-0 flex-col py-2 pr-2 md:flex-row">
               <Button
                 type="button"
-                variant="outline"
+                variant="ghost"
                 size="icon"
+                className="max-md:size-9"
                 disabled={i === 0}
                 aria-label={`Subir ${rotulo(item)}`}
                 onClick={() => onReordenar(mover(itens, i, i - 1))}
@@ -47,8 +51,9 @@ export function ListaOrdenavel<T>({
               </Button>
               <Button
                 type="button"
-                variant="outline"
+                variant="ghost"
                 size="icon"
+                className="max-md:size-9"
                 disabled={i === itens.length - 1}
                 aria-label={`Descer ${rotulo(item)}`}
                 onClick={() => onReordenar(mover(itens, i, i + 1))}

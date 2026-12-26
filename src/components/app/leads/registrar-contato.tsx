@@ -1,6 +1,7 @@
 'use client';
 
 import { MessageCircle, Phone, UserRound } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { useState, useTransition } from 'react';
 import { Folha } from '@/components/app/agenda/folha';
 import { useToast } from '@/components/app/toast';
@@ -32,16 +33,14 @@ export function BotaoRegistrarContato({
   const [aberto, setAberto] = useState(false);
   return (
     <>
-      <button
+      <Button
         type="button"
+        variant="secondary"
         onClick={() => setAberto(true)}
-        className={cn(
-          'bg-accent hover:bg-input inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-semibold',
-          className,
-        )}
+        className={cn('px-3', className)}
       >
         Registrar contato
-      </button>
+      </Button>
       <FolhaRegistrarContato
         leadId={leadId}
         aberto={aberto}
@@ -112,7 +111,7 @@ export function FolhaRegistrarContato({
                 key={valor}
                 type="button"
                 onClick={() => registrar(valor)}
-                className="rounded-card hover:bg-accent flex min-h-16 flex-col items-center justify-center gap-1 border text-sm font-semibold"
+                className="rounded-card hover:bg-accent flex min-h-16 flex-col items-center justify-center gap-1 border text-sm font-medium"
               >
                 <Icone className="size-5" aria-hidden />
                 {rotulo}

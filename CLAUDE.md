@@ -33,7 +33,7 @@ Não adicione dependências fora dessa lista sem perguntar.
 src/
   app/
     (auth)/          login (+ verificacao: código da MFA), cadastro (+ completar, para quem entrou
-                     pelo Google), recuperar-senha, nova-senha; layout dividido no PC
+                     pelo Google), recuperar-senha, nova-senha; no PC, vídeo e formulário
     (aceite)/app/aceite/  aceite dos Termos e da Privacidade novos (Etapa 9B)
     (marketing)/     landing em `/` (§95): página de vendas estática completa (quiz abaixo do topo, §100),
                      imagem de compartilhamento;
@@ -215,6 +215,11 @@ validam entrada, chamam o domínio, leem e gravam no banco.
 - **Termos fixos do produto:** Lead, Orçamento, Proposta, Pré-reserva, Reserva, Pacote,
   Opcional, Turno, Espaço.
 - **ids:** sempre uuid. Nunca expor ids sequenciais.
+- **Interface (§101):** use as peças de `components/app` antes de escrever classe à mão
+  (`TituloPagina`, `Selo`, `segmentado`, `AbasUrl`, `FaixaIndicadores`, `lista`, `Bloco`) e
+  `buttonVariants` em todo botão ou link com cara de botão. Linha fina no lugar de sombra, limão só
+  na ação principal e na seleção, nada de cartão dentro de cartão, degradê decorativo ou caixa alta
+  acima de título. Alvo de 44 px no toque e 36 px com mouse (`denso:`).
 - **Identidade e temas (Etapa 9.5, `docs/ARQUITETURA.md` §59 e §71):** grafite + limão
   `#B2F759` (o da logo; a landing usa a paleta própria do §80); **nada de roxo** (teste `sem-roxo`). Painel com tema escolhido no menu da conta (cookie `orkestra_tema`:
   escuro padrão, claro, sistema) via `data-painel data-tema`; telas de acesso sempre no escuro
@@ -320,7 +325,7 @@ validam entrada, chamam o domínio, leem e gravam no banco.
   (§100, regra em `domain/marketing/quiz`, nada sai da página), para quem é, rotina,
   demonstração e resultado, como funciona, recursos, painel por dentro, preço com o que inclui,
   dúvidas (também em JSON-LD FAQPage), chamada final e rodapé; sem travessão, feita para o
-  celular; uma foto só, a do topo (`public/landing/topo-{640,1024,1672}.webp`, sem otimizador:
+  celular; uma foto só, a da chamada final (`public/landing/topo-{640,1024,1672}.webp`, sem otimizador:
   os tamanhos são gerados antes), e a maquete do painel em HTML (`data-exemplo`, "Exemplo
   ilustrativo"). Só o que o
   produto faz hoje (textos das dúvidas e do plano em `domain/marketing/landing`). Um preço só, de
@@ -332,8 +337,8 @@ validam entrada, chamam o domínio, leem e gravam no banco.
   cliente, nota ou número inventado. A demonstração desenha os passos reais do link público
   (`passo-pacote`, `passo-extras`) com o `montarPrevia` do domínio e preços fictícios, no
   navegador, sem enviar nada. Identidade só da landing: limão `#C0F05A`, verde `#6FD36A`, verde
-  escuro `#1E7A3F`, preto `#0A0A0A`, off-white `#F4F4EE`; títulos `.ld-titulo` (Bricolage
-  Grotesque) e destaque `.ld-serif` (Instrument Serif itálico). Origem do anúncio (utm_, ref) só
+  escuro `#1E7A3F`, preto `#0A0A0A`, off-white `#F4F4EE`; títulos `.ld-titulo`
+  na mesma fonte do sistema (`fonteUi`, §101). Origem do anúncio (utm_, ref) só
   por `registrar_origem_cadastro`; contagem agregada só por `publico.landing_contar` (sem nada
   pessoal). Cadastro pede nome, buffet, tipo de buffet (infantil, casamento e 15 anos, eventos,
   domicílio: escolhe o modelo e o segmento, §90), WhatsApp, e-mail e senha.

@@ -1,11 +1,20 @@
 'use client';
 
-import { Ban, CalendarPlus, ChevronLeft, ChevronRight, Clock, Hourglass } from 'lucide-react';
+import {
+  Ban,
+  CalendarPlus,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Hourglass,
+  Wallet,
+} from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Legenda } from '@/components/app/agenda/estados';
 import { classeCampo } from '@/components/app/form/estilos';
+import { TituloPagina } from '@/components/app/titulo-pagina';
 import { Button } from '@/components/ui/button';
 import { prazoRestante, somarMes, type Calendario } from '@/domain/agenda';
 import { formatData } from '@/domain/dates';
@@ -80,27 +89,51 @@ export function AgendaCliente({
   const formAberto = reserva !== null || bloqueio !== null;
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap gap-2">
-        <Button type="button" onClick={() => setReserva({ tipo: 'confirmada' })}>
-          <CalendarPlus aria-hidden /> Registrar evento
-        </Button>
-        <Button type="button" variant="outline" onClick={() => setReserva({ tipo: 'pre_reserva' })}>
-          <Hourglass aria-hidden /> Pré-reservar
-        </Button>
-        {podeBloquear && (
-          <Button type="button" variant="ghost" onClick={() => setBloqueio({})}>
-            <Ban aria-hidden /> Bloquear datas
-          </Button>
-        )}
-      </div>
+    <div className="flex flex-col gap-5">
+      <TituloPagina
+        className="mb-0"
+        acoes={
+          <>
+            {podeBloquear && (
+              <>
+                {/* só o dono; no celular o Financeiro não cabe na barra de baixo */}
+                <Button asChild variant="outline" className="md:hidden">
+                  <Link href="/app/financeiro" data-testid="atalho-financeiro">
+                    <Wallet aria-hidden /> Financeiro
+                  </Link>
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="md:text-muted-foreground md:border-transparent md:bg-transparent"
+                  onClick={() => setBloqueio({})}
+                >
+                  <Ban aria-hidden /> Bloquear datas
+                </Button>
+              </>
+            )}
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setReserva({ tipo: 'pre_reserva' })}
+            >
+              <Hourglass aria-hidden /> Pré-reservar
+            </Button>
+            <Button type="button" onClick={() => setReserva({ tipo: 'confirmada' })}>
+              <CalendarPlus aria-hidden /> Registrar evento
+            </Button>
+          </>
+        }
+      >
+        Agenda
+      </TituloPagina>
 
       {vencendo.length > 0 && (
         <section
           className="rounded-card border-alerta/30 bg-alerta/10 text-alerta space-y-2 border p-3"
           aria-labelledby="titulo-vencendo"
         >
-          <h2 id="titulo-vencendo" className="flex items-center gap-2 text-sm font-bold">
+          <h2 id="titulo-vencendo" className="flex items-center gap-2 text-sm font-semibold">
             <Clock className="size-4" aria-hidden />
             {vencendo.length === 1
               ? '1 pré-reserva vence nas próximas 12h'
@@ -130,7 +163,7 @@ export function AgendaCliente({
               <ChevronLeft aria-hidden />
             </Link>
           </Button>
-          <h2 className="min-w-40 text-center font-bold" aria-live="polite">
+          <h2 className="min-w-36 text-center font-semibold" aria-live="polite">
             {rotuloMes(mes)}
           </h2>
           <Button asChild variant="ghost" size="icon">
@@ -144,25 +177,27 @@ export function AgendaCliente({
             </Button>
           )}
         </div>
-        {base.espacos.length > 1 && (
-          <label className="flex items-center gap-2 text-sm">
-            <span className="text-muted-foreground">Espaço</span>
-            <select
-              className={cn(classeCampo, 'w-auto')}
-              value={espacoId}
-              onChange={(e) => router.push(href(mes, e.target.value))}
-            >
-              <option value="">Todos</option>
-              {base.espacos.map((e) => (
-                <option key={e.id} value={e.id}>
-                  {e.nome}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Legenda />
+          {base.espacos.length > 1 && (
+            <label className="flex items-center gap-2 text-sm">
+              <span className="text-muted-foreground">Espaço</span>
+              <select
+                className={cn(classeCampo, 'w-auto')}
+                value={espacoId}
+                onChange={(e) => router.push(href(mes, e.target.value))}
+              >
+                <option value="">Todos</option>
+                {base.espacos.map((e) => (
+                  <option key={e.id} value={e.id}>
+                    {e.nome}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+        </div>
       </div>
-      <Legenda />
 
       <div className="md:hidden">
         <p className="text-muted-foreground mb-3 text-sm">

@@ -23,18 +23,18 @@ function Secao({
   visual: ModeloVisual;
 }) {
   return (
-    <section className={visual === 'elegante' ? 'mt-10' : 'mt-6'} aria-labelledby={id}>
+    <section className={visual === 'elegante' ? 'mt-10' : 'mt-8'} aria-labelledby={id}>
       <h2
         id={id}
         className={
           visual === 'elegante'
             ? 'font-titulo border-b border-[var(--marca-destaque)]/40 pb-1 text-2xl font-bold text-[var(--marca-destaque)]'
-            : 'font-titulo bg-primary text-primary-foreground inline-block rounded-full px-3 py-1 text-sm font-bold tracking-wide uppercase'
+            : 'font-titulo text-xl font-bold tracking-tight'
         }
       >
         {titulo}
       </h2>
-      <div className={visual === 'elegante' ? 'mt-3' : 'mt-2'}>{children}</div>
+      <div className="mt-3">{children}</div>
     </section>
   );
 }
@@ -133,25 +133,17 @@ function CapaElegante({ m }: { m: ModeloProposta }) {
   );
 }
 
-/** Capa do modelo alegre: degradê na cor da marca, logo redondo e total em destaque. */
+/** Capa do modelo alegre: a cor da marca cheia, logo redondo e o total em destaque. */
 function CapaAlegre({ m }: { m: ModeloProposta }) {
   return (
     <header
       className="sm:rounded-card relative -mx-4 overflow-hidden px-5 pt-6 pb-5 sm:mx-0 sm:px-7 sm:pt-8"
       style={{
-        background: `linear-gradient(135deg, ${m.cores.destaque} 0%, ${m.cores.base} 100%)`,
+        background: m.cores.destaque,
         color: '#FFFFFF',
       }}
       data-testid="capa-proposta"
     >
-      <svg
-        aria-hidden
-        className="formas-festivas absolute -top-10 -right-10 size-48 opacity-20"
-        viewBox="0 0 200 200"
-      >
-        <circle cx="70" cy="70" r="60" fill="white" />
-        <circle cx="160" cy="150" r="30" fill="white" />
-      </svg>
       <div className="relative flex items-center gap-3">
         {m.cabecalho.logoUrl && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -179,20 +171,19 @@ function CapaAlegre({ m }: { m: ModeloProposta }) {
         <li className="first-letter:uppercase">{m.evento.data}</li>
         <li>{m.evento.totalConvidados} convidados</li>
       </ul>
-      <div className="relative mt-5 flex flex-wrap items-end justify-between gap-3 rounded-[calc(var(--radius-card)-4px)] bg-white p-4 text-[var(--marca-destaque)] shadow-sm">
+      <div className="relative mt-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-t border-white/25 pt-5">
         <div>
-          <p className="text-xs font-bold tracking-wide uppercase">Total</p>
-          <p className="font-titulo text-3xl font-bold tabular-nums sm:text-4xl">
+          <p className="text-sm text-white/90">Total</p>
+          <p className="font-titulo text-4xl font-bold tabular-nums sm:text-5xl">
             {m.investimento.total}
           </p>
           {m.investimento.porConvidado && (
-            <p className="text-sm">{m.investimento.porConvidado} por convidado</p>
+            <p className="mt-1 text-sm text-white/90">
+              {m.investimento.porConvidado} por convidado
+            </p>
           )}
         </div>
-        <p
-          className="rounded-full bg-[var(--accent)] px-3 py-1 text-sm font-semibold"
-          data-testid="validade-proposta"
-        >
+        <p className="text-sm font-medium" data-testid="validade-proposta">
           {m.cabecalho.validade}
         </p>
       </div>
@@ -225,8 +216,8 @@ export function PropostaWeb({ modelo: m }: { modelo: ModeloProposta }) {
       )}
 
       <Secao visual={v} titulo="Evento" id="sec-evento">
-        <div className={v === 'elegante' ? 'py-1' : 'rounded-card bg-accent p-4'}>
-          {m.evento.cliente && <p className="font-bold">{m.evento.cliente}</p>}
+        <div className={v === 'elegante' ? 'py-1' : 'rounded-card border p-4'}>
+          {m.evento.cliente && <p className="font-semibold">{m.evento.cliente}</p>}
           {m.evento.tipo && <p className="text-muted-foreground">{m.evento.tipo}</p>}
           <ul className="text-muted-foreground mt-2 grid gap-1.5 text-sm">
             <li className="flex items-center gap-2">
@@ -261,7 +252,7 @@ export function PropostaWeb({ modelo: m }: { modelo: ModeloProposta }) {
       </Secao>
 
       <Secao visual={v} titulo="Investimento" id="sec-investimento">
-        <div className={v === 'elegante' ? '' : 'rounded-card border'}>
+        <div className={v === 'elegante' ? '' : 'rounded-card overflow-hidden border'}>
           <ul className="divide-y" data-testid="linhas-proposta">
             {m.investimento.linhas.map((l, i) => (
               <Linha key={i} l={l} />
@@ -271,14 +262,14 @@ export function PropostaWeb({ modelo: m }: { modelo: ModeloProposta }) {
             className={
               v === 'elegante'
                 ? 'flex items-baseline justify-between gap-3 border-y border-[var(--marca-destaque)]/60 py-4'
-                : 'bg-primary text-primary-foreground rounded-b-card flex items-baseline justify-between gap-3 p-4'
+                : 'bg-accent text-accent-foreground flex items-baseline justify-between gap-3 border-t p-4'
             }
           >
             <span
               className={
                 v === 'elegante'
                   ? 'text-muted-foreground text-xs tracking-[0.18em] uppercase'
-                  : 'font-bold'
+                  : 'font-semibold'
               }
             >
               {v === 'elegante' ? 'Investimento total' : 'Total'}
@@ -287,7 +278,7 @@ export function PropostaWeb({ modelo: m }: { modelo: ModeloProposta }) {
               className={
                 v === 'elegante'
                   ? 'font-titulo text-3xl font-semibold text-[var(--marca-destaque)] tabular-nums'
-                  : 'text-2xl font-extrabold tabular-nums'
+                  : 'text-2xl font-semibold tracking-[-0.02em] tabular-nums'
               }
               data-testid="total-proposta"
             >
@@ -385,9 +376,7 @@ export function RodapeProposta({ modelo: m }: { modelo: ModeloProposta }) {
       {m.rodape.orkestra && (
         <p className="mt-2 flex items-center justify-center gap-1.5">
           Feito com
-          <span className="rounded-full bg-[#161616] px-2 py-0.5 font-bold text-[#B2F759]">
-            Orkestra
-          </span>
+          <span className="text-foreground font-semibold">Orkestra</span>
         </p>
       )}
     </footer>

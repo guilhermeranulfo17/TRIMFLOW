@@ -61,14 +61,14 @@ export function CustosPacote({
       className="bg-card rounded-card border p-4"
       data-testid={`custos-pacote-${nome}`}
     >
-      <h3 className="font-bold">{nome}</h3>
+      <h3 className="text-sm font-semibold">{nome}</h3>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[30rem] text-sm">
           <thead>
             <tr className="text-muted-foreground text-left text-xs">
-              <th className="pb-2 font-semibold">Categoria</th>
-              <th className="pb-2 font-semibold">Fixo por festa</th>
-              <th className="pb-2 font-semibold">Por convidado</th>
+              <th className="pb-2 font-medium">Categoria</th>
+              <th className="pb-2 font-medium">Fixo por festa</th>
+              <th className="pb-2 font-medium">Por convidado</th>
             </tr>
           </thead>
           <tbody>
@@ -101,12 +101,12 @@ export function CustosPacote({
         </table>
       </div>
       {erro && (
-        <p className="text-erro mt-2 text-sm font-semibold" role="alert">
+        <p className="text-erro mt-2 text-sm font-medium" role="alert">
           {erro}
         </p>
       )}
       {editavel && (
-        <Button type="submit" disabled={pendente} className="mt-3 min-h-11">
+        <Button type="submit" disabled={pendente} className="denso:min-h-9 mt-3 min-h-11">
           {pendente && <Loader2 className="size-4 animate-spin" aria-hidden />}
           Salvar custos do {nome}
         </Button>

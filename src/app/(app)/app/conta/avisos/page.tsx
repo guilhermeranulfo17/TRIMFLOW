@@ -24,9 +24,12 @@ function Bloco({
   id: string;
 }) {
   return (
-    <section aria-labelledby={id} className="bg-card rounded-card flex flex-col gap-3 p-4 md:p-5">
+    <section
+      aria-labelledby={id}
+      className="bg-card rounded-card flex flex-col gap-4 border p-4 md:p-5"
+    >
       <div>
-        <h2 id={id} className="text-lg font-semibold">
+        <h2 id={id} className="text-sm font-semibold">
           {titulo}
         </h2>
         {descricao && <p className="text-muted-foreground text-sm">{descricao}</p>}
@@ -44,12 +47,13 @@ export default async function ContaAvisosPage() {
     carregarChecklist(usuario),
   ]);
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-4">
-      <TituloPagina>Avisos</TituloPagina>
-      <p className="text-muted-foreground -mt-4 text-sm">
-        Você só é avisado quando há algo a fazer. Todo aviso fica no sino do painel; celular e
-        WhatsApp são opcionais.
-      </p>
+    <div className="flex max-w-3xl flex-col gap-5">
+      <TituloPagina
+        className="mb-0"
+        descricao="Você só é avisado quando há algo a fazer. Todo aviso fica no sino do painel; celular e WhatsApp são opcionais."
+      >
+        Avisos
+      </TituloPagina>
       <Bloco
         id="avisos-aparelho"
         titulo="Avisos neste celular"

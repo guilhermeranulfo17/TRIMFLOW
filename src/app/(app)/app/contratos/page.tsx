@@ -2,9 +2,13 @@ import { FileSignature, FileText, TriangleAlert } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SeloStatusContrato } from '@/components/app/contratos/selo-contrato';
+import { AbasUrl } from '@/components/app/abas-url';
 import { EmptyState } from '@/components/app/empty-state';
+import { CabecalhoLista, CLASSE_LINHA, CLASSE_LISTA } from '@/components/app/lista';
 import { PendenteLink } from '@/components/app/pendente-link';
+import { Selo } from '@/components/app/selo';
 import { TituloPagina } from '@/components/app/titulo-pagina';
+import { Button } from '@/components/ui/button';
 import { formatData, formatDataHora } from '@/domain/dates';
 import {
   FILTROS_CONTRATO,
@@ -38,6 +42,8 @@ function quando(c: LinhaContrato, fuso: string): string {
   }
 }
 
+const COLUNAS = 'lg:grid-cols-[minmax(0,1.4fr)_7rem_7rem_8rem_minmax(0,1.8fr)_9rem]';
+
 /** Contratos do buffet (só o dono): filtros por status, mais recentes primeiro. */
 export default async function ContratosPage({ searchParams }: Props) {
   const dono = await exigirPerfil('dono');
@@ -46,45 +52,35 @@ export default async function ContratosPage({ searchParams }: Props) {
   const fuso = dono.empresa.fuso;
 
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <TituloPagina>Contratos</TituloPagina>
-        <Link
-          href="/app/contratos/modelos"
-          className="rounded-control hover:bg-accent inline-flex min-h-11 items-center gap-2 border px-4 text-sm font-semibold"
-        >
-          <FileText className="size-4" aria-hidden />
-          Modelos
-          <PendenteLink />
-        </Link>
-      </div>
+    <div className="flex flex-col gap-4">
+      <TituloPagina
+        className="mb-0"
+        descricao="Envie, acompanhe a assinatura e guarde o PDF de cada festa."
+        acoes={
+          <Button asChild variant="outline">
+            <Link href="/app/contratos/modelos">
+              <FileText aria-hidden />
+              Modelos
+              <PendenteLink />
+            </Link>
+          </Button>
+        }
+      >
+        Contratos
+      </TituloPagina>
 
-      <nav aria-label="Filtrar contratos" data-testid="filtros-contratos">
-        <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
-          {FILTROS_CONTRATO.map((f) => {
-            const ativo = f === filtro;
-            return (
-              <li key={f} className="shrink-0">
-                <Link
-                  href={f === 'todos' ? '/app/contratos' : `/app/contratos?status=${f}`}
-                  aria-current={ativo ? 'page' : undefined}
-                  className={cn(
-                    'inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors',
-                    ativo ? 'bg-primary text-primary-foreground border-primary' : 'hover:bg-accent',
-                  )}
-                  data-testid={`filtro-contrato-${f}`}
-                >
-                  {ROTULO_FILTRO_CONTRATO[f]}
-                  <span className={cn('text-xs', !ativo && 'text-muted-foreground')}>
-                    {contagem[f]}
-                  </span>
-                  <PendenteLink />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+      <AbasUrl
+        rotulo="Filtrar contratos"
+        data-testid="filtros-contratos"
+        abas={FILTROS_CONTRATO.map((f) => ({
+          chave: f,
+          href: f === 'todos' ? '/app/contratos' : `/app/contratos?status=${f}`,
+          rotulo: ROTULO_FILTRO_CONTRATO[f],
+          ativo: f === filtro,
+          contagem: contagem[f],
+          testid: `filtro-contrato-${f}`,
+        }))}
+      />
 
       {contratos.length === 0 ? (
         <EmptyState
@@ -101,40 +97,50 @@ export default async function ContratosPage({ searchParams }: Props) {
           )}
         </EmptyState>
       ) : (
-        <ul className="bg-card rounded-card divide-y border" data-testid="lista-contratos">
-          {contratos.map((c) => (
-            <li key={c.id}>
-              <Link
-                href={`/app/contratos/${c.id}`}
-                className="hover:bg-accent/50 flex flex-col gap-1 p-4 transition-colors sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-                data-testid="item-contrato"
-              >
-                <span className="min-w-0">
-                  <span className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold break-words">
-                      {c.clienteNome ?? 'Titular removido'}
-                    </span>
-                    <span className="text-muted-foreground text-sm tabular-nums">
-                      {c.codigo}
-                      {c.versao > 1 && ` · v${c.versao}`}
-                    </span>
-                    {c.ehTeste && (
-                      <span className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-xs font-semibold">
-                        Teste
-                      </span>
+        <div className={CLASSE_LISTA}>
+          <CabecalhoLista
+            className={COLUNAS}
+            colunas={[
+              { rotulo: 'Cliente' },
+              { rotulo: 'Número' },
+              { rotulo: 'Festa' },
+              { rotulo: 'Valor', direita: true },
+              { rotulo: 'Andamento' },
+              { rotulo: 'Situação', direita: true },
+            ]}
+          />
+          <ul className="divide-y" data-testid="lista-contratos">
+            {contratos.map((c) => (
+              <li key={c.id}>
+                <Link
+                  href={`/app/contratos/${c.id}`}
+                  className={cn(CLASSE_LINHA, COLUNAS)}
+                  data-testid="item-contrato"
+                >
+                  <span className="flex flex-wrap items-center gap-2 font-medium break-words">
+                    {c.clienteNome ?? 'Titular removido'}
+                    {c.ehTeste && <Selo>Teste</Selo>}
+                  </span>
+                  <span className="text-muted-foreground order-5 text-sm tabular-nums lg:order-none">
+                    {' '}
+                    {c.codigo}
+                    {c.versao > 1 && ` · v${c.versao}`}
+                  </span>
+                  <span className="text-muted-foreground order-3 text-sm tabular-nums lg:order-none">
+                    {' '}
+                    {c.resumo.data && (
+                      <>
+                        <span className="lg:hidden">Festa </span>
+                        {formatData(c.resumo.data)}
+                      </>
                     )}
                   </span>
-                  <span className="text-muted-foreground block text-sm">
-                    {[
-                      c.resumo.data && `Festa ${formatData(c.resumo.data)}`,
-                      c.resumo.totalCentavos !== null && formatBRL(c.resumo.totalCentavos),
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
+                  <span className="order-4 text-right text-sm font-medium tabular-nums lg:order-none">
+                    {c.resumo.totalCentavos !== null && formatBRL(c.resumo.totalCentavos)}
                   </span>
                   <span
                     className={cn(
-                      'block text-sm',
+                      'order-6 col-span-2 text-sm lg:order-none lg:col-span-1',
                       c.status === 'recusado' || c.status === 'expirado'
                         ? 'text-alerta font-medium'
                         : 'text-muted-foreground',
@@ -145,15 +151,15 @@ export default async function ContratosPage({ searchParams }: Props) {
                     )}
                     {quando(c, fuso)}
                   </span>
-                </span>
-                <span className="flex shrink-0 items-center gap-2">
-                  <SeloStatusContrato status={c.status} />
-                  <PendenteLink />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                  <span className="order-2 flex items-center justify-end gap-2 lg:order-none">
+                    <SeloStatusContrato status={c.status} />
+                    <PendenteLink />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   );

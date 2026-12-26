@@ -1,5 +1,6 @@
 'use client';
 
+import { buttonVariants } from '@/components/ui/button';
 import { ChevronDown } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { CampoDinheiro } from '@/components/app/campos/campo-dinheiro';
@@ -128,10 +129,7 @@ export function PassoPrecos({
         data-testid="sem-pacotes"
       >
         <p>Seu catálogo ainda não tem pacotes.</p>
-        <a
-          href="/app/comecar?passo=1"
-          className="bg-primary text-primary-foreground rounded-control inline-flex min-h-11 items-center justify-center px-4 font-semibold"
-        >
+        <a href="/app/comecar?passo=1" className={buttonVariants()}>
           Carregar o catálogo de exemplo
         </a>
       </div>
@@ -156,9 +154,9 @@ export function PassoPrecos({
           return (
             <li key={p.id} className="bg-card rounded-card border p-4" data-testid="preco-pacote">
               <div className="mb-2 flex items-baseline justify-between gap-2">
-                <p className="font-semibold">{p.nome}</p>
+                <p className="font-medium">{p.nome}</p>
                 {p.confirmado && (
-                  <span className="text-primary-texto text-xs font-semibold">Confirmado</span>
+                  <span className="text-primary-texto text-xs font-medium">Confirmado</span>
                 )}
               </div>
               <label htmlFor={`preco-${p.id}`} className="text-sm">
@@ -181,7 +179,7 @@ export function PassoPrecos({
                 <div className="mt-3">
                   <button
                     type="button"
-                    className="text-primary-texto inline-flex min-h-11 items-center gap-1 text-sm font-semibold"
+                    className="text-primary-texto denso:min-h-9 inline-flex min-h-11 items-center gap-1 text-sm font-medium"
                     aria-expanded={e.aberto}
                     onClick={() => mudar(p.id, (x) => ({ ...x, aberto: !x.aberto }))}
                   >
@@ -252,7 +250,7 @@ export function PassoPrecos({
         <div className="bg-card rounded-card border">
           <button
             type="button"
-            className="flex min-h-11 w-full items-center justify-between gap-2 p-4 text-left font-semibold"
+            className="denso:min-h-9 flex min-h-11 w-full items-center justify-between gap-2 p-4 text-left font-medium"
             aria-expanded={opcAberto}
             onClick={() => setOpcAberto((a) => !a)}
           >
@@ -293,7 +291,7 @@ export function PassoPrecos({
       )}
 
       <fieldset className="bg-card rounded-card border p-4" data-testid="modo-preco">
-        <legend className="px-1 font-semibold">Como o preço aparece para o cliente</legend>
+        <legend className="px-1 font-medium">Como o preço aparece para o cliente</legend>
         <p className="text-muted-foreground text-sm">
           Você pode mudar depois em Minha empresa, Regras.
         </p>
@@ -302,8 +300,8 @@ export function PassoPrecos({
             <label
               key={o.valor}
               className={cn(
-                'rounded-control hover:border-ring has-focus-visible:ring-ring/50 flex min-h-11 cursor-pointer items-start gap-3 border p-3 has-focus-visible:ring-[3px]',
-                modoPreco === o.valor && 'border-primary bg-secondary',
+                'rounded-control hover:border-ring has-focus-visible:ring-ring/50 denso:min-h-9 flex min-h-11 cursor-pointer items-start gap-3 border p-3 has-focus-visible:ring-[3px]',
+                modoPreco === o.valor && 'border-primary-texto bg-secondary',
               )}
               data-testid={`modo-preco-${o.valor}`}
             >
@@ -313,10 +311,10 @@ export function PassoPrecos({
                 value={o.valor}
                 checked={modoPreco === o.valor}
                 onChange={() => setModoPreco(o.valor)}
-                className="accent-primary mt-1 size-4 shrink-0"
+                className="mt-1 shrink-0"
               />
               <span>
-                <span className="block font-semibold">{o.titulo}</span>
+                <span className="block font-medium">{o.titulo}</span>
                 <span className="text-muted-foreground block text-sm">{o.frase}</span>
               </span>
             </label>

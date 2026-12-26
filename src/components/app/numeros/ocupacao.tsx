@@ -74,11 +74,11 @@ export function Ocupacao({ o }: { o: OcupacaoTela }) {
                           role="img"
                           aria-label={`${DIAS_EXTENSO[d]}, ${t.nome}: ${c.bp === null ? '—' : formatBp(c.bp)}`}
                         >
-                          <rect width={40} height={28} rx={6} className="fill-muted" />
+                          <rect width={40} height={28} rx={4} className="fill-muted" />
                           <rect
                             width={40}
                             height={28}
-                            rx={6}
+                            rx={4}
                             className="fill-primary-texto"
                             opacity={f === 0 ? 0 : 0.15 + f * 0.85}
                           />
@@ -148,7 +148,7 @@ export function DatasLivres({
                 data-testid="data-livre"
               >
                 <div className="min-w-0">
-                  <p className="font-semibold capitalize">
+                  <p className="font-medium capitalize">
                     {DIAS_EXTENSO[new Date(`${d.data}T12:00:00Z`).getUTCDay()]} {formatData(d.data)}
                   </p>
                   <p className="text-muted-foreground text-sm">{turnos.join(', ')}</p>

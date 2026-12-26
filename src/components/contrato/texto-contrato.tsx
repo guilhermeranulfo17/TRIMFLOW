@@ -50,7 +50,7 @@ export function TextoContrato({
             return (
               <h3
                 key={i}
-                className="mt-6 mb-2 text-base font-bold text-[var(--marca-destaque,inherit)]"
+                className="mt-6 mb-2 text-base font-semibold text-[var(--marca-destaque,inherit)]"
               >
                 <Trechos texto={b.texto} rotulos={rotulosFalta} />
               </h3>

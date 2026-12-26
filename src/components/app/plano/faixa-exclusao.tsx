@@ -8,7 +8,7 @@ export function FaixaExclusao({ quando, fuso }: { quando: string; fuso: string }
     <div
       role="status"
       data-testid="faixa-exclusao"
-      className="border-erro/30 bg-erro/10 flex min-h-11 flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b px-4 py-2 text-center text-sm"
+      className="border-erro/30 bg-erro/10 denso:min-h-9 flex min-h-11 flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b px-4 py-2 text-center text-sm"
     >
       <Trash2 className="text-erro size-4 shrink-0" aria-hidden />
       <span>
@@ -16,7 +16,7 @@ export function FaixaExclusao({ quando, fuso }: { quando: string; fuso: string }
       </span>
       <Link
         href="/app/empresa/privacidade"
-        className="text-primary-texto font-semibold underline-offset-2 hover:underline"
+        className="text-primary-texto font-medium underline-offset-2 hover:underline"
       >
         Baixar dados ou desistir
       </Link>

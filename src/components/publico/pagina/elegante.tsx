@@ -58,14 +58,11 @@ function Secao({
       className={`entrada mx-auto max-w-5xl px-5 py-16 md:px-8 md:py-24 ${className}`}
       data-secao={id}
     >
-      <div className="centro text-center">
+      <div className="text-center">
         {sobretitulo && (
           <p className="text-muted-foreground text-xs tracking-[0.25em] uppercase">{sobretitulo}</p>
         )}
-        <h2
-          id={`titulo-${id}`}
-          className="titulo-secao font-titulo mt-2 text-3xl font-bold md:text-4xl"
-        >
+        <h2 id={`titulo-${id}`} className="font-titulo mt-2 text-3xl font-bold md:text-4xl">
           {titulo}
         </h2>
       </div>

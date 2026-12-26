@@ -61,7 +61,7 @@ function whatsappVendas(): string | null {
 }
 
 /**
- * Landing completa (§95): cabeçalho fixo com "Testar grátis", topo com o link no celular, o quiz
+ * Landing completa (§95): cabeçalho fixo com "Testar grátis", topo com o painel e o link no celular, o quiz
  * de diagnóstico (§100), para quem é, a rotina sem e com o Orkestra, demonstração (o "Buffet Exemplo" com os passos reais do
  * link público) e o resultado, como funciona, recursos, painel por dentro, um preço com o que
  * inclui, dúvidas, chamada final e rodapé completo.

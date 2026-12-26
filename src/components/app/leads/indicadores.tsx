@@ -6,19 +6,13 @@ import {
   type StatusLead,
   type TemperaturaLead,
 } from '@/domain/publico/status-lead';
+import { CLASSE_SELO } from '@/components/app/selo';
 import { cn } from '@/lib/utils';
 
 /** Selo do status do lead (cor + texto). */
 export function SeloStatus({ status, className }: { status: StatusLead; className?: string }) {
   return (
-    <span
-      className={cn(
-        'rounded-full px-2 py-0.5 text-xs font-semibold',
-        COR_STATUS_LEAD[status],
-        className,
-      )}
-      data-testid="selo-status"
-    >
+    <span className={cn(CLASSE_SELO, COR_STATUS_LEAD[status], className)} data-testid="selo-status">
       {ROTULO_STATUS_LEAD[status]}
     </span>
   );
@@ -40,7 +34,7 @@ export function Temperatura({
 }) {
   const { Icone, cor } = TEMP[temperatura];
   return (
-    <span className={cn('inline-flex items-center gap-1 text-xs font-semibold', cor)}>
+    <span className={cn('inline-flex items-center gap-1 text-xs font-medium', cor)}>
       <Icone className="size-3.5" aria-hidden />
       <span className={comTexto ? '' : 'sr-only'}>{ROTULO_TEMPERATURA[temperatura]}</span>
     </span>
@@ -51,7 +45,7 @@ export function Temperatura({
 export function Iniciais({ nome, iniciais }: { nome: string; iniciais: string }) {
   return (
     <span
-      className="bg-primary text-primary-foreground grid size-7 shrink-0 place-items-center rounded-full text-[11px] font-bold"
+      className="bg-secondary text-secondary-foreground grid size-6 shrink-0 place-items-center rounded-full text-[0.625rem] font-semibold"
       title={`Responsável: ${nome}`}
     >
       <span aria-hidden>{iniciais}</span>

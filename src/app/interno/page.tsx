@@ -1,3 +1,9 @@
+import { cn } from '@/lib/utils';
+import { buttonVariants } from '@/components/ui/button';
+import { TituloPagina } from '@/components/app/titulo-pagina';
+import { CLASSE_LISTA } from '@/components/app/lista';
+import { FaixaIndicadores, Indicador } from '@/components/app/indicadores';
+import { classeCampo } from '@/components/app/form/estilos';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BotaoSairInterno } from '@/components/interno/acoes-empresa';
@@ -32,32 +38,35 @@ export default async function PaginaInterna({
   ];
   return (
     <div className="flex flex-col gap-6" data-testid="interno">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Orkestra interno</h1>
-        <div className="flex flex-wrap items-center gap-3 text-sm">
-          <Link href="/interno/radar" className="font-semibold underline">
-            Radar de uso
-          </Link>
-          <Link href="/interno/apresentacoes" className="font-semibold underline">
-            Contas de apresentação
-          </Link>
-          <span className="text-muted-foreground">{admin.email}</span>
-          <BotaoSairInterno />
-        </div>
-      </header>
+      <TituloPagina
+        className="mb-0"
+        descricao={admin.email}
+        acoes={
+          <>
+            <Link href="/interno/radar" className={buttonVariants({ variant: 'outline' })}>
+              Radar de uso
+            </Link>
+            <Link href="/interno/apresentacoes" className={buttonVariants({ variant: 'outline' })}>
+              Contas de apresentação
+            </Link>
+            <BotaoSairInterno />
+          </>
+        }
+      >
+        Orkestra interno
+      </TituloPagina>
 
-      <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <FaixaIndicadores className="grid-cols-2 md:grid-cols-4">
         {cartoes.map((c) => (
-          <div key={c.rotulo} className="bg-card rounded-card border p-4">
-            <p className="text-muted-foreground text-xs">{c.rotulo}</p>
-            <p className="mt-1 text-xl font-bold tabular-nums">{c.valor}</p>
-          </div>
+          <Indicador key={c.rotulo} rotulo={c.rotulo}>
+            {c.valor}
+          </Indicador>
         ))}
-      </section>
+      </FaixaIndicadores>
 
       {r.cancelamentos.length > 0 && (
         <section className="bg-card rounded-card border p-4">
-          <h2 className="mb-2 font-bold">Cancelamentos por motivo</h2>
+          <h2 className="mb-2 text-sm font-semibold">Cancelamentos por motivo</h2>
           <ul className="text-sm">
             {r.cancelamentos.map((c) => (
               <li key={c.motivo} className="flex justify-between py-1">
@@ -76,21 +85,21 @@ export default async function PaginaInterna({
             defaultValue={busca ?? ''}
             placeholder="Buscar por nome ou link"
             aria-label="Buscar empresa"
-            className="rounded-control border-input bg-card h-11 min-w-0 flex-1 border px-3"
+            className={cn(classeCampo, 'max-w-md flex-1')}
           />
-          <button type="submit" className="rounded-control min-h-11 border px-4 font-semibold">
+          <button type="submit" className={buttonVariants({ variant: 'outline' })}>
             Buscar
           </button>
         </form>
-        <ul className="flex flex-col gap-2" data-testid="lista-empresas-internas">
+        <ul className={CLASSE_LISTA} data-testid="lista-empresas-internas">
           {empresas.map((e) => (
             <li key={e.id}>
               <Link
                 href={`/interno/empresas/${e.id}`}
-                className="bg-card rounded-card hover:border-ring flex flex-col gap-1 border p-4"
+                className="hover:bg-accent/50 focus-visible:bg-accent flex flex-col gap-1 px-4 py-3.5 transition-colors focus-visible:outline-none"
               >
                 <span className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-semibold">{e.nome}</span>
+                  <span className="text-sm font-medium">{e.nome}</span>
                   <span className="text-muted-foreground text-xs">
                     {rotuloPlano(e.situacao, diasRestantesTeste(e.trialAte))}
                   </span>

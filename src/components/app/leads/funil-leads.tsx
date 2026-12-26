@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { Folha } from '@/components/app/agenda/folha';
+import { CLASSE_SEGMENTADO, classeSegmento } from '@/components/app/segmentado';
+import { Selo } from '@/components/app/selo';
 import { useToast } from '@/components/app/toast';
 import { Button } from '@/components/ui/button';
 import {
@@ -49,7 +51,7 @@ function Card({
 }) {
   return (
     <li
-      className="bg-card rounded-card relative border p-3 transition-shadow hover:shadow-sm"
+      className="bg-card rounded-control hover:border-input relative border px-3 py-2.5 transition-colors md:cursor-grab md:active:cursor-grabbing"
       draggable={podeMover}
       onDragStart={(e) => {
         e.dataTransfer.setData(ARRASTO, card.id);
@@ -61,43 +63,18 @@ function Card({
       <div className="flex items-start justify-between gap-2">
         <Link
           href={`/app/leads/${card.id}`}
-          className="min-w-0 font-semibold break-words after:absolute after:inset-0"
+          className="focus-visible:after:ring-ring/50 after:rounded-control min-w-0 text-sm font-medium break-words after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2"
         >
           {card.nome}
         </Link>
-        <Temperatura temperatura={card.temperatura} comTexto={false} />
-      </div>
-      {card.festa && <p className="text-muted-foreground mt-0.5 text-sm">{card.festa}</p>}
-      {card.passo && (
-        <p
-          className={cn(
-            'mt-1 flex items-center gap-1 text-sm',
-            card.passo.atrasado ? 'text-erro font-semibold' : 'text-muted-foreground',
-          )}
-        >
-          {card.passo.atrasado && <AlarmClock className="size-3.5 shrink-0" aria-hidden />}
-          <span className="min-w-0 truncate">{card.passo.texto}</span>
-        </p>
-      )}
-      <div className="mt-2 flex items-center justify-between gap-2">
-        <span className="text-sm font-semibold tabular-nums">
-          {card.totalCentavos != null ? formatBRL(card.totalCentavos) : ''}
-        </span>
-        <span className="flex items-center gap-1.5">
-          {card.ehTeste && (
-            <span className="bg-alerta/15 text-alerta rounded-full px-2 py-0.5 text-xs font-semibold">
-              Teste
-            </span>
-          )}
-          {card.responsavel && (
-            <Iniciais nome={card.responsavel.nome} iniciais={card.responsavel.iniciais} />
-          )}
+        <span className="flex shrink-0 items-center gap-1">
+          <Temperatura temperatura={card.temperatura} comTexto={false} />
           {podeMover && (
             // no celular não se arrasta: "Mover para" abre as etapas possíveis
             <button
               type="button"
               onClick={onMover}
-              className="hover:bg-accent relative z-10 inline-flex size-9 items-center justify-center rounded-full border md:hidden"
+              className="text-muted-foreground hover:bg-accent rounded-control relative z-10 -my-1.5 -mr-1.5 inline-flex size-10 items-center justify-center md:hidden"
               aria-label={`Mover ${card.nome} para outra etapa`}
               data-testid="mover-card"
             >
@@ -106,19 +83,44 @@ function Card({
           )}
         </span>
       </div>
+      {card.festa && <p className="text-muted-foreground mt-0.5 text-xs">{card.festa}</p>}
+      {card.passo && (
+        <p
+          className={cn(
+            'mt-1 flex items-center gap-1 text-xs',
+            card.passo.atrasado ? 'text-erro font-medium' : 'text-muted-foreground',
+          )}
+        >
+          {card.passo.atrasado && <AlarmClock className="size-3.5 shrink-0" aria-hidden />}
+          <span className="min-w-0 truncate">{card.passo.texto}</span>
+        </p>
+      )}
+      {(card.totalCentavos != null || card.ehTeste || card.responsavel) && (
+        <div className="mt-1.5 flex items-center justify-between gap-2">
+          <span className="text-sm font-medium tabular-nums">
+            {card.totalCentavos != null ? formatBRL(card.totalCentavos) : ''}
+          </span>
+          <span className="flex items-center gap-1.5">
+            {card.ehTeste && <Selo tom="alerta">Teste</Selo>}
+            {card.responsavel && (
+              <Iniciais nome={card.responsavel.nome} iniciais={card.responsavel.iniciais} />
+            )}
+          </span>
+        </div>
+      )}
     </li>
   );
 }
 
 function Cabecalho({ coluna }: { coluna: ColunaFunil }) {
   return (
-    <div className="flex items-baseline justify-between gap-2 px-1">
-      <h2 className="text-sm font-bold">
+    <div className="flex flex-wrap items-baseline justify-between gap-x-2 px-1">
+      <h2 className="text-sm font-semibold whitespace-nowrap">
         {ROTULO_ETAPA[coluna.etapa]}{' '}
         <span className="text-muted-foreground font-normal tabular-nums">{coluna.total}</span>
       </h2>
       {coluna.etapa !== 'perdido' && coluna.somaCentavos > 0 && (
-        <span className="text-muted-foreground text-xs tabular-nums">
+        <span className="text-muted-foreground text-xs whitespace-nowrap tabular-nums">
           {formatBRL(coluna.somaCentavos)}
         </span>
       )}
@@ -139,7 +141,7 @@ function Lista({
 }) {
   if (coluna.cards.length === 0) {
     return (
-      <p className="text-muted-foreground rounded-card border border-dashed p-4 text-center text-sm">
+      <p className="text-muted-foreground rounded-control border border-dashed px-3 py-6 text-center text-xs">
         Nenhum lead aqui.
       </p>
     );
@@ -252,7 +254,7 @@ export function FunilLeads({
       <div
         role="tablist"
         aria-label="Etapas do funil"
-        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:hidden"
+        className={cn(CLASSE_SEGMENTADO, 'md:hidden')}
       >
         {([...ETAPAS_FUNIL, 'perdido'] as EtapaFunil[]).map((e) => (
           <button
@@ -261,29 +263,26 @@ export function FunilLeads({
             role="tab"
             aria-selected={aba === e}
             onClick={() => setAba(e)}
-            className={cn(
-              'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold',
-              aba === e ? 'bg-primary text-primary-foreground border-primary' : 'hover:bg-accent',
-            )}
+            className={classeSegmento(aba === e)}
             data-testid={`aba-${e}`}
           >
             {ROTULO_ETAPA[e]}
-            <span className={cn('text-xs tabular-nums', aba !== e && 'text-muted-foreground')}>
+            <span className="text-muted-foreground text-xs tabular-nums">
               {porEtapa.get(e)!.total}
             </span>
           </button>
         ))}
       </div>
 
-      <div className="flex flex-col gap-3 md:grid md:grid-cols-5">
+      <div className="flex flex-col gap-3 md:grid md:auto-cols-[minmax(12rem,1fr)] md:grid-flow-col md:items-start md:gap-2 md:overflow-x-auto md:p-0.5">
         {ETAPAS_FUNIL.map((e) => (
           <section
             key={e}
             aria-label={ROTULO_ETAPA[e]}
             className={cn(
-              'md:bg-muted/40 md:rounded-card flex min-w-0 flex-col gap-2 transition-colors md:p-2',
+              'md:bg-sidebar md:rounded-card flex min-w-0 flex-col gap-2 transition-colors md:border md:p-2',
               e !== aba && 'max-md:hidden',
-              sobre === e && 'bg-primary/10 ring-primary ring-2',
+              sobre === e && 'ring-primary-texto ring-2',
             )}
             data-testid={`coluna-${e}`}
             {...alvo(e)}
@@ -300,9 +299,9 @@ export function FunilLeads({
       <section
         aria-label={ROTULO_ETAPA.perdido}
         className={cn(
-          'md:bg-muted/40 md:rounded-card flex flex-col gap-2 transition-colors md:p-2',
+          'md:bg-sidebar md:rounded-card flex flex-col gap-2 transition-colors md:border md:px-2 md:py-1',
           aba !== 'perdido' && 'max-md:hidden',
-          sobre === 'perdido' && 'bg-erro/10 ring-erro ring-2',
+          sobre === 'perdido' && 'ring-erro ring-2',
         )}
         data-testid="coluna-perdido"
         {...alvo('perdido')}
@@ -312,11 +311,11 @@ export function FunilLeads({
         </div>
         <button
           type="button"
-          className="hidden min-h-11 items-center justify-between gap-2 px-1 text-left md:flex"
+          className="denso:min-h-9 hidden min-h-11 items-center justify-between gap-2 px-1 text-left md:flex"
           aria-expanded={perdidosAbertos}
           onClick={() => setPerdidosAbertos((v) => !v)}
         >
-          <span className="text-sm font-bold">
+          <span className="text-sm font-semibold">
             {ROTULO_ETAPA.perdido}{' '}
             <span className="text-muted-foreground font-normal tabular-nums">{perdidos.total}</span>
           </span>

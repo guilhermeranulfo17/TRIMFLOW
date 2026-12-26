@@ -1,3 +1,4 @@
+import { buttonVariants } from '@/components/ui/button';
 import { BarChart3, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -36,8 +37,9 @@ export default async function NumerosPage({ searchParams }: Props) {
   // Sem Suspense nem loading.tsx na página (ARQUITETURA §60): o retorno imediato ao trocar o
   // período fica no próprio link (PendenteLink)
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-4" data-testid="pagina-numeros">
-      <TituloPagina>Números</TituloPagina>
+    <div className="flex max-w-6xl flex-col gap-5" data-testid="pagina-numeros">
+      {' '}
+      <TituloPagina className="mb-0">Números</TituloPagina>
       <SeletorPeriodo periodo={periodo} />
       <ConteudoNumeros usuario={usuario} de={periodo.de} ate={periodo.ate} />
     </div>
@@ -102,18 +104,15 @@ async function ConteudoNumeros({
             className="bg-card rounded-card flex flex-col items-start gap-3 border p-4 sm:p-5"
             data-testid="numeros-profissional"
           >
-            <h2 className="flex items-center gap-2 text-base font-bold">
-              <Sparkles className="text-primary-texto size-5" aria-hidden />
+            <h2 className="flex items-center gap-2 text-sm font-semibold">
+              <Sparkles className="text-primary-texto size-4" aria-hidden />
               Disponível no Profissional
             </h2>
             <p className="text-muted-foreground text-sm">
               De onde vêm os leads que fecham, por que você perde, a ocupação dos próximos meses, as
               datas livres para promoção e o tempo de resposta de cada vendedor.
             </p>
-            <Link
-              href="/app/empresa/plano"
-              className="bg-primary text-primary-foreground rounded-control inline-flex min-h-11 items-center px-4 font-semibold"
-            >
+            <Link href="/app/empresa/plano" className={buttonVariants()}>
               Mudar de plano
             </Link>
           </section>

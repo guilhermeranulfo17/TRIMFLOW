@@ -10,7 +10,7 @@ import type { SlotSimulador } from '@/server/actions/simulador';
 function Linha({ rotulo, valor, forte }: { rotulo: string; valor: string; forte?: boolean }) {
   return (
     <div
-      className={cn('flex items-baseline justify-between gap-3', forte && 'text-lg font-extrabold')}
+      className={cn('flex items-baseline justify-between gap-3', forte && 'text-lg font-semibold')}
     >
       <span className={forte ? '' : 'text-muted-foreground'}>{rotulo}</span>
       <span className="tabular-nums">{valor}</span>
@@ -29,7 +29,7 @@ export function ResultadoSimulacao({
     <Card className="lg:sticky lg:top-20" aria-live="polite">
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg">Resultado</h2>
+          <h2 className="text-sm font-semibold">Resultado</h2>
           {slot && (
             <span className="flex items-center gap-2 text-sm font-normal" data-testid="estado-slot">
               <span className="text-muted-foreground">Agenda:</span>
@@ -89,7 +89,7 @@ export function ResultadoSimulacao({
               {resultado.linhas.map((l, i) => (
                 <li key={i} className="flex items-start justify-between gap-3 p-3">
                   <div className="min-w-0">
-                    <p className="font-semibold">{l.descricao}</p>
+                    <p className="font-medium">{l.descricao}</p>
                     <p className="text-muted-foreground text-xs">{l.detalhe}</p>
                   </div>
                   <span
@@ -122,7 +122,7 @@ export function ResultadoSimulacao({
 
             {resultado.parcelas.length > 0 && (
               <div>
-                <p className="mb-2 font-semibold">Parcelas do saldo</p>
+                <p className="mb-2 font-medium">Parcelas do saldo</p>
                 <ul className="space-y-1">
                   {resultado.parcelas.map((p) => (
                     <li key={p.numero} className="flex justify-between gap-3">

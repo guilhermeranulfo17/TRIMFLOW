@@ -108,16 +108,12 @@ export function Demonstracao({ exemplo }: { exemplo: ExemploDemonstracao }) {
       <section
         id="demonstracao"
         aria-labelledby={`${id}-titulo`}
-        className="ld-gelo relative rounded-t-[2rem] px-5 pt-10 pb-14 md:rounded-t-[3rem] md:pt-24 md:pb-28"
+        className="ld-gelo relative scroll-mt-16 px-5 py-14 md:px-8 md:py-32"
       >
-        <div className="mx-auto grid max-w-md gap-6 lg:max-w-5xl lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-center lg:gap-16">
+        <div className="mx-auto grid max-w-md gap-6 lg:max-w-6xl lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-center lg:gap-16">
           <div>
-            <p className="text-primary-texto text-sm font-bold tracking-[0.14em] uppercase">
-              Demonstração
-            </p>
-            <h2 id={`${id}-titulo`} className="ld-titulo mt-3 text-[2.6rem] md:text-6xl">
-              Agora o cliente é{' '}
-              <span className="ld-serif text-primary-texto text-[1.1em]">você</span>.
+            <h2 id={`${id}-titulo`} className="ld-titulo text-[2.25rem] md:text-[3.5rem]">
+              Agora o cliente é você.
             </h2>
             <p className="text-muted-foreground mt-3 max-w-sm text-base md:text-lg">
               Mexa e veja o valor mudar na hora. Valores fictícios.
@@ -127,7 +123,7 @@ export function Demonstracao({ exemplo }: { exemplo: ExemploDemonstracao }) {
           {/* a página do buffet: claro neutro com a cor do buffet, como no link público */}
           <div
             ref={cartao}
-            className="tema-claro scroll-mt-4 overflow-hidden rounded-[1.75rem] border border-black/10 bg-white shadow-[0_30px_80px_-40px_rgb(10_10_10/0.45)]"
+            className="tema-claro scroll-mt-20 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_24px_48px_-32px_rgb(10_10_10/0.35)]"
             style={estiloDaMarca(COR_BUFFET_EXEMPLO)}
             data-tema="claro"
             data-testid="demonstracao"
@@ -145,16 +141,14 @@ export function Demonstracao({ exemplo }: { exemplo: ExemploDemonstracao }) {
                   </button>
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="text-muted-foreground truncate text-xs font-semibold">
-                    {exemplo.buffet}
-                  </p>
-                  <p className="text-sm font-bold" data-testid="demo-passo">
+                  <p className="text-muted-foreground truncate text-xs">{exemplo.buffet}</p>
+                  <p className="text-sm font-semibold" data-testid="demo-passo">
                     Passo {passo} de {PASSOS.length} · {info.curto}
                   </p>
                 </div>
               </div>
               <div
-                className="bg-muted mt-2 h-1.5 overflow-hidden rounded-full"
+                className="bg-muted mt-2 h-1 overflow-hidden rounded-full"
                 role="progressbar"
                 aria-valuemin={1}
                 aria-valuemax={PASSOS.length}
@@ -169,7 +163,7 @@ export function Demonstracao({ exemplo }: { exemplo: ExemploDemonstracao }) {
             </div>
 
             <div className="px-4 pt-4 pb-5">
-              <h3 className="text-xl font-bold tracking-tight">{info.titulo}</h3>
+              <h3 className="text-xl font-semibold tracking-[-0.02em]">{info.titulo}</h3>
               <div className="mt-3">
                 {passo === 1 ? (
                   <>
@@ -200,7 +194,7 @@ export function Demonstracao({ exemplo }: { exemplo: ExemploDemonstracao }) {
                 <span className="text-muted-foreground min-w-0 truncate text-sm">
                   {pedido.convidados} convidados
                 </span>
-                <span className="shrink-0 text-lg font-extrabold" data-testid="demo-total">
+                <span className="shrink-0 text-lg font-semibold" data-testid="demo-total">
                   {/* a chave refaz a animação a cada valor novo */}
                   <span key={total} className="ld-valor tabular-nums">
                     {total ? `Total ${total}` : 'Escolha um pacote'}
@@ -230,19 +224,18 @@ export function Demonstracao({ exemplo }: { exemplo: ExemploDemonstracao }) {
         ref={resultado}
         tabIndex={-1}
         aria-labelledby={`${id}-resultado`}
-        className="relative px-5 py-20 outline-none md:py-28"
+        className="ld-gelo relative scroll-mt-16 px-5 pb-20 outline-none md:px-8 md:pb-32"
         data-chegou={chegou}
       >
-        <div className="mx-auto grid max-w-md gap-10 lg:max-w-5xl lg:grid-cols-[1fr_minmax(0,24rem)] lg:items-center lg:gap-16">
+        <div className="mx-auto grid max-w-md gap-10 lg:max-w-6xl lg:grid-cols-[1fr_minmax(0,24rem)] lg:items-center lg:gap-16">
           <div>
-            <h2 id={`${id}-resultado`} className="ld-titulo text-[2.6rem] md:text-6xl">
-              É assim que o pedido{' '}
-              <span className="ld-serif text-[1.1em] text-[var(--ld-limao)]">chega</span> pra você.
+            <h2 id={`${id}-resultado`} className="ld-titulo text-[2.25rem] md:text-[3.5rem]">
+              É assim que o pedido chega pra você.
             </h2>
-            <p className="mt-4 max-w-sm text-base text-white/70 md:text-lg">
+            <p className="text-muted-foreground mt-4 max-w-sm text-base md:text-lg">
               Organizado, com data, convidados, pacote e valor.
             </p>
-            <BotaoTeste className="mt-8 hidden w-full max-w-md lg:inline-flex">
+            <BotaoTeste className="mt-8 hidden lg:inline-flex">
               Quero receber pedidos assim
             </BotaoTeste>
           </div>
@@ -250,7 +243,7 @@ export function Demonstracao({ exemplo }: { exemplo: ExemploDemonstracao }) {
           {/* a chave refaz a animação de chegada quando a pessoa termina de montar */}
           <div
             key={chegou ? 'chegou' : 'previa'}
-            className={`${chegou ? 'ld-chegar' : ''}rounded-[1.75rem] border border-white/10 bg-[#121512] p-3 shadow-[0_40px_100px_-40px_rgb(192_240_90/0.35)]`}
+            className={`${chegou ? 'ld-chegar' : ''}rounded-2xl border border-black/10 bg-[#0f110f] p-3 text-white shadow-[0_24px_48px_-32px_rgb(10_10_10/0.35)]`}
             data-testid="pedido"
           >
             <div className="flex items-center gap-2 px-2 pt-1 pb-3 text-sm">
@@ -260,9 +253,11 @@ export function Demonstracao({ exemplo }: { exemplo: ExemploDemonstracao }) {
               <span className="font-semibold">WhatsApp</span>
               <span className="ml-auto text-white/50">agora</span>
             </div>
-            <div className="rounded-2xl rounded-tl-md bg-[#1c221c] p-4">
-              <p className="text-sm font-bold text-[var(--ld-limao)]">Nova pré-reserva pelo link</p>
-              <p className="mt-1 text-lg font-bold">
+            <div className="rounded-xl bg-[#1b1e1b] p-4">
+              <p className="text-sm font-medium text-[var(--ld-limao)]">
+                Nova pré-reserva pelo link
+              </p>
+              <p className="mt-1 text-lg font-semibold">
                 {pedido.cliente} · {pedido.tipoEvento}
               </p>
               <dl className="mt-3 space-y-2 text-[0.95rem]">
@@ -294,7 +289,7 @@ export function Demonstracao({ exemplo }: { exemplo: ExemploDemonstracao }) {
             {/* o botão do modelo de mensagem, só como figura (não é um link de verdade aqui) */}
             <div
               aria-hidden
-              className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-[#1c221c] py-3 text-sm font-semibold text-[var(--ld-verde)]"
+              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#1b1e1b] py-3 text-sm font-semibold text-[var(--ld-verde)]"
             >
               <ExternalLink className="size-4" />
               Abrir no Orkestra

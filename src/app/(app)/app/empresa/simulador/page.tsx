@@ -35,7 +35,7 @@ export default async function SimuladorPage() {
   const contexto = await carregarContexto(dono.id);
   const cabecalho = (
     <div className="mb-6">
-      <h2 className="text-xl font-bold">Simulador de preço</h2>
+      <h2 className="text-base font-semibold tracking-[-0.01em]">Simulador de preço</h2>
       <p className="text-muted-foreground text-sm">
         Ferramenta de conferência: monte uma festa e veja exatamente como o preço é calculado.
       </p>

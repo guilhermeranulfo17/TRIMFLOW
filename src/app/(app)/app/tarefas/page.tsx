@@ -1,5 +1,6 @@
 import { CircleCheckBig } from 'lucide-react';
 import type { Metadata } from 'next';
+import { Bloco } from '@/components/app/bloco';
 import { EmptyState } from '@/components/app/empty-state';
 import { ItemTarefa } from '@/components/app/leads/blocos-lead';
 import { TituloPagina } from '@/components/app/titulo-pagina';
@@ -24,10 +25,17 @@ function Secao({
 }) {
   if (tarefas.length === 0) return null;
   return (
-    <section aria-labelledby={id} className="bg-card rounded-card border p-3" data-testid={id}>
-      <h2 id={id} className="font-bold">
-        {titulo} <span className="text-muted-foreground font-normal">({tarefas.length})</span>
-      </h2>
+    <Bloco
+      id={id}
+      titulo={
+        <>
+          {titulo}{' '}
+          <span className="text-muted-foreground font-normal tabular-nums">{tarefas.length}</span>
+        </>
+      }
+      rente
+      data-testid={id}
+    >
       <ul className="divide-y">
         {tarefas.map((t) => (
           <ItemTarefa
@@ -49,8 +57,8 @@ function Secao({
             }}
           />
         ))}
-      </ul>
-    </section>
+      </ul>{' '}
+    </Bloco>
   );
 }
 
@@ -61,8 +69,10 @@ export default async function TarefasPage() {
   const fuso = usuario.empresa.fuso;
   const nada = !t.atrasadas.length && !t.hoje.length && !t.proximas.length;
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-4">
-      <TituloPagina>Tarefas</TituloPagina>
+    <div className="flex max-w-4xl flex-col gap-5">
+      <TituloPagina className="mb-0" voltar={{ href: '/app/leads', rotulo: 'Início' }}>
+        Tarefas
+      </TituloPagina>
       {nada && (
         <EmptyState icone={CircleCheckBig} titulo="Tudo em dia">
           Nenhuma tarefa para os próximos dias. Crie tarefas no lead (<strong>+ Tarefa</strong>)

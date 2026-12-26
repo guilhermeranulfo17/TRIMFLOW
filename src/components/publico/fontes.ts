@@ -5,11 +5,11 @@ import type { EstiloPagina } from '@/domain/publico/pagina';
  * Fontes dos títulos da página pública (Etapa 9.5). Sem preload: o navegador só baixa a fonte
  * que algum elemento usa, então a página de um buffet "festivo" nunca baixa a do "elegante".
  * display: swap e subset latin protegem o LCP; o fallback ajustado evita salto de layout.
- * "limpo" usa a Manrope do layout raiz.
+ * "limpo" usa a Manrope (fonte-base.ts).
  */
 const festivo = Fredoka({
   subsets: ['latin'],
-  weight: '700',
+  weight: '600',
   display: 'swap',
   preload: false,
   variable: '--font-festivo',

@@ -1,13 +1,13 @@
 'use client';
 
+import { buttonVariants } from '@/components/ui/button';
 import { useEffect, useState, useTransition } from 'react';
 import { Campo } from '@/components/app/form/campo';
 import { classeCampo } from '@/components/app/form/estilos';
 import { useToast } from '@/components/app/toast';
 import { confirmarMfa, entrarInterno, iniciarCadastroMfa } from '@/server/actions/interno';
 
-const BOTAO =
-  'bg-primary text-primary-foreground rounded-control min-h-11 w-full px-4 font-semibold disabled:opacity-60';
+const BOTAO = buttonVariants({ className: 'w-full' });
 
 export function FormEntrarInterno() {
   const toast = useToast();

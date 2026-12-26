@@ -83,7 +83,7 @@ export default function PassoItens({ vitrine, escolhas, alterar, previa }: Props
                 data-testid="opcao-item"
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block font-bold">{i.nome}</span>
+                  <span className="block font-semibold">{i.nome}</span>
                   {i.descricao && (
                     <span className="text-muted-foreground block text-sm">{i.descricao}</span>
                   )}
@@ -92,7 +92,7 @@ export default function PassoItens({ vitrine, escolhas, alterar, previa }: Props
                   </span>
                 </span>
                 <span
-                  className={`grid size-6 shrink-0 place-items-center rounded-md border-2 ${q > 0 ? 'border-primary bg-primary text-primary-foreground' : ''}`}
+                  className={`grid size-6 shrink-0 place-items-center rounded-md border ${q > 0 ? 'border-primary bg-primary text-primary-foreground' : 'border-input'}`}
                   aria-hidden
                 >
                   {q > 0 && <Check className="size-4" />}

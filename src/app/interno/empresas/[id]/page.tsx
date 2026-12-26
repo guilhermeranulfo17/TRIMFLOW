@@ -1,5 +1,5 @@
+import { TituloPagina } from '@/components/app/titulo-pagina';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AcoesEmpresa } from '@/components/interno/acoes-empresa';
 import { formatData, formatDataHora } from '@/domain/dates';
@@ -21,17 +21,19 @@ export default async function EmpresaInterna({ params }: { params: Promise<{ id:
   if (!e) notFound();
   return (
     <div className="flex flex-col gap-5" data-testid="empresa-interna">
-      <Link href="/interno" className="text-primary-texto text-sm font-semibold">
-        ← Voltar
-      </Link>
-      <header>
-        <h1 className="text-2xl font-bold">{e.nome}</h1>
-        <p className="text-muted-foreground text-sm">
-          /b/{e.slug} · {rotuloPlano(e.situacao, diasRestantesTeste(e.trialAte))}
-          {e.isenta && ' · cortesia'}
-          {e.suspensaManual && ' · suspensa pela equipe'}
-        </p>
-      </header>
+      <TituloPagina
+        className="mb-0"
+        voltar={{ href: '/interno', rotulo: 'Voltar para a visão geral' }}
+        descricao={
+          <>
+            /b/{e.slug} · {rotuloPlano(e.situacao, diasRestantesTeste(e.trialAte))}
+            {e.isenta && ' · cortesia'}
+            {e.suspensaManual && ' · suspensa pela equipe'}
+          </>
+        }
+      >
+        {e.nome}
+      </TituloPagina>
 
       <section className="bg-card rounded-card grid gap-2 border p-4 text-sm sm:grid-cols-2">
         <p>Dono: {e.dono ? `${e.dono.nome} (${e.dono.email})` : '—'}</p>
@@ -51,7 +53,7 @@ export default async function EmpresaInterna({ params }: { params: Promise<{ id:
       </section>
 
       <section className="bg-card rounded-card border p-4">
-        <h2 className="mb-3 text-lg font-bold">Ações</h2>
+        <h2 className="mb-3 text-sm font-semibold">Ações</h2>
         <AcoesEmpresa
           empresaId={e.id}
           suspensaManual={e.suspensaManual}
@@ -63,7 +65,7 @@ export default async function EmpresaInterna({ params }: { params: Promise<{ id:
 
       {e.faturas.length > 0 && (
         <section className="bg-card rounded-card border p-4">
-          <h2 className="mb-2 text-lg font-bold">Faturas</h2>
+          <h2 className="mb-2 text-sm font-semibold">Faturas</h2>
           <ul className="text-sm">
             {e.faturas.map((f, i) => (
               <li key={i} className="flex flex-wrap gap-x-3 py-1">
@@ -80,7 +82,7 @@ export default async function EmpresaInterna({ params }: { params: Promise<{ id:
       )}
 
       <section className="bg-card rounded-card border p-4">
-        <h2 className="mb-2 text-lg font-bold">Histórico da equipe</h2>
+        <h2 className="mb-2 text-sm font-semibold">Histórico da equipe</h2>
         {e.auditoria.length === 0 ? (
           <p className="text-muted-foreground text-sm">Nada ainda.</p>
         ) : (

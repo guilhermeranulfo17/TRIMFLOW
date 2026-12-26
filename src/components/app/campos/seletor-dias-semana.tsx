@@ -38,9 +38,9 @@ export function SeletorDiasSemana({
             aria-label={NOMES[dia]}
             onClick={() => onChange(alternarDia(valor, dia))}
             className={cn(
-              'rounded-control grid h-11 place-items-center border text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60',
+              'rounded-control denso:h-9 grid h-11 place-items-center border text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60',
               ligado
-                ? 'border-primary bg-primary text-primary-foreground'
+                ? 'border-primary-texto bg-primary/10 text-foreground'
                 : 'bg-card text-muted-foreground hover:bg-muted',
             )}
           >

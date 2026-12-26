@@ -27,13 +27,13 @@ export function Atendimento({
       </p>
       {porVendedor.length > 0 && (
         <div className="-mx-1 overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm">
+          <table className="w-full text-left text-sm">
             <thead className="text-muted-foreground">
               <tr>
-                <th className="px-1 py-1 font-medium">Responsável</th>
-                <th className="px-1 py-1 text-right font-medium">Pedidos</th>
-                <th className="px-1 py-1 text-right font-medium">Mediana</th>
-                <th className="px-1 py-1 text-right font-medium">Sem contato</th>
+                <th className="px-1 py-1.5 text-xs font-medium">Responsável</th>
+                <th className="px-1 py-1.5 text-right text-xs font-medium">Pedidos</th>
+                <th className="px-1 py-1.5 text-right text-xs font-medium">Mediana</th>
+                <th className="px-1 py-1.5 text-right text-xs font-medium">Sem contato</th>
               </tr>
             </thead>
             <tbody>

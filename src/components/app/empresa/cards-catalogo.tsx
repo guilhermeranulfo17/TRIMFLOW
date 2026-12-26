@@ -92,14 +92,14 @@ export function CardsCatalogo({
       >
         {(item) => (
           <article
-            className="rounded-card bg-card flex items-center gap-3 border p-3"
+            className="flex items-center gap-1 py-2.5 pr-1 pl-4"
             data-testid={`card-${nomeItem}`}
             aria-label={item.nome}
           >
             {comImagem && (
-              <div className="bg-muted relative size-16 shrink-0 overflow-hidden rounded-md">
+              <div className="bg-muted relative mr-2 size-14 shrink-0 overflow-hidden rounded-md">
                 {item.imagemUrl ? (
-                  <Image src={item.imagemUrl} alt="" fill sizes="64px" className="object-cover" />
+                  <Image src={item.imagemUrl} alt="" fill sizes="56px" className="object-cover" />
                 ) : (
                   <ImageIcon
                     className="text-muted-foreground absolute inset-0 m-auto size-5"
@@ -109,7 +109,7 @@ export function CardsCatalogo({
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium">
                 <Link href={hrefEditar(item.id)} className="break-words hover:underline">
                   {item.nome}
                 </Link>
@@ -117,7 +117,7 @@ export function CardsCatalogo({
                   <Star className="fill-alerta text-alerta size-4" aria-label="Destaque" />
                 )}
                 {!item.ativo && (
-                  <span className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-xs font-medium">
+                  <span className="bg-muted text-muted-foreground inline-flex min-h-5.5 items-center rounded-md px-1.5 text-xs font-medium">
                     Inativo
                   </span>
                 )}

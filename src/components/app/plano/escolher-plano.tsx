@@ -1,5 +1,8 @@
 'use client';
 
+import { buttonVariants } from '@/components/ui/button';
+import { Selo } from '@/components/app/selo';
+import { CLASSE_SEGMENTADO, classeSegmento } from '@/components/app/segmentado';
 import { Check } from 'lucide-react';
 import { useState, useTransition } from 'react';
 import { Campo } from '@/components/app/form/campo';
@@ -74,7 +77,7 @@ export function EscolherPlano({ planos, atual, dados, emailPadrao }: Props) {
       <div
         role="radiogroup"
         aria-label="Cobrança"
-        className="bg-muted rounded-control grid grid-cols-2 gap-1 p-1"
+        className={cn(CLASSE_SEGMENTADO, 'max-sm:grid max-sm:w-full max-sm:grid-cols-2')}
       >
         {(['mensal', 'anual'] as const).map((c) => (
           <button
@@ -83,10 +86,7 @@ export function EscolherPlano({ planos, atual, dados, emailPadrao }: Props) {
             role="radio"
             aria-checked={ciclo === c}
             onClick={() => setCiclo(c)}
-            className={cn(
-              'rounded-control min-h-11 px-3 text-sm font-semibold',
-              ciclo === c ? 'bg-primary text-primary-foreground' : 'text-muted-foreground',
-            )}
+            className={classeSegmento(ciclo === c)}
           >
             {c === 'mensal' ? 'Mensal' : `Anual${gratis > 0 ? ` (${gratis} meses grátis)` : ''}`}
           </button>
@@ -110,17 +110,15 @@ export function EscolherPlano({ planos, atual, dados, emailPadrao }: Props) {
               onClick={() => setPlano(p.codigo)}
               data-testid={`plano-${p.codigo}`}
               className={cn(
-                'rounded-card bg-card flex flex-col gap-2 border p-4 text-left',
-                escolhido && 'border-primary ring-primary/40 ring-2',
+                'rounded-card bg-card flex flex-col gap-3 border p-4 text-left transition-colors',
+                escolhido && 'border-primary-texto ring-primary-texto ring-1',
               )}
             >
               <span className="flex items-center justify-between gap-2">
-                <span className="text-base font-bold">{p.nome}</span>
-                {atual?.plano === p.codigo && (
-                  <span className="text-primary-texto text-xs font-semibold">Seu plano</span>
-                )}
+                <span className="text-base font-semibold">{p.nome}</span>
+                {atual?.plano === p.codigo && <Selo tom="sucesso">Seu plano</Selo>}
               </span>
-              <span className="text-2xl font-bold tabular-nums">
+              <span className="text-2xl font-semibold tabular-nums">
                 {formatBRL(preco)}
                 <span className="text-muted-foreground text-sm font-normal">
                   /{ciclo === 'anual' ? 'ano' : 'mês'}
@@ -129,7 +127,7 @@ export function EscolherPlano({ planos, atual, dados, emailPadrao }: Props) {
               <ul className="text-muted-foreground flex flex-col gap-1 text-sm">
                 {itensDoPlano(p).map((i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <Check className="text-primary-texto mt-0.5 size-4 shrink-0" aria-hidden />
+                    <Check className="text-muted-foreground mt-0.5 size-4 shrink-0" aria-hidden />
                     {i}
                   </li>
                 ))}
@@ -152,7 +150,7 @@ export function EscolherPlano({ planos, atual, dados, emailPadrao }: Props) {
             />
           </Campo>
           <fieldset className="flex flex-col gap-3">
-            <legend className="mb-1 text-sm font-semibold">Dados de cobrança</legend>
+            <legend className="mb-1 text-sm font-medium">Dados de cobrança</legend>
             <Campo id="cobranca-nome" rotulo="Nome ou razão social" erro={erros.nome}>
               <input
                 id="cobranca-nome"
@@ -192,7 +190,10 @@ export function EscolherPlano({ planos, atual, dados, emailPadrao }: Props) {
       <button
         type="submit"
         disabled={pendente || !!mesmo}
-        className="bg-primary text-primary-foreground rounded-control min-h-11 px-4 font-semibold disabled:opacity-60"
+        className={buttonVariants({
+          variant: mesmo ? 'secondary' : 'default',
+          className: 'sm:w-fit',
+        })}
         data-testid="botao-assinar"
       >
         {pendente

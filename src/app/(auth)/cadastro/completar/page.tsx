@@ -24,7 +24,7 @@ export default async function CompletarPage() {
     <Card>
       <CardHeader>
         <CardTitle>
-          <h1 className="text-xl">Falta pouco</h1>
+          <h1 className="text-2xl tracking-[-0.02em]">Falta pouco</h1>
         </CardTitle>
         <CardDescription>
           Você entrou como <strong className="text-foreground">{user.email}</strong>. Conte sobre o

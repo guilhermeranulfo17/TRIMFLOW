@@ -27,7 +27,7 @@ export function Contador({
   return (
     <div className="flex items-center justify-between gap-3 py-2">
       <label htmlFor={id} className="min-w-0">
-        <span className="block font-semibold">{rotulo}</span>
+        <span className="denso:text-sm block text-[0.9375rem] font-medium">{rotulo}</span>
         {dica && <span className="text-muted-foreground block text-sm">{dica}</span>}
       </label>
       <div className="flex shrink-0 items-center gap-1">
@@ -35,10 +35,10 @@ export function Contador({
           type="button"
           onClick={() => ajustar(valor - passo)}
           disabled={valor <= min}
-          className="hover:bg-accent grid size-12 place-items-center rounded-full border disabled:opacity-40"
+          className="hover:bg-accent denso:size-9 rounded-control focus-visible:ring-ring/50 grid size-12 place-items-center border transition-colors focus-visible:ring-[3px] focus-visible:outline-none disabled:opacity-40"
           aria-label={`Diminuir ${rotulo.toLowerCase()}`}
         >
-          <Minus className="size-5" aria-hidden />
+          <Minus className="size-4" aria-hidden />
         </button>
         <input
           id={id}
@@ -48,16 +48,16 @@ export function Contador({
           max={max}
           value={valor}
           onChange={(e) => ajustar(parseInt(e.target.value || '0', 10))}
-          className="focus-visible:ring-ring/50 rounded-control h-12 w-16 border text-center text-base font-bold focus-visible:ring-[3px] focus-visible:outline-none"
+          className="focus-visible:ring-ring/50 rounded-control denso:h-9 denso:w-14 denso:text-sm h-12 w-16 [appearance:textfield] border text-center text-base font-semibold tabular-nums focus-visible:ring-[3px] focus-visible:outline-none [&::-webkit-inner-spin-button]:appearance-none"
         />
         <button
           type="button"
           onClick={() => ajustar(valor + passo)}
           disabled={valor >= max}
-          className="hover:bg-accent grid size-12 place-items-center rounded-full border disabled:opacity-40"
+          className="hover:bg-accent denso:size-9 rounded-control focus-visible:ring-ring/50 grid size-12 place-items-center border transition-colors focus-visible:ring-[3px] focus-visible:outline-none disabled:opacity-40"
           aria-label={`Aumentar ${rotulo.toLowerCase()}`}
         >
-          <Plus className="size-5" aria-hidden />
+          <Plus className="size-4" aria-hidden />
         </button>
       </div>
     </div>
@@ -67,9 +67,11 @@ export function Contador({
 /** Classes de um cartão de opção (radio/checkbox grande). */
 export function classeOpcao(selecionado: boolean, desabilitado = false): string {
   return [
-    'flex w-full min-h-14 items-center gap-3 rounded-card border-2 p-4 text-left transition-colors',
+    'flex w-full min-h-14 items-center gap-3 rounded-card border p-4 text-left transition-[color,background-color,border-color,box-shadow] denso:min-h-12 denso:py-3',
     'focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none',
-    selecionado ? 'border-primary bg-accent' : 'border-border bg-card hover:border-ring/60',
+    selecionado
+      ? 'border-primary-texto bg-accent/60 ring-1 ring-primary-texto'
+      : 'border-border bg-card hover:border-foreground/30',
     desabilitado ? 'cursor-not-allowed opacity-60 hover:border-border' : '',
   ].join(' ');
 }

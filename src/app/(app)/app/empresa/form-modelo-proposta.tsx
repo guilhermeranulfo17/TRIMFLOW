@@ -70,17 +70,17 @@ export function FormModeloProposta({
             <label
               key={o}
               className={cn(
-                'rounded-card hover:border-ring has-focus-visible:ring-ring/50 flex min-h-11 cursor-pointer flex-col gap-1 border p-3 has-focus-visible:ring-[3px]',
-                atual === o && 'border-primary bg-secondary',
+                'rounded-card hover:border-ring has-focus-visible:ring-ring/50 denso:min-h-9 flex min-h-11 cursor-pointer flex-col gap-1 border p-3 has-focus-visible:ring-[3px]',
+                atual === o && 'border-primary-texto bg-secondary',
               )}
               data-testid={`modelo-proposta-${o}`}
             >
               <input type="radio" value={o} className="sr-only" {...register('modelo')} />
               <span
                 className={cn(
-                  'text-lg font-bold',
+                  'text-lg font-semibold',
                   o === 'elegante' && 'font-serif font-medium',
-                  o === 'alegre' && 'font-[family-name:ui-rounded,var(--font-manrope)]',
+                  o === 'alegre' && 'font-[family-name:ui-rounded,var(--fonte-ui)]',
                 )}
               >
                 {rotulo(o).nome}
@@ -92,7 +92,7 @@ export function FormModeloProposta({
       </fieldset>
       <Link
         href="/app/empresa/proposta-exemplo"
-        className="text-primary-texto inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline"
+        className="text-primary-texto denso:min-h-9 inline-flex min-h-11 items-center gap-2 text-sm font-medium hover:underline"
       >
         <Eye className="size-4" aria-hidden />
         Ver como fica uma proposta

@@ -15,22 +15,22 @@ export default async function ContaSegurancaPage() {
   const ligada = !!data?.totp.some((f) => f.status === 'verified');
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-5">
-      <TituloPagina>Segurança da conta</TituloPagina>
+    <div className="flex max-w-3xl flex-col gap-5">
+      <TituloPagina className="mb-0">Segurança da conta</TituloPagina>
       <section
         aria-labelledby="titulo-mfa"
-        className="bg-card rounded-card flex flex-col gap-3 p-4 md:p-5"
+        className="bg-card rounded-card flex flex-col gap-4 border p-4 md:p-5"
         data-testid="mfa-conta"
       >
         <div>
-          <h2 id="titulo-mfa" className="flex items-center gap-2 text-lg font-semibold">
-            <ShieldCheck className="size-5" aria-hidden />
+          <h2 id="titulo-mfa" className="flex items-center gap-2 text-sm font-semibold">
+            <ShieldCheck className="text-muted-foreground size-4" aria-hidden />
             Verificação em duas etapas
             <span
               className={
                 ligada
-                  ? 'bg-sucesso/10 text-sucesso border-sucesso/30 rounded-full border px-2 py-0.5 text-xs'
-                  : 'bg-muted text-muted-foreground rounded-full border px-2 py-0.5 text-xs'
+                  ? 'bg-sucesso/10 text-sucesso inline-flex min-h-5.5 items-center rounded-md px-1.5 text-xs font-medium'
+                  : 'bg-muted text-muted-foreground inline-flex min-h-5.5 items-center rounded-md px-1.5 text-xs font-medium'
               }
               data-testid="estado-mfa"
             >

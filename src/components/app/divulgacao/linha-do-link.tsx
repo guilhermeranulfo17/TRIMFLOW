@@ -9,7 +9,7 @@ export function LinhaDoLink({ link, principal = false }: { link: string; princip
   return (
     <div className="rounded-control bg-muted flex items-center gap-2 px-3 py-2 text-sm">
       <span
-        className={`min-w-0 flex-1 truncate ${principal ? 'font-semibold' : ''}`}
+        className={`min-w-0 flex-1 truncate ${principal ? 'font-medium' : ''}`}
         data-testid={principal ? 'link-principal' : undefined}
       >
         {link}
@@ -25,7 +25,7 @@ export function LinhaDoLink({ link, principal = false }: { link: string; princip
             // sem permissão de área de transferência: o link continua visível para copiar à mão
           }
         }}
-        className="hover:bg-background rounded-control inline-flex min-h-10 shrink-0 items-center gap-1.5 px-2 font-semibold"
+        className="hover:bg-background rounded-control denso:min-h-8 inline-flex min-h-10 shrink-0 items-center gap-1.5 px-2 font-medium"
         aria-label={`Copiar ${link}`}
       >
         {copiado ? (

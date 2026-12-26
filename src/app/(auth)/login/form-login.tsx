@@ -87,11 +87,7 @@ export function FormLogin({ next, avisoInicial }: { next: string | null; avisoIn
             </FormItem>
           )}
         />
-        <Button
-          type="submit"
-          className="h-12 w-full shadow-[0_0_32px_-8px_rgb(178_247_89/0.6)] transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_0_40px_-6px_rgb(178_247_89/0.75)] disabled:translate-y-0"
-          disabled={enviando}
-        >
+        <Button type="submit" className="h-12 w-full" disabled={enviando}>
           {enviando ? 'Entrando…' : 'Entrar'}
         </Button>
       </form>

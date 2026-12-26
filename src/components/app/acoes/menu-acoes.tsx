@@ -30,7 +30,7 @@ export function MenuAcoes({ rotulo, acoes }: { rotulo: string; acoes: AcaoMenu[]
           <DropdownMenuItem
             key={a.rotulo}
             variant={a.perigosa ? 'destructive' : 'default'}
-            className="min-h-11"
+            className="denso:min-h-9 min-h-11"
             onSelect={a.onSelecionar}
           >
             <a.icone aria-hidden />

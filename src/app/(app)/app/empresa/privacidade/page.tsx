@@ -1,3 +1,4 @@
+import { buttonVariants } from '@/components/ui/button';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ExclusaoConta, RetencaoLeads } from '@/components/app/empresa/privacidade';
@@ -8,7 +9,7 @@ import { carregarPrivacidade } from '@/server/lgpd/carregar';
 
 export const metadata: Metadata = { title: 'Privacidade e dados' };
 
-const LINK = 'text-primary-texto font-semibold underline-offset-4 hover:underline';
+const LINK = 'text-primary-texto font-medium underline-offset-4 hover:underline';
 
 /** LGPD da empresa (Etapa 9B): guarda dos leads, exportação completa e exclusão da conta. */
 export default async function PrivacidadePage() {
@@ -45,7 +46,7 @@ export default async function PrivacidadePage() {
         <a
           href="/app/empresa/privacidade/exportar"
           download
-          className="bg-primary text-primary-foreground rounded-botao inline-flex min-h-11 w-fit items-center px-4 text-sm font-semibold"
+          className={buttonVariants({ variant: 'outline', className: 'w-fit' })}
           data-testid="exportar-empresa"
         >
           Baixar meus dados (ZIP)

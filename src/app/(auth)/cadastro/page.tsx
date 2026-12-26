@@ -32,7 +32,7 @@ export default async function CadastroPage({
     <Card>
       <CardHeader>
         <CardTitle>
-          <h1 className="text-xl">Crie sua conta</h1>
+          <h1 className="text-2xl tracking-[-0.02em]">Crie sua conta</h1>
         </CardTitle>
         <CardDescription>
           14 dias grátis, sem cartão. Seu link fica pronto em minutos.

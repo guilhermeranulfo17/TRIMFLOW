@@ -30,7 +30,7 @@ export default async function VerificacaoPage({ searchParams }: Props) {
     <Card>
       <CardHeader>
         <CardTitle>
-          <h1 className="text-xl">Código de verificação</h1>
+          <h1 className="text-2xl tracking-[-0.02em]">Código de verificação</h1>
         </CardTitle>
         <CardDescription>
           Abra o aplicativo autenticador do seu celular e digite o código do Orkestra.

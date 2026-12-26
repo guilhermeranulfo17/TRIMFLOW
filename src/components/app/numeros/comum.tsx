@@ -16,12 +16,12 @@ export function Bloco({
 }) {
   return (
     <section
-      className="bg-card rounded-card flex min-w-0 flex-col gap-3 p-4 md:p-5"
+      className="bg-card rounded-card flex min-w-0 flex-col gap-4 border p-4 md:p-5"
       data-testid={testid}
     >
       <div>
-        <h2 className="text-lg font-semibold">{titulo}</h2>
-        {descricao && <p className="text-muted-foreground text-sm">{descricao}</p>}
+        <h2 className="text-sm font-semibold">{titulo}</h2>
+        {descricao && <p className="text-muted-foreground text-sm text-pretty">{descricao}</p>}
       </div>
       {children}
     </section>
@@ -39,8 +39,8 @@ export function TabelaDoGrafico({
   linhas: (string | number)[][];
 }) {
   return (
-    <details className="text-sm">
-      <summary className="text-muted-foreground min-h-11 cursor-pointer content-center">
+    <details className="mt-auto border-t pt-1 text-sm">
+      <summary className="text-muted-foreground denso:min-h-9 min-h-11 cursor-pointer content-center">
         Ver tabela: {titulo}
       </summary>
       <div className="overflow-x-auto">
@@ -89,8 +89,8 @@ export function Variacao({ bp, inverter = false }: { bp: number | null; inverter
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 text-xs font-semibold',
-        bp === 0 ? 'text-muted-foreground' : bom ? 'text-primary-texto' : 'text-erro',
+        'inline-flex items-center gap-1 text-xs font-medium',
+        bp === 0 ? 'text-muted-foreground' : bom ? 'text-sucesso' : 'text-erro',
       )}
       aria-label={`${subiu ? 'Subiu' : bp === 0 ? 'Igual' : 'Caiu'} ${formatBp(Math.abs(bp))} contra o período anterior`}
     >

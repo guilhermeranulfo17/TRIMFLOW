@@ -103,13 +103,13 @@ export function FormTextosPagina({
             <label
               key={m || 'automatico'}
               className={cn(
-                'rounded-card hover:border-ring has-focus-visible:ring-ring/50 flex min-h-11 cursor-pointer flex-col gap-1 border p-3 has-focus-visible:ring-[3px]',
-                modelo === m && 'border-primary bg-secondary',
+                'rounded-card hover:border-ring has-focus-visible:ring-ring/50 denso:min-h-9 flex min-h-11 cursor-pointer flex-col gap-1 border p-3 has-focus-visible:ring-[3px]',
+                modelo === m && 'border-primary-texto bg-secondary',
               )}
               data-testid={`modelo-pagina-${m || 'automatico'}`}
             >
               <input type="radio" value={m} className="sr-only" {...register('modelo')} />
-              <span className={cn('text-lg font-bold', m === 'elegante' && 'font-serif')}>
+              <span className={cn('text-lg font-semibold', m === 'elegante' && 'font-serif')}>
                 {m ? ROTULO_MODELO_PAGINA[m].nome : 'Automático'}
               </span>
               <span className="text-muted-foreground text-xs">
@@ -135,7 +135,7 @@ export function FormTextosPagina({
           <button
             key={s}
             type="button"
-            className="bg-secondary text-secondary-foreground hover:bg-secondary/80 rounded-full px-3 py-1.5 text-left text-xs"
+            className="bg-secondary text-secondary-foreground hover:bg-secondary/80 rounded-control px-3 py-1.5 text-left text-xs"
             onClick={() => setValue('slogan', s, { shouldDirty: true, shouldValidate: true })}
           >
             {s}
@@ -151,15 +151,15 @@ export function FormTextosPagina({
               key={s}
               className={cn(
                 'rounded-card hover:border-ring has-focus-visible:ring-ring/50 flex cursor-pointer flex-col gap-1 border p-3 has-focus-visible:ring-[3px]',
-                estilo === s && 'border-primary bg-secondary',
+                estilo === s && 'border-primary-texto bg-secondary',
               )}
               data-testid={`estilo-${s}`}
             >
               <input type="radio" value={s} className="sr-only" {...register('estilo')} />
               <span
                 className={cn(
-                  'text-lg font-bold',
-                  s === 'festivo' && 'font-[family-name:ui-rounded,var(--font-manrope)]',
+                  'text-lg font-semibold',
+                  s === 'festivo' && 'font-[family-name:ui-rounded,var(--fonte-ui)]',
                   s === 'elegante' && 'font-serif',
                 )}
               >
@@ -221,7 +221,7 @@ export function FormTextosPagina({
               <button
                 key={s}
                 type="button"
-                className="hover:bg-secondary rounded-full border border-dashed px-3 py-1 text-xs"
+                className="hover:bg-secondary rounded-control border border-dashed px-3 py-1 text-xs"
                 onClick={() => adicionar(s)}
               >
                 + {s}

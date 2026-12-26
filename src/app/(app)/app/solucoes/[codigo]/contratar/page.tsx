@@ -1,7 +1,6 @@
+import { TituloPagina } from '@/components/app/titulo-pagina';
 import { and, asc, eq, gte } from 'drizzle-orm';
-import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { FormContratar, type FestaOpcao } from '@/components/app/solucoes/form-contratar';
 import { formatData, hojeNoFuso } from '@/domain/dates';
@@ -60,40 +59,37 @@ export default async function ContratarPage({ params }: Props) {
   );
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-4">
-      <Link
-        href={`/app/solucoes/${s.codigo}`}
-        className="text-muted-foreground hover:text-foreground inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-semibold"
-      >
-        <ArrowLeft className="size-4" aria-hidden />
-        {s.nome}
-      </Link>
-      <h1 className="text-3xl font-semibold tracking-tight">Contratar o {s.nome}</h1>
+    <div className="flex max-w-2xl flex-col gap-5">
+      <TituloPagina className="mb-0" voltar={{ href: `/app/solucoes/${s.codigo}`, rotulo: s.nome }}>
+        Contratar o {s.nome}
+      </TituloPagina>
 
       <section
         className="bg-card rounded-card border p-5"
         aria-labelledby="titulo-resumo"
         data-testid="resumo-compra"
       >
-        <h2 id="titulo-resumo" className="font-bold">
+        <h2 id="titulo-resumo" className="text-sm font-semibold">
           Resumo da compra
         </h2>
-        <p className="mt-2 text-2xl font-bold tabular-nums">{formatBRL(resumo.agoraCentavos)}</p>
+        <p className="mt-2 text-2xl font-semibold tabular-nums">
+          {formatBRL(resumo.agoraCentavos)}
+        </p>
         <dl className="mt-4 grid gap-3 text-sm">
           {resumo.linhas.map((l) => (
             <div key={l.rotulo} className="grid gap-1 sm:grid-cols-[10rem_1fr]">
-              <dt className="font-semibold">{l.rotulo}</dt>
+              <dt className="font-medium">{l.rotulo}</dt>
               <dd className="text-muted-foreground">{l.texto}</dd>
             </div>
           ))}
           {s.custosExternos.length > 0 && (
             <div className="grid gap-1 sm:grid-cols-[10rem_1fr]">
-              <dt className="font-semibold">Custos externos</dt>
+              <dt className="font-medium">Custos externos</dt>
               <dd className="text-muted-foreground">{s.custosExternos.join(' ')}</dd>
             </div>
           )}
           <div className="grid gap-1 sm:grid-cols-[10rem_1fr]">
-            <dt className="font-semibold">Não está incluído</dt>
+            <dt className="font-medium">Não está incluído</dt>
             <dd className="text-muted-foreground">{s.foraDoEscopo.join(', ')}.</dd>
           </div>
         </dl>

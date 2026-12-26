@@ -34,7 +34,7 @@ export function Estornar({
     <>
       <button
         type="button"
-        className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold"
+        className="text-muted-foreground hover:text-foreground denso:min-h-9 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium"
         onClick={() => setAberto(true)}
         data-testid="estornar"
       >
@@ -50,10 +50,10 @@ export function Estornar({
               histórico, riscado.
             </DialogDescription>
           </DialogHeader>
-          <label className="text-sm font-semibold">
+          <label className="text-sm font-medium">
             Motivo (opcional)
             <input
-              className="rounded-control border-input bg-background mt-1 block h-11 w-full border px-3 text-base font-normal"
+              className="rounded-control border-input bg-card denso:h-9 mt-1 block h-11 w-full border px-3 text-base font-normal md:text-sm"
               value={motivo}
               maxLength={200}
               onChange={(e) => setMotivo(e.target.value)}

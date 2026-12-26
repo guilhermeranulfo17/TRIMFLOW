@@ -1,3 +1,4 @@
+import { buttonVariants } from '@/components/ui/button';
 import { Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { MODULOS, type CodigoModulo } from '@/domain/modulos';
@@ -19,10 +20,7 @@ export function ChamadaModulo({ codigo, texto }: { codigo: CodigoModulo; texto?:
           <strong>{m.nome}:</strong> {texto ?? m.explicacao}
         </span>
       </p>
-      <Link
-        href={`/app/solucoes/${codigo}`}
-        className="hover:bg-accent inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold"
-      >
+      <Link href={`/app/solucoes/${codigo}`} className={buttonVariants({ variant: 'outline' })}>
         Conhecer
       </Link>
     </aside>

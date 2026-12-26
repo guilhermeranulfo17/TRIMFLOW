@@ -2403,3 +2403,30 @@ Orkestra e por que ele faz sentido para ela.
 - **Acessibilidade:** opções como `radio` num `radiogroup`, progresso em `progressbar`, contador
   com `aria-live`; a cada passo o foco vai ao título novo (só depois da 1ª interação, para não
   rolar a página na entrada).
+
+## 101. Nova identidade visual do site e do sistema (dezembro de 2026)
+
+Reforma só visual: nenhuma regra de negócio, rota, permissão ou texto legal mudou. O objetivo é que
+landing, acesso, painel, área interna e link público pareçam um produto só.
+
+- **Direção:** grafite silencioso, linhas finas no lugar de sombra, limão só na ação principal e no
+  dado ou seleção que importa. Filtros e abas são neutros. Sem degradê decorativo, sem brilho, sem
+  texto em caixa alta acima de título e sem cartão dentro de cartão: grupos viram linhas divididas.
+- **Fonte:** `lib/fontes` (`fonteUi`, Instrument Sans) no painel, no acesso, na landing, nas páginas
+  legais e no `/interno`. O link público segue com a Manrope e a fonte de título do estilo do buffet.
+  Bricolage Grotesque, Instrument Serif e `.ld-serif` saíram da landing.
+- **Medidas:** cartão 12 px e controle 8 px no painel; alvo de 44 px no toque e 36 px com mouse, pela
+  variante `denso:` (`globals.css`); largura do menu em `--largura-menu`.
+- **Peças compartilhadas** (`components/app`), sempre antes de escrever classe à mão: `TituloPagina`,
+  `VoltarPara`, `TituloSecao`; `Selo`; `segmentado` (`classeSegmento`, `classeFiltro`,
+  `classeOpcao`); `AbasUrl`; `FaixaIndicadores` e `Indicador`; `lista` (`CLASSE_LISTA`,
+  `CLASSE_LINHA`, `CabecalhoLista`); `Bloco`. Botão ou link com cara de botão usa `buttonVariants`.
+  `Secao` ganhou `perigo` para ações destrutivas.
+- **Acesso:** no PC, vídeo da recepção à esquerda e formulário à direita; até 1023 px, só o
+  formulário, e o vídeo nem é baixado (`VideoFundo`, `preload="none"` + `matchMedia`).
+- **Landing:** o topo mostra o produto (maquetes em HTML, `data-exemplo`); a foto do buffet passou
+  para a chamada final (`data-testid="foto-buffet"`).
+- **Link público:** capa com véu preto neutro (a cor da marca não pinta mais a foto), diferenciais e
+  passos em linhas, detalhes do pacote dentro do cartão dele. Na proposta, o modelo alegre usa a cor
+  da marca cheia, sem degradê. **O PDF não mudou.**
+- **`<select>`:** a seta é desenhada em `globals.css`, igual em todo navegador e tema.

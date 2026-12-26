@@ -76,7 +76,7 @@ export function FormCardapio({
       )}
       <ul className="space-y-3">
         {fields.map((campo, i) => (
-          <li key={campo.id} className="rounded-card space-y-3 border p-3">
+          <li key={campo.id} className="space-y-3 border-b pb-5 last:border-b-0">
             <div className="flex items-start gap-2">
               <Campo
                 id={`secao-nome-${i}`}

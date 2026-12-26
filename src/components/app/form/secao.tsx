@@ -17,6 +17,7 @@ export function Secao({
   sujo = false,
   somenteLeitura = false,
   textoBotao = 'Salvar',
+  perigo = false,
   acoesExtras,
   children,
   id,
@@ -28,6 +29,8 @@ export function Secao({
   sujo?: boolean;
   somenteLeitura?: boolean;
   textoBotao?: string;
+  /** ação sem volta (excluir): botão em vermelho */
+  perigo?: boolean;
   acoesExtras?: React.ReactNode;
   children: React.ReactNode;
   id?: string;
@@ -39,26 +42,31 @@ export function Secao({
     </fieldset>
   );
   return (
-    <Card id={id} className="gap-4">
-      <CardHeader>
+    <Card id={id} className="gap-0 py-0">
+      <CardHeader className="pt-5 pb-4">
         <CardTitle>
-          <h2 className="text-base font-bold">{titulo}</h2>
+          <h2 className="text-sm font-semibold">{titulo}</h2>
         </CardTitle>
         {descricao && <CardDescription>{descricao}</CardDescription>}
       </CardHeader>
-      <CardContent>
+      <CardContent className="pb-5">
         {onSubmit ? (
-          <form onSubmit={onSubmit} noValidate className="space-y-4">
+          <form onSubmit={onSubmit} noValidate className="space-y-5">
             {conteudo}
             {!somenteLeitura && (
-              <div className="flex flex-wrap items-center justify-end gap-3 border-t pt-4">
+              <div className="-mx-5 -mb-5 flex flex-wrap items-center justify-end gap-3 border-t px-5 py-3">
                 {sujo && (
-                  <span className="text-muted-foreground mr-auto text-xs">
+                  <span className="text-alerta mr-auto text-xs font-medium">
                     Alterações não salvas
                   </span>
                 )}
                 {acoesExtras}
-                <Button type="submit" disabled={salvando} className="min-w-28">
+                <Button
+                  type="submit"
+                  variant={perigo ? 'destructive' : 'default'}
+                  disabled={salvando}
+                  className="min-w-28"
+                >
                   {salvando && <Loader2 className="animate-spin" aria-hidden />}
                   {salvando ? 'Salvando…' : textoBotao}
                 </Button>

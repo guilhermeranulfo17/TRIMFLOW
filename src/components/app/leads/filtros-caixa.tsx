@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState, useTransition } from 'react';
 import { Folha } from '@/components/app/agenda/folha';
 import { classeCampo } from '@/components/app/form/estilos';
+import { classeFiltro } from '@/components/app/segmentado';
+import { CLASSE_SELO, TOM_SELO } from '@/components/app/selo';
 import { Button } from '@/components/ui/button';
 import {
   contarFiltros,
@@ -41,15 +43,7 @@ function Chip({
   children: React.ReactNode;
 }) {
   return (
-    <button
-      type="button"
-      aria-pressed={ativo}
-      onClick={onClick}
-      className={cn(
-        'min-h-10 rounded-full border px-3 text-sm font-semibold',
-        ativo ? 'bg-primary text-primary-foreground border-primary' : 'bg-card hover:bg-accent',
-      )}
-    >
+    <button type="button" aria-pressed={ativo} onClick={onClick} className={classeFiltro(ativo)}>
       {children}
     </button>
   );
@@ -65,9 +59,9 @@ function Controles({
   usuarios: Usuario[];
 }) {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="grid gap-x-8 gap-y-4 md:grid-cols-2">
       <fieldset>
-        <legend className="mb-1.5 text-sm font-semibold">Responsável</legend>
+        <legend className="mb-1.5 text-sm font-medium">Responsável</legend>
         <div className="flex flex-wrap gap-2">
           <Chip
             ativo={f.responsavel === 'meus'}
@@ -84,7 +78,7 @@ function Controles({
           {usuarios.length > 1 && (
             <select
               aria-label="Responsável específico"
-              className={cn(classeCampo, 'h-10 w-auto')}
+              className={cn(classeCampo, 'denso:h-8 h-10 w-auto')}
               value={
                 f.responsavel && f.responsavel !== 'meus' && f.responsavel !== 'sem'
                   ? f.responsavel
@@ -105,7 +99,7 @@ function Controles({
       {/* no funil a coluna já é a etapa: o filtro de status não se aplica */}
       {f.visao === 'lista' && (
         <fieldset>
-          <legend className="mb-1.5 text-sm font-semibold">Status</legend>
+          <legend className="mb-1.5 text-sm font-medium">Status</legend>
           <div className="flex flex-wrap gap-2">
             {STATUS_LEAD.map((s: StatusLead) => (
               <Chip
@@ -123,7 +117,7 @@ function Controles({
         </fieldset>
       )}
       <fieldset>
-        <legend className="mb-1.5 text-sm font-semibold">Temperatura</legend>
+        <legend className="mb-1.5 text-sm font-medium">Temperatura</legend>
         <div className="flex flex-wrap gap-2">
           {TEMPERATURAS.map((t) => (
             <Chip
@@ -137,7 +131,7 @@ function Controles({
         </div>
       </fieldset>
       <fieldset>
-        <legend className="mb-1.5 text-sm font-semibold">Origem</legend>
+        <legend className="mb-1.5 text-sm font-medium">Origem</legend>
         <div className="flex flex-wrap gap-2">
           {ORIGENS_LEAD.map((o) => (
             <Chip
@@ -151,8 +145,8 @@ function Controles({
         </div>
       </fieldset>
       <fieldset>
-        <legend className="mb-1.5 text-sm font-semibold">Data da festa</legend>
-        <div className="grid grid-cols-2 gap-2">
+        <legend className="mb-1.5 text-sm font-medium">Data da festa</legend>
+        <div className="grid max-w-sm grid-cols-2 gap-2">
           <label className="text-muted-foreground text-xs">
             De
             <input
@@ -173,7 +167,7 @@ function Controles({
           </label>
         </div>
       </fieldset>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-end gap-2">
         <Chip
           ativo={!!f.atrasadas}
           onClick={() => mudar({ atrasadas: f.atrasadas ? undefined : true })}
@@ -195,9 +189,12 @@ function Controles({
 export function FiltrosCaixa({
   filtros,
   usuarios,
+  visao,
 }: {
   filtros: FiltrosCaixa;
   usuarios: Usuario[];
+  /** alternador Funil/Lista, na mesma linha da busca */
+  visao?: React.ReactNode;
 }) {
   const router = useRouter();
   const [aberto, setAberto] = useState(false);
@@ -221,10 +218,12 @@ export function FiltrosCaixa({
 
   return (
     <div className="flex flex-col gap-2" aria-busy={pendente || undefined}>
-      <div className="flex gap-2">
+      {' '}
+      <div className="flex flex-wrap gap-2">
+        {visao}
         <form
           role="search"
-          className="relative flex-1"
+          className="relative min-w-48 flex-1"
           onSubmit={(e) => {
             e.preventDefault();
             ir({ ...filtros, busca: busca.trim() || undefined });
@@ -249,7 +248,7 @@ export function FiltrosCaixa({
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar por nome ou telefone"
             aria-label="Buscar lead"
-            className="bg-card focus-visible:ring-ring/50 rounded-control h-11 w-full border pr-3 pl-9 text-base focus-visible:ring-[3px] focus-visible:outline-none"
+            className="bg-card border-input focus-visible:border-ring focus-visible:ring-ring/25 rounded-control denso:h-9 h-11 w-full border pr-3 pl-9 text-base focus-visible:ring-[3px] focus-visible:outline-none md:text-sm"
           />
         </form>
         <Button
@@ -265,7 +264,7 @@ export function FiltrosCaixa({
         <Button
           type="button"
           variant="outline"
-          className="hidden h-11 md:inline-flex"
+          className="denso:h-9 hidden h-11 md:inline-flex"
           aria-expanded={desktopAberto}
           onClick={() => setDesktopAberto((v) => !v)}
         >
@@ -273,22 +272,19 @@ export function FiltrosCaixa({
           Filtros{total > 0 ? ` (${total})` : ''}
         </Button>
       </div>
-
       {(filtros.atalho || total > 0 || filtros.busca) && (
         <div className="flex flex-wrap items-center gap-2 text-sm" data-testid="filtros-ativos">
           {filtros.atalho && (
-            <span className="bg-accent rounded-full px-3 py-1 font-semibold">
+            <span className={cn(CLASSE_SELO, TOM_SELO.neutro)}>
               {ROTULO_ATALHO[filtros.atalho]}
             </span>
           )}
           {filtros.busca && (
-            <span className="bg-accent rounded-full px-3 py-1 font-semibold">
-              “{filtros.busca}”
-            </span>
+            <span className={cn(CLASSE_SELO, TOM_SELO.neutro)}>“{filtros.busca}”</span>
           )}
           <button
             type="button"
-            className="text-primary-texto inline-flex min-h-9 items-center gap-1 font-semibold"
+            className="text-muted-foreground hover:text-foreground denso:min-h-8 inline-flex min-h-10 items-center gap-1 text-sm transition-colors"
             onClick={() => ir({ visao: filtros.visao })}
           >
             <X className="size-4" aria-hidden />
@@ -296,7 +292,6 @@ export function FiltrosCaixa({
           </button>
         </div>
       )}
-
       {desktopAberto && (
         <div
           className="bg-card rounded-card hidden border p-4 md:block"
@@ -305,7 +300,6 @@ export function FiltrosCaixa({
           <Controles f={filtros} mudar={(p) => ir({ ...filtros, ...p })} usuarios={usuarios} />
         </div>
       )}
-
       <Folha aberto={aberto} onAbertoChange={setAberto} titulo="Filtros">
         <Controles
           f={rascunho}

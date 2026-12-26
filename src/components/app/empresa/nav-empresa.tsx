@@ -1,5 +1,6 @@
 'use client';
 
+import { PendenteLink } from '../pendente-link';
 import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -14,8 +15,7 @@ function ativa(pathname: string, href: string) {
     : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/**
- * Navegação de Minha empresa: abas no desktop; no celular, um menu de seções recolhível
+/** * Navegação de Minha empresa: coluna de seções no PC; no celular e no tablet, um menu de seções recolhível
  * (cada seção abre em tela própria).
  */
 export function NavEmpresa({ secoes }: { secoes: SecaoEmpresa[] }) {
@@ -25,8 +25,8 @@ export function NavEmpresa({ secoes }: { secoes: SecaoEmpresa[] }) {
 
   return (
     <>
-      <nav aria-label="Seções de Minha empresa" className="mb-6 hidden border-b md:block">
-        <ul className="-mb-px flex flex-wrap gap-x-1">
+      <nav aria-label="Seções de Minha empresa" className="sticky top-20 hidden lg:block">
+        <ul className="flex flex-col gap-px">
           {secoes.map((s) => {
             const estaAtiva = ativa(pathname, s.href);
             return (
@@ -35,14 +35,17 @@ export function NavEmpresa({ secoes }: { secoes: SecaoEmpresa[] }) {
                   href={s.href}
                   aria-current={estaAtiva ? 'page' : undefined}
                   className={cn(
-                    'flex h-11 items-center gap-2 border-b-2 px-3 text-sm font-medium transition-colors',
+                    'rounded-control denso:min-h-8 flex min-h-11 items-center justify-between gap-2 px-2.5 text-sm transition-colors',
                     estaAtiva
-                      ? 'border-primary text-foreground'
-                      : 'text-muted-foreground hover:text-foreground border-transparent',
+                      ? 'bg-accent text-foreground font-medium'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-accent/60',
                   )}
                 >
                   {s.rotulo}
-                  <BadgePendencia quantidade={s.badge ?? 0} />
+                  <span className="flex items-center gap-1.5">
+                    <PendenteLink />
+                    <BadgePendencia quantidade={s.badge ?? 0} />
+                  </span>
                 </Link>
               </li>
             );
@@ -50,11 +53,11 @@ export function NavEmpresa({ secoes }: { secoes: SecaoEmpresa[] }) {
         </ul>
       </nav>
 
-      <details className="group rounded-card bg-card mb-5 border md:hidden" key={pathname}>
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 text-sm [&::-webkit-details-marker]:hidden">
+      <details className="group rounded-card bg-card mb-5 border lg:hidden" key={pathname}>
+        <summary className="denso:min-h-10 flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 text-sm [&::-webkit-details-marker]:hidden">
           <span>
             <span className="text-muted-foreground">Seção: </span>
-            <span className="font-semibold">{atual.rotulo}</span>
+            <span className="font-medium">{atual.rotulo}</span>
           </span>
           <span className="flex items-center gap-2">
             <BadgePendencia quantidade={totalBadges} />
@@ -72,10 +75,10 @@ export function NavEmpresa({ secoes }: { secoes: SecaoEmpresa[] }) {
                   href={s.href}
                   aria-current={ativa(pathname, s.href) ? 'page' : undefined}
                   className={cn(
-                    'flex min-h-11 items-center justify-between px-4 text-sm',
+                    'denso:min-h-9 flex min-h-11 items-center justify-between px-4 text-sm',
                     ativa(pathname, s.href)
-                      ? 'text-primary-texto font-semibold'
-                      : 'text-foreground',
+                      ? 'text-foreground font-medium'
+                      : 'text-muted-foreground',
                   )}
                 >
                   {s.rotulo}

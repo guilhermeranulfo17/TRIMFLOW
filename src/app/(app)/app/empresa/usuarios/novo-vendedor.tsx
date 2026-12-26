@@ -102,7 +102,7 @@ export function NovoVendedor({ site }: { site: string }) {
                 <div>
                   <dt className="text-muted-foreground">Senha temporária</dt>
                   <dd
-                    className="font-mono text-lg font-bold tracking-wider"
+                    className="font-mono text-lg font-semibold tracking-wider"
                     data-testid="senha-temporaria"
                   >
                     {criado.senha}

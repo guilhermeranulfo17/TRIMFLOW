@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { AbasUrl } from '@/components/app/abas-url';
 import { CustosPacote } from '@/components/app/margem/custos-pacote';
+import { CLASSE_LISTA } from '@/components/app/lista';
 import { ChamadaModulo } from '@/components/app/solucoes/chamada-modulo';
 import { podeEscrever } from '@/domain/cobranca/situacao';
 import { formatData } from '@/domain/dates';
 import { TEXTO_PENDENCIA } from '@/domain/modulos';
 import { formatBRL } from '@/domain/money';
 import { formatBp } from '@/domain/percent';
-import { cn } from '@/lib/utils';
 import { AcessoRestrito } from '@/components/app/solucoes/acesso-restrito';
+import { TituloPagina } from '@/components/app/titulo-pagina';
 import { exigirSessao } from '@/server/auth/sessao';
 import { carregarPainelMargem } from '@/server/modulos/margem';
 
@@ -37,53 +39,43 @@ export default async function MargemPage({ searchParams }: Props) {
 
   if (!p.acesso && !temHistorico) {
     return (
-      <div className="mx-auto flex max-w-3xl flex-col gap-4">
-        <h1 className="text-3xl font-semibold tracking-tight">OrkMargem</h1>
+      <div className="flex max-w-3xl flex-col gap-4">
+        <TituloPagina className="mb-0">OrkMargem</TituloPagina>
         <ChamadaModulo codigo="orkmargem" />
       </div>
     );
   }
 
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <header>
-        <h1 className="text-3xl font-semibold tracking-tight">OrkMargem</h1>
-        <p className="text-muted-foreground mt-1 text-sm">
-          Margem de contribuição = receita contratada − custos variáveis. Não é lucro líquido:
-          custos fixos e impostos sobre o faturamento não entram.
-        </p>
+        <TituloPagina
+          className="mb-0"
+          descricao="Margem de contribuição = receita contratada − custos variáveis. Não é lucro líquido: custos fixos e impostos sobre o faturamento não entram."
+        >
+          OrkMargem
+        </TituloPagina>
         {!p.acesso && (
           <p className="bg-muted rounded-control mt-3 p-3 text-sm" data-testid="margem-so-leitura">
             O OrkMargem não está ativo: o histórico continua visível, mas nada novo é registrado.{' '}
             <Link
               href="/app/solucoes/orkmargem"
-              className="text-primary-texto font-semibold underline"
+              className="text-primary-texto font-medium underline"
             >
               Ver a solução
             </Link>
           </p>
         )}
       </header>
-      <nav aria-label="Seções do OrkMargem">
-        <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
-          {ABAS.map(([k, rotulo]) => (
-            <li key={k} className="shrink-0">
-              <Link
-                href={k === 'festas' ? '/app/margem' : `/app/margem?aba=${k}`}
-                aria-current={k === atual ? 'page' : undefined}
-                className={cn(
-                  'inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold',
-                  k === atual
-                    ? 'bg-primary text-primary-foreground border-primary'
-                    : 'hover:bg-accent',
-                )}
-              >
-                {rotulo}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <AbasUrl
+        rotulo="Seções do OrkMargem"
+        abas={ABAS.map(([k, rotulo]) => ({
+          chave: k,
+          href: k === 'festas' ? '/app/margem' : `/app/margem?aba=${k}`,
+          rotulo,
+          ativo: k === atual,
+        }))}
+      />
 
       {atual === 'pacotes' && (
         <section className="flex flex-col gap-3" aria-label="Custos previstos dos pacotes">
@@ -105,9 +97,9 @@ export default async function MargemPage({ searchParams }: Props) {
       )}
 
       {atual === 'festas' && (
-        <ul className="flex flex-col gap-2" data-testid="festas-margem">
+        <ul className={CLASSE_LISTA} data-testid="festas-margem">
           {p.festas.length === 0 && (
-            <li className="text-muted-foreground text-sm">
+            <li className="text-muted-foreground p-4 text-sm">
               Nenhuma festa confirmada no último ano.
             </li>
           )}
@@ -115,17 +107,17 @@ export default async function MargemPage({ searchParams }: Props) {
             <li key={f.reservaId}>
               <Link
                 href={`/app/margem/${f.reservaId}`}
-                className="bg-card rounded-card hover:bg-accent flex flex-col gap-2 border p-4 sm:flex-row sm:items-center sm:justify-between"
+                className="hover:bg-accent/50 flex flex-col gap-1.5 px-4 py-3 transition-colors sm:flex-row sm:items-center sm:justify-between"
               >
                 <span className="min-w-0">
-                  <span className="block font-semibold break-words">{f.cliente}</span>
+                  <span className="block font-medium break-words">{f.cliente}</span>
                   <span className="text-muted-foreground text-sm">
                     {formatData(f.data)}
                     {f.pacote && ` · ${f.pacote}`}
                     {f.fechada && ' · Fechada'}
                   </span>
                   {f.preparada && f.pendencias.length > 0 && (
-                    <span className="text-alerta mt-1 block text-xs font-semibold">
+                    <span className="text-alerta mt-1 block text-xs font-medium">
                       {f.pendencias.map((x) => TEXTO_PENDENCIA[x]).join(' · ')}
                     </span>
                   )}
@@ -161,17 +153,17 @@ export default async function MargemPage({ searchParams }: Props) {
             <table className="w-full min-w-[34rem] text-sm">
               <thead>
                 <tr className="text-muted-foreground text-left text-xs">
-                  <th className="pb-2 font-semibold">Pacote</th>
-                  <th className="pb-2 font-semibold">Festas</th>
-                  <th className="pb-2 font-semibold">Receita contratada</th>
-                  <th className="pb-2 font-semibold">Margem prevista</th>
-                  <th className="pb-2 font-semibold">Margem realizada</th>
+                  <th className="pb-2 font-medium">Pacote</th>
+                  <th className="pb-2 font-medium">Festas</th>
+                  <th className="pb-2 font-medium">Receita contratada</th>
+                  <th className="pb-2 font-medium">Margem prevista</th>
+                  <th className="pb-2 font-medium">Margem realizada</th>
                 </tr>
               </thead>
               <tbody>
                 {p.comparacao.map((c) => (
                   <tr key={c.pacote} className="border-t">
-                    <th scope="row" className="py-2 text-left font-semibold">
+                    <th scope="row" className="py-2 text-left font-medium">
                       {c.pacote}
                     </th>
                     <td className="py-2 tabular-nums">{c.festas}</td>

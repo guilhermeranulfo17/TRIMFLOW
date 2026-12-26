@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowDown, ArrowLeft, Check, RotateCcw } from 'lucide-react';
+import { ArrowLeft, Check, RotateCcw } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   avaliarQuiz,
@@ -11,7 +11,7 @@ import {
   type RespostasQuiz,
 } from '@/domain/marketing/quiz';
 import { cn } from '@/lib/utils';
-import { BotaoTeste } from './ctas';
+import { BOTAO_LANDING_CONTORNO, BotaoTeste } from './ctas';
 
 const TOTAL = PERGUNTAS_QUIZ.length;
 const BARRAS: Record<NivelEncaixe, number> = { parcial: 1, bom: 2, alto: 3 };
@@ -62,31 +62,24 @@ export function Quiz({ diasTeste }: { diasTeste: number }) {
     <section
       id="diagnostico"
       aria-labelledby={`${id}-titulo`}
-      className="scroll-mt-16 px-5 py-16 md:py-24"
+      className="scroll-mt-16 px-5 py-20 md:px-8 md:py-32"
       data-testid="quiz"
     >
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
         <div className="lg:sticky lg:top-28">
-          <p className="text-sm font-bold tracking-[0.14em] text-[var(--ld-limao)] uppercase">
-            Diagnóstico em 1 minuto
-          </p>
-          <h2 id={`${id}-titulo`} className="ld-titulo mt-3 text-[2.4rem] md:text-6xl">
-            Onde o seu buffet está perdendo{' '}
-            <span className="ld-serif text-[1.1em] text-[var(--ld-limao)]">festas</span>?
+          <h2 id={`${id}-titulo`} className="ld-titulo text-[2.25rem] md:text-[3.5rem]">
+            Onde o seu buffet está perdendo festas?
           </h2>
           <p className="mt-5 max-w-md text-lg text-white/70">
             Responda {TOTAL} perguntas sobre a sua rotina e veja como está o seu atendimento, o
             quanto o Orkestra combina com você e por quê.
           </p>
-          <p className="mt-3 max-w-md text-sm text-white/50">
+          <p className="mt-3 max-w-md text-sm text-white/60">
             Suas respostas não saem desta página.
           </p>
         </div>
 
-        <div
-          ref={cartao}
-          className="scroll-mt-20 rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-5 sm:p-7"
-        >
+        <div ref={cartao} className="bg-card scroll-mt-20 rounded-2xl border p-5 sm:p-8">
           {avaliacao ? (
             <Resultado
               key="resultado"
@@ -105,7 +98,7 @@ export function Quiz({ diasTeste }: { diasTeste: number }) {
                   <button
                     type="button"
                     onClick={voltar}
-                    className="-mr-2 inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none"
+                    className="-mr-2 inline-flex min-h-11 items-center gap-1.5 rounded-md px-3 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none"
                     data-testid="quiz-voltar"
                   >
                     <ArrowLeft className="size-4" aria-hidden />
@@ -114,7 +107,7 @@ export function Quiz({ diasTeste }: { diasTeste: number }) {
                 )}
               </div>
               <div
-                className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"
+                className="mt-3 h-1 overflow-hidden rounded-full bg-white/10"
                 role="progressbar"
                 aria-label="Progresso do diagnóstico"
                 aria-valuemin={0}
@@ -130,14 +123,14 @@ export function Quiz({ diasTeste }: { diasTeste: number }) {
                 ref={titulo}
                 id={`${id}-pergunta`}
                 tabIndex={-1}
-                className="mt-6 text-2xl leading-tight font-bold text-balance focus:outline-none md:text-[1.75rem]"
+                className="mt-6 text-2xl leading-tight font-semibold tracking-[-0.02em] text-balance focus:outline-none md:text-[1.75rem]"
               >
                 {pergunta.titulo}
               </h3>
               <div
                 role="radiogroup"
                 aria-labelledby={`${id}-pergunta`}
-                className="mt-5 flex flex-col gap-2.5"
+                className="mt-5 flex flex-col gap-2"
               >
                 {pergunta.opcoes.map((o) => {
                   const marcada = respostas[pergunta.id] === o.id;
@@ -149,10 +142,10 @@ export function Quiz({ diasTeste }: { diasTeste: number }) {
                       aria-checked={marcada}
                       onClick={() => escolher(o.id)}
                       className={cn(
-                        'group flex min-h-14 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-base font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ld-limao)] focus-visible:outline-none',
+                        'group rounded-control flex min-h-14 w-full items-center gap-3 border px-4 py-3 text-left text-base font-medium transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ld-limao)] focus-visible:outline-none',
                         marcada
                           ? 'border-[var(--ld-limao)] bg-[var(--ld-limao)]/10'
-                          : 'border-white/15 hover:border-[var(--ld-limao)]/60 hover:bg-white/[0.04]',
+                          : 'border-white/15 hover:border-white/40 hover:bg-white/[0.04]',
                       )}
                       data-testid="quiz-opcao"
                     >
@@ -162,7 +155,7 @@ export function Quiz({ diasTeste }: { diasTeste: number }) {
                           'grid size-6 shrink-0 place-items-center rounded-full border',
                           marcada
                             ? 'border-[var(--ld-limao)] bg-[var(--ld-limao)] text-[#0a0a0a]'
-                            : 'border-white/30 group-hover:border-[var(--ld-limao)]/70',
+                            : 'border-white/30 group-hover:border-white/60',
                         )}
                       >
                         {marcada && <Check className="size-3.5" strokeWidth={3} />}
@@ -195,13 +188,11 @@ function Resultado({
   const barras = BARRAS[encaixe.nivel];
   return (
     <div className="ld-chegar" data-testid="quiz-resultado" data-estado={estado.nivel}>
-      <p className="text-sm font-bold tracking-[0.14em] text-[var(--ld-limao)] uppercase">
-        Seu diagnóstico
-      </p>
+      <p className="font-medium text-white/60">Seu diagnóstico</p>
       <h3
         ref={titulo}
         tabIndex={-1}
-        className="ld-titulo mt-3 text-[2.2rem] focus:outline-none md:text-5xl"
+        className="ld-titulo mt-2 text-[2.2rem] focus:outline-none md:text-5xl"
       >
         {estado.titulo}
       </h3>
@@ -209,7 +200,7 @@ function Resultado({
       <p className="mt-3 text-sm text-white/60">{estado.volume}</p>
 
       <div
-        className="mt-6 flex items-start gap-4 rounded-2xl border border-[var(--ld-limao)]/30 bg-[var(--ld-limao)]/[0.07] p-4"
+        className="mt-6 flex items-start gap-4 rounded-xl border border-[var(--ld-limao)]/30 bg-[var(--ld-limao)]/[0.07] p-4"
         data-testid="quiz-encaixe"
         data-encaixe={encaixe.nivel}
       >
@@ -226,18 +217,18 @@ function Resultado({
           ))}
         </div>
         <div>
-          <p className="font-bold">{encaixe.titulo} com o Orkestra</p>
+          <p className="font-semibold">{encaixe.titulo} com o Orkestra</p>
           <p className="mt-1 text-sm text-white/70">{encaixe.texto}</p>
         </div>
       </div>
 
-      <h4 className="mt-8 text-lg font-bold">Por que o Orkestra faz sentido para você</h4>
-      <ol className="mt-4 flex flex-col gap-3" data-testid="quiz-motivos">
+      <h4 className="mt-8 text-lg font-semibold">Por que o Orkestra faz sentido para você</h4>
+      <ol className="mt-3 divide-y border-y" data-testid="quiz-motivos">
         {motivos.map((m) => (
-          <li key={m.area} className="rounded-2xl border border-white/10 bg-[#0a0a0a]/40 p-4">
-            <p className="font-bold">{m.titulo}</p>
+          <li key={m.area} className="py-5">
+            <p className="font-semibold">{m.titulo}</p>
             <p className="mt-1.5 text-sm text-white/60">{m.sinal}</p>
-            <p className="mt-3 flex gap-2 border-t border-white/10 pt-3 text-sm text-white/85">
+            <p className="mt-2.5 flex gap-2 text-sm text-white/85">
               <Check className="mt-0.5 size-4 shrink-0 text-[var(--ld-limao)]" aria-hidden />
               <span>{m.solucao}</span>
             </p>
@@ -247,17 +238,13 @@ function Resultado({
 
       <div className="mt-8 flex flex-col gap-3">
         <BotaoTeste className="w-full">Testar grátis por {diasTeste} dias</BotaoTeste>
-        <a
-          href="#demonstracao"
-          className="inline-flex min-h-14 items-center justify-between gap-4 rounded-[1.75rem] border border-white/25 px-6 py-4 text-base font-bold transition-colors hover:bg-white/5"
-        >
-          <span>Ver o link de orçamento funcionando</span>
-          <ArrowDown className="size-5 shrink-0" aria-hidden />
+        <a href="#demonstracao" className={BOTAO_LANDING_CONTORNO}>
+          Ver o link de orçamento funcionando
         </a>
         <button
           type="button"
           onClick={refazer}
-          className="inline-flex min-h-11 items-center justify-center gap-2 self-center rounded-full px-4 text-sm font-semibold text-white/60 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none"
+          className="inline-flex min-h-11 items-center justify-center gap-2 self-center rounded-md px-4 text-sm font-semibold text-white/60 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none"
           data-testid="quiz-refazer"
         >
           <RotateCcw className="size-4" aria-hidden />

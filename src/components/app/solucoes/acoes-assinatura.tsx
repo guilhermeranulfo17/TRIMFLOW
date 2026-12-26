@@ -16,7 +16,7 @@ export function VerificarPagamento({ codigo }: { codigo: string }) {
     <Button
       type="button"
       variant="outline"
-      className="min-h-11"
+      className="denso:min-h-9 min-h-11"
       disabled={pendente}
       onClick={() =>
         iniciar(async () => {
@@ -45,7 +45,7 @@ export function CancelarSolucao({ codigo, nome }: { codigo: string; nome: string
       <Button
         type="button"
         variant="outline"
-        className="min-h-11"
+        className="denso:min-h-9 min-h-11"
         onClick={() => setAberto(true)}
         data-testid="cancelar-solucao"
       >
@@ -65,7 +65,7 @@ export function CancelarSolucao({ codigo, nome }: { codigo: string; nome: string
       <div className="flex flex-wrap gap-2">
         <Button
           type="button"
-          className="border-erro/40 bg-erro/10 text-erro min-h-11 border"
+          className="border-erro/40 bg-erro/10 text-erro denso:min-h-9 min-h-11 border"
           disabled={pendente}
           onClick={() =>
             iniciar(async () => {
@@ -82,7 +82,12 @@ export function CancelarSolucao({ codigo, nome }: { codigo: string; nome: string
           {pendente && <Loader2 className="size-4 animate-spin" aria-hidden />}
           Confirmar cancelamento
         </Button>
-        <Button type="button" variant="ghost" className="min-h-11" onClick={() => setAberto(false)}>
+        <Button
+          type="button"
+          variant="ghost"
+          className="denso:min-h-9 min-h-11"
+          onClick={() => setAberto(false)}
+        >
           Manter
         </Button>
       </div>
