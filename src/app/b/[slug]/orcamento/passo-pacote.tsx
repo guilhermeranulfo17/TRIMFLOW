@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, Users } from 'lucide-react';
+import { Check, ChevronDown, Users } from 'lucide-react';
 import { formatBRL } from '@/domain/money';
 import { resumoCardapio } from '@/domain/publico/cardapio';
 import { pessoas } from '@/domain/publico/passos';
@@ -9,6 +9,7 @@ import { formatData } from '@/domain/dates';
 import { IconeWhatsApp } from '@/components/publico/icone-whatsapp';
 import { BOTAO_PRINCIPAL } from '@/components/publico/marca';
 import { urlPublicaMidia } from '@/lib/midia';
+import { cn } from '@/lib/utils';
 import { classeOpcao } from '@/components/orcamento/contador';
 import PassoItens from './passo-itens';
 import type { PropsPasso } from './tipos';
@@ -57,7 +58,7 @@ function EscolhaJeito({
           data-testid={`jeito-${o.chave}`}
         >
           <span className="min-w-0">
-            <span className="block font-bold">{o.titulo}</span>
+            <span className="block font-semibold">{o.titulo}</span>
             <span className="text-muted-foreground block text-sm">{o.texto}</span>
           </span>
         </button>
@@ -95,7 +96,7 @@ export default function PassoPacote(props: PropsPasso) {
       <div className="flex flex-col gap-4">
         {jeito}
         <div className="rounded-card border p-5 text-center">
-          <h2 className="text-lg font-bold">Nenhum pacote serve para essa festa</h2>
+          <h2 className="text-lg font-semibold">Nenhum pacote serve para essa festa</h2>
           <p className="text-muted-foreground mt-2">
             Para {pessoas(escolhas)} convidados, fale com a gente: o buffet monta uma proposta para
             você.
@@ -140,7 +141,15 @@ export default function PassoPacote(props: PropsPasso) {
           const foto = urlPublicaMidia(p.fotos[0]);
           const cardapio = resumoCardapio(p.secoes);
           return (
-            <div key={p.id} className="flex flex-col">
+            <div
+              key={p.id}
+              className={cn(
+                'rounded-card overflow-hidden border transition-[border-color,box-shadow]',
+                marcado
+                  ? 'border-primary-texto ring-primary-texto ring-1'
+                  : 'border-border has-[button:enabled:hover]:border-foreground/30',
+              )}
+            >
               <button
                 type="button"
                 role="radio"
@@ -150,7 +159,11 @@ export default function PassoPacote(props: PropsPasso) {
                 onClick={() =>
                   alterar({ pacoteId: p.id, opcionais: [], retirados: [], horasExtras: 0 })
                 }
-                className={classeOpcao(marcado, !disponivel)}
+                className={cn(
+                  'focus-visible:ring-ring/50 rounded-card flex min-h-14 w-full items-center gap-4 p-4 text-left transition-colors focus-visible:ring-[3px] focus-visible:outline-none focus-visible:ring-inset',
+                  marcado && 'bg-accent/60',
+                  !disponivel && 'cursor-not-allowed opacity-60',
+                )}
                 data-testid="opcao-pacote"
               >
                 {foto && (
@@ -163,10 +176,10 @@ export default function PassoPacote(props: PropsPasso) {
                   />
                 )}
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-2 text-base font-bold">
+                  <span className="flex items-center gap-2 text-base font-semibold">
                     {p.nome}
                     {p.destaque && (
-                      <span className="bg-primary text-primary-foreground rounded-full px-2 py-0.5 text-xs">
+                      <span className="bg-primary text-primary-foreground rounded-md px-1.5 py-0.5 text-xs font-medium">
                         Mais pedido
                       </span>
                     )}
@@ -180,7 +193,7 @@ export default function PassoPacote(props: PropsPasso) {
                       {calc.motivo}
                     </span>
                   ) : (
-                    <span className="mt-1 block text-lg font-extrabold text-[var(--marca-destaque)]">
+                    <span className="mt-1.5 block text-lg font-semibold tabular-nums">
                       {calc?.totalCentavos != null ? formatBRL(calc.totalCentavos) : '…'}
                     </span>
                   )}
@@ -188,18 +201,24 @@ export default function PassoPacote(props: PropsPasso) {
                 {marcado && <Check className="size-5 text-[var(--marca-destaque)]" aria-hidden />}
               </button>
               {(cardapio || p.descricao) && (
-                <details className="px-4 pt-1 text-sm">
-                  <summary className="text-muted-foreground min-h-11 cursor-pointer py-2 font-semibold">
+                <details className="group border-t px-4 text-sm">
+                  <summary className="text-muted-foreground hover:text-foreground flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-medium [&::-webkit-details-marker]:hidden">
                     O que está incluso
+                    <ChevronDown
+                      className="size-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                      aria-hidden
+                    />
                   </summary>
-                  {p.descricao && <p className="whitespace-pre-line">{p.descricao}</p>}
-                  {p.secoes.map((s) =>
-                    s.itens.length > 0 ? (
-                      <p key={s.nome} className="mt-1">
-                        <strong>{s.nome}:</strong> {s.itens.join(', ')}
-                      </p>
-                    ) : null,
-                  )}
+                  <div className="space-y-1.5 pb-4">
+                    {p.descricao && <p className="whitespace-pre-line">{p.descricao}</p>}
+                    {p.secoes.map((s) =>
+                      s.itens.length > 0 ? (
+                        <p key={s.nome}>
+                          <strong>{s.nome}:</strong> {s.itens.join(', ')}
+                        </p>
+                      ) : null,
+                    )}
+                  </div>
                 </details>
               )}
             </div>

@@ -1,5 +1,6 @@
 import { carregarBuffet, carregarPagina } from '@/server/publico/carregar';
 import { estiloDaMarca } from '@/components/publico/marca';
+import { manrope } from '@/components/publico/fonte-base';
 import { classeDaFonte } from '@/components/publico/fontes';
 
 // O banco fica em São Paulo (sa-east-1): as funções do link público rodam perto dele.
@@ -17,7 +18,7 @@ export default async function LayoutPublico({ children, params }: Props) {
   const estilo = pagina?.estilo ?? 'limpo';
   return (
     <div
-      className={`text-foreground min-h-dvh bg-white ${classeDaFonte(estilo)}`}
+      className={`text-foreground min-h-dvh bg-white ${manrope.variable} ${classeDaFonte(estilo)}`}
       style={estiloDaMarca(buffet?.corMarca)}
       data-tema="claro"
       data-estilo={estilo}

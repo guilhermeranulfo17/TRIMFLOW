@@ -83,7 +83,7 @@ export default async function PaginaContrato({ params }: Props) {
             data-testid="contrato-indisponivel"
           >
             <FileX2 className="text-muted-foreground mx-auto size-10" aria-hidden />
-            <h1 className="mt-3 text-xl font-extrabold">Este link não está disponível</h1>
+            <h1 className="mt-3 text-xl font-semibold">Este link não está disponível</h1>
             <p className="text-muted-foreground mt-2">
               Ele pode ter vencido ou sido trocado por um contrato novo. Fale com o buffet para
               receber o link certo.
@@ -95,7 +95,7 @@ export default async function PaginaContrato({ params }: Props) {
         {contrato.estado === 'recusado' && (
           <section className="rounded-card border p-6 text-center" data-testid="contrato-recusado">
             <MessageCircle className="text-primary-texto mx-auto size-10" aria-hidden />
-            <h1 className="mt-3 text-xl font-extrabold">Pedido de ajuste enviado</h1>
+            <h1 className="mt-3 text-xl font-semibold">Pedido de ajuste enviado</h1>
             <p className="text-muted-foreground mt-2">
               O {contrato.buffet} recebeu o seu pedido e vai falar com você. Se for preciso, um
               contrato novo chega por um link novo.
@@ -107,7 +107,7 @@ export default async function PaginaContrato({ params }: Props) {
         {contrato.estado === 'concluido' && (
           <section className="rounded-card border p-6 text-center" data-testid="contrato-concluido">
             <CheckCircle2 className="text-primary-texto mx-auto size-12" aria-hidden />
-            <h1 className="mt-3 text-2xl font-extrabold">Contrato assinado</h1>
+            <h1 className="mt-3 text-2xl font-semibold">Contrato assinado</h1>
             <p className="text-muted-foreground mt-2">
               Contrato {contrato.codigo} com o {contrato.buffet}, assinado em{' '}
               {formatDataHora(contrato.concluidoEm)}. Guarde o PDF: ele traz o comprovante da
@@ -126,7 +126,7 @@ export default async function PaginaContrato({ params }: Props) {
 
         {contrato.estado === 'aberto' && (
           <>
-            <h1 className="text-2xl font-extrabold">Leia e assine o seu contrato</h1>
+            <h1 className="text-2xl font-semibold">Leia e assine o seu contrato</h1>
             <p className="text-muted-foreground mt-1">
               Contrato {contrato.codigo}
               {contrato.versao > 1 ? ` (versão ${contrato.versao})` : ''} · link válido até{' '}

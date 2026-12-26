@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-/** Rodapé da página pública: o Orkestra aparece só aqui (limão sobre grafite). */
+/** Rodapé da página pública: o Orkestra aparece só aqui, discreto. */
 export function RodapePublico({ comEspaco = false }: { comEspaco?: boolean }) {
   return (
     <footer
@@ -29,9 +29,7 @@ export function RodapePublico({ comEspaco = false }: { comEspaco?: boolean }) {
         data-testid="feito-com-orkestra"
       >
         Feito com
-        <span className="rounded-full bg-[#161616] px-2 py-0.5 font-bold text-[#B2F759]">
-          Orkestra
-        </span>
+        <span className="text-foreground font-semibold">Orkestra</span>
       </Link>
     </footer>
   );

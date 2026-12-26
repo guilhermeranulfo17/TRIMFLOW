@@ -102,10 +102,10 @@ export function AssinarContrato(p: Props) {
   return (
     <section
       aria-labelledby={`${id}-titulo`}
-      className="rounded-card mt-8 border bg-white p-4 shadow-sm sm:p-6"
+      className="rounded-card mt-8 border bg-white p-4 sm:p-6"
       data-testid="bloco-assinar"
     >
-      <h2 id={`${id}-titulo`} className="flex items-center gap-2 text-xl font-extrabold">
+      <h2 id={`${id}-titulo`} className="flex items-center gap-2 text-xl font-semibold">
         <PenLine className="text-primary-texto size-5" aria-hidden />
         Assinar
       </h2>
@@ -204,7 +204,7 @@ export function AssinarContrato(p: Props) {
             <input
               type="checkbox"
               name="aceite"
-              className="accent-primary mt-1 size-5 shrink-0"
+              className="mt-1 shrink-0"
               checked={aceite}
               onChange={(e) => setAceite(e.target.checked)}
               aria-invalid={invalido('aceite')}

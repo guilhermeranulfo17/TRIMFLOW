@@ -148,20 +148,20 @@ export function AcoesProposta(p: Props) {
     <div className="grid grid-cols-2 gap-2">
       <a
         href={`/b/${p.slug}/proposta/${p.token}/pdf`}
-        className={`${BOTAO_SECUNDARIO} w-full px-3`}
+        className={`${BOTAO_SECUNDARIO} w-full px-2 text-sm whitespace-nowrap`}
         data-testid="baixar-pdf"
         download
       >
-        <Download className="size-5" aria-hidden />
+        <Download className="size-4 shrink-0" aria-hidden />
         Baixar PDF
       </a>
       <a
         href={`/b/${p.slug}/proposta/${p.token}/planilha`}
-        className={`${BOTAO_SECUNDARIO} w-full px-3`}
+        className={`${BOTAO_SECUNDARIO} w-full px-2 text-sm whitespace-nowrap`}
         data-testid="baixar-planilha"
         download
       >
-        <Sheet className="size-5" aria-hidden />
+        <Sheet className="size-4 shrink-0" aria-hidden />
         Baixar planilha
       </a>
     </div>
@@ -193,8 +193,8 @@ export function AcoesProposta(p: Props) {
   if (estado === 'reservada') {
     return (
       <section className="mt-6 flex flex-col gap-3" aria-live="polite" data-testid="pre-reserva-ok">
-        <div className="rounded-card border-2 border-emerald-600 bg-emerald-50 p-4">
-          <p className="flex items-center gap-2 text-lg font-bold text-emerald-900">
+        <div className="rounded-card border border-emerald-600 bg-emerald-50 p-4">
+          <p className="flex items-center gap-2 text-lg font-semibold text-emerald-900">
             <CheckCircle2 className="size-6" aria-hidden />
             {simulada ? 'Pré-reserva simulada (modo teste)' : 'Data pré-reservada!'}
           </p>
@@ -230,11 +230,11 @@ export function AcoesProposta(p: Props) {
       )}
       {sugestoes && (
         <div
-          className="rounded-card border-2 border-amber-500 bg-amber-50 p-4"
+          className="rounded-card border border-amber-500 bg-amber-50 p-4"
           role="alert"
           data-testid="sugestoes"
         >
-          <p className="font-bold text-amber-900">
+          <p className="font-semibold text-amber-900">
             {sugestoes.length > 0 ? MENSAGEM_SLOT_INDISPONIVEL : MENSAGEM_SEM_SUGESTOES}
           </p>
           <div className="mt-3 flex flex-col gap-2">
@@ -278,7 +278,7 @@ export function AcoesProposta(p: Props) {
       )}
       {visita === 'aberta' && (
         <form onSubmit={enviarVisita} className="rounded-card border p-4" aria-label="Pedir visita">
-          <h2 className="font-bold">Quando você quer visitar?</h2>
+          <h2 className="font-semibold">Quando você quer visitar?</h2>
           <label htmlFor="data-visita" className="mt-3 block font-semibold">
             Data preferida
           </label>
@@ -302,7 +302,7 @@ export function AcoesProposta(p: Props) {
               ).map(([valor, rotulo]) => (
                 <label
                   key={valor}
-                  className={`rounded-control flex min-h-12 cursor-pointer items-center justify-center border-2 font-semibold ${periodo === valor ? 'border-primary bg-accent' : ''}`}
+                  className={`rounded-control flex min-h-12 cursor-pointer items-center justify-center border font-medium ${periodo === valor ? 'border-primary bg-accent' : ''}`}
                 >
                   <input
                     type="radio"

@@ -275,36 +275,38 @@ export function Wizard({
         : 'Continuar';
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-2xl flex-col lg:max-w-6xl">
-      <header className="sticky top-0 z-20 border-b bg-white/95 px-4 pt-3 pb-2 backdrop-blur lg:px-8">
-        <div className="flex items-center gap-2">
-          {anterior ? (
-            <button
-              type="button"
-              onClick={() => irPara(anterior)}
-              className="hover:bg-accent -ml-2 grid size-12 place-items-center rounded-full"
-              aria-label="Voltar ao passo anterior"
-            >
-              <ArrowLeft className="size-5" aria-hidden />
-            </button>
-          ) : (
-            <a
-              href={`/b/${slug}`}
-              className="hover:bg-accent -ml-2 grid size-12 place-items-center rounded-full"
-              aria-label={`Voltar para a página de ${buffet.nome}`}
-            >
-              <ArrowLeft className="size-5" aria-hidden />
-            </a>
-          )}
-          <div className="min-w-0 flex-1">
-            <p className="text-muted-foreground truncate text-xs font-semibold">{buffet.nome}</p>
-            <p className="text-sm font-bold" data-testid="passo-atual">
-              Passo {passo} de 6 · {info.curto}
-            </p>
+    <div className="flex min-h-dvh flex-col">
+      <header className="sticky top-0 z-20 border-b bg-white">
+        <div className="mx-auto max-w-2xl px-4 pt-2 lg:max-w-6xl lg:px-8">
+          <div className="flex items-center gap-2">
+            {anterior ? (
+              <button
+                type="button"
+                onClick={() => irPara(anterior)}
+                className="hover:bg-accent -ml-2 grid size-12 place-items-center rounded-full"
+                aria-label="Voltar ao passo anterior"
+              >
+                <ArrowLeft className="size-5" aria-hidden />
+              </button>
+            ) : (
+              <a
+                href={`/b/${slug}`}
+                className="hover:bg-accent -ml-2 grid size-12 place-items-center rounded-full"
+                aria-label={`Voltar para a página de ${buffet.nome}`}
+              >
+                <ArrowLeft className="size-5" aria-hidden />
+              </a>
+            )}
+            <div className="min-w-0 flex-1">
+              <p className="text-muted-foreground truncate text-xs">{buffet.nome}</p>
+              <p className="text-sm font-semibold" data-testid="passo-atual">
+                Passo {passo} de 6 · {info.curto}
+              </p>
+            </div>
           </div>
         </div>
         <div
-          className="bg-muted mt-2 h-1.5 overflow-hidden rounded-full"
+          className="bg-muted mt-2 h-0.5 overflow-hidden"
           role="progressbar"
           aria-valuemin={1}
           aria-valuemax={6}
@@ -312,15 +314,15 @@ export function Wizard({
           aria-label="Progresso do orçamento"
         >
           <div
-            className="bg-primary h-full rounded-full transition-[width] motion-reduce:transition-none"
+            className="bg-primary h-full transition-[width] duration-300 motion-reduce:transition-none"
             style={{ width: `${(passo / 6) * 100}%` }}
           />
         </div>
       </header>
 
       {/* No PC: formulário à esquerda e resumo fixo à direita; no celular, resumo embaixo */}
-      <div className="flex-1 lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-10 lg:px-8">
-        <main className="px-4 pt-5 pb-48 lg:px-0 lg:pt-8 lg:pb-12">
+      <div className="mx-auto w-full max-w-2xl flex-1 lg:grid lg:max-w-6xl lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-14 lg:px-8">
+        <main className="px-4 pt-5 pb-48 lg:px-0 lg:pt-10 lg:pb-12">
           <h1
             ref={titulo}
             tabIndex={-1}
@@ -350,7 +352,7 @@ export function Wizard({
         </main>
 
         <aside
-          className="lg:rounded-card fixed inset-x-0 bottom-0 z-30 border-t bg-white/95 backdrop-blur lg:sticky lg:top-28 lg:mt-8 lg:border lg:bg-white lg:shadow-sm"
+          className="lg:rounded-card fixed inset-x-0 bottom-0 z-30 border-t bg-white lg:sticky lg:top-24 lg:mt-8 lg:border"
           data-testid="barra-resumo"
           aria-label="Resumo do orçamento"
         >
@@ -361,7 +363,7 @@ export function Wizard({
                 {resumo || 'Monte sua festa'}
               </span>
               <span
-                className="shrink-0 font-bold lg:border-t lg:pt-4 lg:text-2xl"
+                className="shrink-0 font-semibold tabular-nums lg:border-t lg:pt-4 lg:text-2xl lg:tracking-[-0.02em]"
                 aria-live="polite"
                 data-testid="preco-resumo"
               >

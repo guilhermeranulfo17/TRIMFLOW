@@ -77,7 +77,7 @@ export default function PassoExtras({ vitrine, escolhas, alterar, previa }: Prop
             data-testid="opcao-extra"
           >
             <span className="min-w-0 flex-1">
-              <span className="block font-bold">{info.nome}</span>
+              <span className="block font-semibold">{info.nome}</span>
               {info.descricao && (
                 <span className="text-muted-foreground block text-sm">{info.descricao}</span>
               )}
@@ -86,7 +86,7 @@ export default function PassoExtras({ vitrine, escolhas, alterar, previa }: Prop
               </span>
             </span>
             <span
-              className={`grid size-6 shrink-0 place-items-center rounded-md border-2 ${q > 0 ? 'border-primary bg-primary text-primary-foreground' : ''}`}
+              className={`grid size-6 shrink-0 place-items-center rounded-md border ${q > 0 ? 'border-primary bg-primary text-primary-foreground' : 'border-input'}`}
               aria-hidden
             >
               {q > 0 && <Check className="size-4" />}
@@ -108,7 +108,7 @@ export default function PassoExtras({ vitrine, escolhas, alterar, previa }: Prop
       )}
       {retiraveis.length > 0 && (
         <fieldset className="mt-2 flex flex-col gap-2" data-testid="retiraveis">
-          <legend className="mb-1 font-bold">Quer tirar algo do pacote?</legend>
+          <legend className="mb-1 font-semibold">Quer tirar algo do pacote?</legend>
           {retiraveis.map((r) => {
             const tirado = retirados.has(r.id);
             return (
@@ -122,7 +122,7 @@ export default function PassoExtras({ vitrine, escolhas, alterar, previa }: Prop
                 data-testid="opcao-retirar"
               >
                 <span className="min-w-0 flex-1">
-                  <span className={`block font-bold ${tirado ? 'line-through' : ''}`}>
+                  <span className={`block font-semibold ${tirado ? 'line-through' : ''}`}>
                     {r.nome}
                   </span>
                   <span className="text-muted-foreground block text-sm">
@@ -136,7 +136,7 @@ export default function PassoExtras({ vitrine, escolhas, alterar, previa }: Prop
                   </span>
                 </span>
                 <span
-                  className={`grid size-6 shrink-0 place-items-center rounded-md border-2 ${tirado ? 'border-primary bg-primary text-primary-foreground' : ''}`}
+                  className={`grid size-6 shrink-0 place-items-center rounded-md border ${tirado ? 'border-primary bg-primary text-primary-foreground' : 'border-input'}`}
                   aria-hidden
                 >
                   {tirado && <Check className="size-4" />}

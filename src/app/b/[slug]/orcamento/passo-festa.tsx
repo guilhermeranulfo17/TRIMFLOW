@@ -21,7 +21,7 @@ export default function PassoFesta({ vitrine, escolhas, alterar }: PropsPasso) {
               onClick={() => alterar({ tipoEventoId: t.id, pacoteId: undefined, opcionais: [] })}
               className={classeOpcao(marcado)}
             >
-              <span className="flex-1 text-base font-bold">{t.nome}</span>
+              <span className="flex-1 text-base font-semibold">{t.nome}</span>
               {marcado && <Check className="size-5 text-[var(--marca-destaque)]" aria-hidden />}
             </button>
           );
