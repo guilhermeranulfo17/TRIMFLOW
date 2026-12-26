@@ -89,25 +89,25 @@ export function CalendarioAgenda({
   return (
     <div>
       <div className="flex items-center justify-between">
-        <span className="text-sm font-medium">Data da festa</span>
+        <span className="text-sm font-medium whitespace-nowrap">Data da festa</span>
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => setMes(somarMes(mes, -1))}
             disabled={mes <= hoje.slice(0, 7)}
-            className="hover:bg-accent grid size-11 place-items-center rounded-full disabled:opacity-30"
+            className="hover:bg-accent denso:size-9 rounded-control grid size-11 place-items-center disabled:opacity-30"
             aria-label="Mês anterior"
           >
             <ChevronLeft className="size-5" aria-hidden />
           </button>
-          <span className="w-36 text-center text-sm font-semibold" aria-live="polite">
+          <span className="w-36 text-center text-sm font-medium" aria-live="polite">
             {nomeDoMes(mes)}
           </span>
           <button
             type="button"
             onClick={() => setMes(somarMes(mes, 1))}
             disabled={mes >= somarMes(hoje.slice(0, 7), 24)}
-            className="hover:bg-accent grid size-11 place-items-center rounded-full disabled:opacity-30"
+            className="hover:bg-accent denso:size-9 rounded-control grid size-11 place-items-center disabled:opacity-30"
             aria-label="Próximo mês"
           >
             <ChevronRight className="size-5" aria-hidden />
@@ -115,12 +115,12 @@ export function CalendarioAgenda({
         </div>
       </div>
       <div
-        className="mt-1 grid grid-cols-7 gap-1 text-center"
+        className="mt-1 grid grid-cols-7 gap-0.5 text-center"
         role="grid"
         aria-label={`Datas de ${nomeDoMes(mes)}`}
       >
         {SEMANA.map((d, i) => (
-          <span key={i} className="text-muted-foreground py-1 text-xs font-semibold" aria-hidden>
+          <span key={i} className="text-muted-foreground py-1 text-xs font-medium" aria-hidden>
             {d}
           </span>
         ))}
@@ -139,11 +139,11 @@ export function CalendarioAgenda({
               aria-label={`${diaDaSemana(dia.data)}, ${formatData(dia.data)}, ${livre ? 'com horário livre' : 'sem horário livre'}`}
               data-testid={`data-${dia.data}`}
               className={[
-                'grid aspect-square min-h-10 place-items-center rounded-full text-sm font-semibold transition-colors',
+                'denso:min-h-8 rounded-control grid h-10 place-items-center text-sm font-medium transition-colors',
                 'focus-visible:ring-ring/50 focus-visible:ring-[3px] focus-visible:outline-none disabled:opacity-30',
                 marcado
                   ? 'bg-primary text-primary-foreground'
-                  : livre
+                  : livre || !slots
                     ? 'hover:bg-accent text-foreground'
                     : 'text-muted-foreground line-through',
               ].join(' ')}
@@ -160,7 +160,7 @@ export function CalendarioAgenda({
         </p>
       )}
       {erro && (
-        <p role="alert" className="text-destructive mt-1 text-sm font-semibold">
+        <p role="alert" className="text-destructive mt-1 text-sm font-medium">
           {erro}
         </p>
       )}

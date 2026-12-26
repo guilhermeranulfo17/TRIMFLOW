@@ -1,3 +1,5 @@
+import { cn } from '@/lib/utils';
+import { FaixaIndicadores, Indicador } from '@/components/app/indicadores';
 import { formatBRL } from '@/domain/money';
 import { formatarMinutos, variacaoBp, type Resumo } from '@/domain/numeros';
 import { formatBp } from '@/domain/percent';
@@ -13,28 +15,24 @@ type Cartao = {
 
 function Cartoes({ cartoes }: { cartoes: Cartao[] }) {
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" data-testid="cartoes-numeros">
+    <FaixaIndicadores
+      className={cn(
+        cartoes.length === 4 ? 'grid-cols-2 lg:grid-cols-4' : 'grid-cols-1 sm:grid-cols-3',
+      )}
+      data-testid="cartoes-numeros"
+    >
       {cartoes.map((c) => (
-        <div
+        <Indicador
           key={c.titulo}
-          className="bg-card rounded-card flex min-w-0 flex-col gap-1 p-4"
+          rotulo={c.titulo}
           data-testid={c.testid}
+          valorTestid={`${c.testid}-valor`}
+          apoio={c.variacao === 'agora' ? c.dica : <Variacao bp={c.variacao} />}
         >
-          <p className="text-muted-foreground text-sm">{c.titulo}</p>
-          <p
-            className="text-xl font-light tracking-tight break-words tabular-nums sm:text-3xl"
-            data-testid={`${c.testid}-valor`}
-          >
-            {c.valor}
-          </p>
-          {c.variacao === 'agora' ? (
-            <span className="text-muted-foreground text-xs">{c.dica}</span>
-          ) : (
-            <Variacao bp={c.variacao} />
-          )}
-        </div>
+          {c.valor}
+        </Indicador>
       ))}
-    </div>
+    </FaixaIndicadores>
   );
 }
 

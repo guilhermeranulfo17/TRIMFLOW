@@ -7,7 +7,7 @@ import { useToast } from '@/components/app/toast';
 import { IconeWhatsApp } from '@/components/publico/icone-whatsapp';
 import Link from 'next/link';
 import { PendenteLink } from '@/components/app/pendente-link';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { formatData } from '@/domain/dates';
 import { enviarContrato, type ContratoEnviado } from '@/server/actions/contratos';
 
@@ -18,7 +18,7 @@ import { enviarContrato, type ContratoEnviado } from '@/server/actions/contratos
  */
 
 const ACAO =
-  'rounded-control inline-flex min-h-12 w-full items-center justify-center gap-2 border px-4 font-semibold transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';
+  'rounded-control inline-flex min-h-12 denso:min-h-10 w-full items-center justify-center gap-2 border px-4 font-medium transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';
 
 type Completavel = { nome: string; rotulo: string; ajuda?: string; valor: string };
 
@@ -84,7 +84,7 @@ export function NovoContrato(p: {
       <div className="mx-auto flex max-w-md flex-col gap-4" data-testid="contrato-enviado">
         <div className="bg-card rounded-card border p-5 text-center">
           <CircleCheck className="text-primary-texto mx-auto size-10" aria-hidden />
-          <h2 className="mt-2 text-xl font-extrabold">Contrato {enviado.codigo} pronto</h2>
+          <h2 className="mt-2 text-xl font-semibold">Contrato {enviado.codigo} pronto</h2>
           <p className="text-muted-foreground mt-1 text-sm">
             Você já assinou. Agora mande o link para {p.cliente} ler e assinar. O link vale até{' '}
             {formatData(enviado.expiraEm)}.
@@ -94,7 +94,7 @@ export function NovoContrato(p: {
               href={enviado.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary-texto font-semibold underline-offset-2 hover:underline"
+              className="text-primary-texto font-medium underline-offset-2 hover:underline"
               data-testid="link-contrato"
             >
               {enviado.link.replace(/^https?:\/\//, '')}
@@ -106,7 +106,7 @@ export function NovoContrato(p: {
             href={enviado.linkWhatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-primary text-primary-foreground hover:bg-primary-hover inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 font-bold"
+            className={buttonVariants({ size: 'lg', className: 'w-full' })}
           >
             <IconeWhatsApp />
             Mandar pelo WhatsApp
@@ -135,7 +135,7 @@ export function NovoContrato(p: {
       </article>
 
       <aside className="bg-card rounded-card flex flex-col gap-4 border p-4 lg:sticky lg:top-6">
-        <h2 className="font-bold">Enviar para {p.cliente}</h2>
+        <h2 className="text-sm font-semibold">Enviar para {p.cliente}</h2>
         {p.substitui && (
           <p className="bg-info/10 text-info border-info/30 rounded-control border p-3 text-sm">
             Este contrato substitui o {p.substitui.codigo}, que será cancelado ao enviar.
@@ -145,10 +145,10 @@ export function NovoContrato(p: {
           <div className="flex flex-col gap-3">
             <p className="text-sm">Complete o que o orçamento não trouxe:</p>
             {p.completaveis.map((c) => (
-              <label key={c.nome} className="text-sm font-semibold">
+              <label key={c.nome} className="text-sm font-medium">
                 {c.rotulo}
                 <input
-                  className="rounded-control border-input bg-background focus-visible:ring-ring/50 mt-1 block h-11 w-full border px-3 text-base font-normal focus-visible:ring-[3px] focus-visible:outline-none"
+                  className="rounded-control border-input bg-card focus-visible:ring-ring/50 denso:h-9 mt-1 block h-11 w-full border px-3 text-base font-normal focus-visible:ring-[3px] focus-visible:outline-none md:text-sm"
                   value={valores[c.nome] ?? ''}
                   onChange={(e) => setValores((v) => ({ ...v, [c.nome]: e.target.value }))}
                   aria-invalid={!valores[c.nome]?.trim() || undefined}
@@ -162,16 +162,16 @@ export function NovoContrato(p: {
           </div>
         )}
 
-        <label className="flex min-h-11 items-start gap-3 text-sm">
+        <label className="denso:min-h-9 flex min-h-11 items-start gap-3 text-sm">
           <input
             type="checkbox"
-            className="accent-primary mt-0.5 size-5"
+            className="mt-0.5 shrink-0"
             checked={exigeCodigo}
             disabled={!p.clienteTemEmail}
             onChange={(e) => setExigeCodigo(e.target.checked)}
           />
           <span>
-            <span className="font-semibold">Exigir código por e-mail</span>
+            <span className="font-medium">Exigir código por e-mail</span>
             <span className="text-muted-foreground block">
               {p.clienteTemEmail
                 ? 'O cliente recebe um código de 6 números para confirmar a assinatura.'
@@ -180,17 +180,17 @@ export function NovoContrato(p: {
           </span>
         </label>
 
-        <label className="flex min-h-11 items-start gap-3 text-sm">
+        <label className="denso:min-h-9 flex min-h-11 items-start gap-3 text-sm">
           <input
             type="checkbox"
-            className="accent-primary mt-0.5 size-5"
+            className="mt-0.5 shrink-0"
             checked={copiaEmail}
             disabled={!p.clienteTemEmail}
             onChange={(e) => setCopiaEmail(e.target.checked)}
             data-testid="copia-email"
           />
           <span>
-            <span className="font-semibold">Mandar a cópia assinada por e-mail</span>
+            <span className="font-medium">Mandar a cópia assinada por e-mail</span>
             <span className="text-muted-foreground block">
               {p.clienteTemEmail
                 ? 'Depois da assinatura, o cliente recebe o PDF com o comprovante no e-mail.'
@@ -199,10 +199,10 @@ export function NovoContrato(p: {
           </span>
         </label>
 
-        <label className="text-sm font-semibold">
+        <label className="text-sm font-medium">
           Link vale por
           <select
-            className="rounded-control border-input bg-background mt-1 block h-11 w-full border px-3 text-base font-normal"
+            className="rounded-control border-input bg-card denso:h-9 mt-1 block h-11 w-full border px-3 text-base font-normal md:text-sm"
             value={validadeDias}
             onChange={(e) => setValidadeDias(Number(e.target.value))}
           >
@@ -215,12 +215,12 @@ export function NovoContrato(p: {
         </label>
 
         {faltam.length > 0 && (
-          <p className="text-alerta text-sm font-semibold" role="status">
+          <p className="text-alerta text-sm font-medium" role="status">
             Falta preencher: {faltam.map((f) => f.rotulo).join(', ')}.
           </p>
         )}
         {erro && (
-          <p className="text-erro text-sm font-semibold" role="alert">
+          <p className="text-erro text-sm font-medium" role="alert">
             {erro}
           </p>
         )}
@@ -228,7 +228,7 @@ export function NovoContrato(p: {
           type="button"
           onClick={enviar}
           disabled={pendente || faltam.length > 0}
-          className="min-h-12 w-full"
+          className="denso:min-h-10 min-h-12 w-full"
           data-testid="enviar-contrato"
         >
           {pendente ? (

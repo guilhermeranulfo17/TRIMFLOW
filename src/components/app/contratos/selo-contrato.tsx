@@ -8,13 +8,13 @@ import { cn } from '@/lib/utils';
  */
 
 const CLASSE: Record<StatusContrato, string> = {
-  rascunho: 'bg-muted text-muted-foreground border-border',
-  enviado: 'bg-info/10 text-info border-info/30',
-  assinado_cliente: 'bg-info/10 text-info border-info/30',
-  concluido: 'bg-sucesso/10 text-sucesso border-sucesso/30',
-  recusado: 'bg-alerta/10 text-alerta border-alerta/30',
-  expirado: 'bg-alerta/10 text-alerta border-alerta/30',
-  cancelado: 'bg-muted text-muted-foreground border-border',
+  rascunho: 'bg-secondary text-secondary-foreground',
+  enviado: 'bg-info/10 text-info',
+  assinado_cliente: 'bg-info/10 text-info',
+  concluido: 'bg-sucesso/10 text-sucesso',
+  recusado: 'bg-alerta/10 text-alerta',
+  expirado: 'bg-alerta/10 text-alerta',
+  cancelado: 'bg-secondary text-secondary-foreground',
 };
 
 /** Texto curto para a Agenda (ao lado de "Reservado"). */
@@ -41,7 +41,7 @@ export function SeloStatusContrato({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold whitespace-nowrap',
+        'inline-flex min-h-5.5 items-center gap-1 rounded-md px-1.5 text-xs font-medium whitespace-nowrap',
         CLASSE[status],
         className,
       )}

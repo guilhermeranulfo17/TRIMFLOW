@@ -5,13 +5,13 @@ import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { CampoDinheiro } from '@/components/app/campos/campo-dinheiro';
 import { useToast } from '@/components/app/toast';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { MENSAGEM_ERRO_PLANO, validarPlano, type ParcelaPlano } from '@/domain/financeiro';
 import { formatBRL } from '@/domain/money';
 import { salvarPlanoPagamento } from '@/server/actions/financeiro';
 
 const CAMPO =
-  'rounded-control border-input bg-background focus-visible:ring-ring/50 mt-1 block h-11 w-full border px-3 text-base font-normal focus-visible:ring-[3px] focus-visible:outline-none';
+  'rounded-control border-input bg-card focus-visible:ring-ring/50 mt-1 block h-11 denso:h-9 w-full border px-3 text-base font-normal md:text-sm focus-visible:ring-[3px] focus-visible:outline-none';
 
 type Linha = { descricao: string; valorCentavos: number | null; venceEm: string };
 
@@ -69,7 +69,7 @@ export function PlanoPagamento({
     return (
       <button
         type="button"
-        className="rounded-control hover:bg-accent inline-flex min-h-11 w-fit items-center gap-2 border px-4 text-sm font-semibold"
+        className={buttonVariants({ variant: 'outline', className: 'w-fit' })}
         onClick={() => setEditando(true)}
         data-testid="editar-plano"
       >
@@ -83,7 +83,7 @@ export function PlanoPagamento({
       className="bg-card rounded-card flex flex-col gap-3 border p-4"
       data-testid="editor-plano"
     >
-      <h2 className="font-bold">
+      <h2 className="text-sm font-semibold">
         {salvo ? 'Editar plano de pagamento' : 'Montar plano de pagamento'}
       </h2>
       {!salvo && (
@@ -95,9 +95,9 @@ export function PlanoPagamento({
         {linhas.map((l, i) => (
           <li
             key={i}
-            className="grid grid-cols-[1fr_auto] gap-2 sm:grid-cols-[1.2fr_1fr_1fr_auto] sm:items-end"
+            className="grid grid-cols-[1fr_1fr_auto] gap-2 not-first:border-t not-first:pt-3 sm:grid-cols-[1.2fr_1fr_1fr_auto] sm:items-end sm:not-first:border-0 sm:not-first:pt-0"
           >
-            <label className="col-span-2 text-xs font-semibold sm:col-span-1">
+            <label className="col-span-2 text-xs font-medium sm:col-span-1">
               Descrição
               <input
                 className={CAMPO}
@@ -106,7 +106,7 @@ export function PlanoPagamento({
                 onChange={(e) => mudar(i, { descricao: e.target.value })}
               />
             </label>
-            <label className="text-xs font-semibold" htmlFor={`parcela-valor-${i}`}>
+            <label className="text-xs font-medium" htmlFor={`parcela-valor-${i}`}>
               Valor
               <span className="mt-1 block">
                 <CampoDinheiro
@@ -116,7 +116,7 @@ export function PlanoPagamento({
                 />
               </span>
             </label>
-            <label className="text-xs font-semibold">
+            <label className="text-xs font-medium max-sm:col-span-2">
               Vence em
               <input
                 type="date"
@@ -127,7 +127,7 @@ export function PlanoPagamento({
             </label>
             <button
               type="button"
-              className="hover:bg-accent grid size-11 place-items-center self-end rounded-full"
+              className="hover:bg-accent denso:size-9 rounded-control grid size-11 place-items-center self-end max-sm:col-start-3 max-sm:row-start-1"
               aria-label={`Tirar ${l.descricao || `a parcela ${i + 1}`}`}
               disabled={linhas.length <= 1}
               onClick={() => setLinhas((ls) => ls.filter((_, j) => j !== i))}
@@ -140,7 +140,7 @@ export function PlanoPagamento({
       {linhas.length < 24 && (
         <button
           type="button"
-          className="text-primary-texto inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-semibold"
+          className="text-primary-texto denso:min-h-9 inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-medium"
           onClick={() =>
             setLinhas((ls) => [
               ...ls,
@@ -159,7 +159,7 @@ export function PlanoPagamento({
         </strong>
       </p>
       {erro && (
-        <p className="text-erro text-sm font-semibold" role="alert">
+        <p className="text-erro text-sm font-medium" role="alert">
           {erro}
         </p>
       )}
@@ -168,7 +168,7 @@ export function PlanoPagamento({
           type="button"
           onClick={salvar}
           disabled={pendente}
-          className="min-h-12"
+          className="denso:min-h-10 min-h-12"
           data-testid="salvar-plano"
         >
           {pendente ? (
@@ -182,7 +182,7 @@ export function PlanoPagamento({
           <Button
             type="button"
             variant="outline"
-            className="min-h-12"
+            className="denso:min-h-10 min-h-12"
             onClick={() => setEditando(false)}
           >
             Cancelar

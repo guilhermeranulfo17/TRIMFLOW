@@ -22,7 +22,7 @@ export default async function LoginPage({
     <Card>
       <CardHeader>
         <CardTitle>
-          <h1 className="text-xl">Entrar</h1>
+          <h1 className="text-2xl tracking-[-0.02em]">Entrar</h1>
         </CardTitle>
         <CardDescription>Acesse o painel do seu buffet.</CardDescription>
       </CardHeader>

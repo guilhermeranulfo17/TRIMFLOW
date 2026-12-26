@@ -10,7 +10,7 @@ import { FORMAS_PAGAMENTO, ROTULO_FORMA, type FormaPagamento } from '@/domain/fi
 import { registrarRecebimento } from '@/server/actions/financeiro';
 
 const CAMPO =
-  'rounded-control border-input bg-background focus-visible:ring-ring/50 mt-1 block h-11 w-full border px-3 text-base font-normal focus-visible:ring-[3px] focus-visible:outline-none';
+  'rounded-control border-input bg-card focus-visible:ring-ring/50 mt-1 block h-11 denso:h-9 w-full border px-3 text-base font-normal md:text-sm focus-visible:ring-[3px] focus-visible:outline-none';
 
 /** Lançar um pagamento recebido (valor sugerido: o que falta da próxima parcela). */
 export function RegistrarPagamento({
@@ -61,17 +61,17 @@ export function RegistrarPagamento({
       aria-labelledby="titulo-registrar"
       data-testid="registrar-pagamento"
     >
-      <h2 id="titulo-registrar" className="font-bold">
+      <h2 id="titulo-registrar" className="text-sm font-semibold">
         Registrar pagamento
       </h2>
-      <div className="grid gap-3 sm:grid-cols-3">
-        <label className="text-sm font-semibold" htmlFor="pagamento-valor">
+      <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-2 lg:[&>label:first-child]:col-span-2">
+        <label className="text-sm font-medium" htmlFor="pagamento-valor">
           Valor
           <span className="mt-1 block">
             <CampoDinheiro id="pagamento-valor" valor={valor} onChange={setValor} />
           </span>
         </label>
-        <label className="text-sm font-semibold">
+        <label className="text-sm font-medium">
           Recebido em
           <input
             type="date"
@@ -81,7 +81,7 @@ export function RegistrarPagamento({
             onChange={(e) => setData(e.target.value)}
           />
         </label>
-        <label className="text-sm font-semibold">
+        <label className="text-sm font-medium">
           Forma
           <select
             className={CAMPO}
@@ -96,7 +96,7 @@ export function RegistrarPagamento({
           </select>
         </label>
       </div>
-      <label className="text-sm font-semibold">
+      <label className="text-sm font-medium">
         Observação (opcional)
         <input
           className={CAMPO}
@@ -107,14 +107,14 @@ export function RegistrarPagamento({
         />
       </label>
       {erro && (
-        <p className="text-erro text-sm font-semibold" role="alert">
+        <p className="text-erro text-sm font-medium" role="alert">
           {erro}
         </p>
       )}
       <Button
         type="submit"
         disabled={pendente}
-        className="min-h-12 sm:w-fit"
+        className="denso:min-h-10 min-h-12 sm:w-fit"
         data-testid="salvar-pagamento"
       >
         {pendente ? (

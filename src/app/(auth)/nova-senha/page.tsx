@@ -19,7 +19,9 @@ export default async function NovaSenhaPage() {
     <Card>
       <CardHeader>
         <CardTitle>
-          <h1 className="text-xl">{primeiroAcesso ? 'Crie sua senha' : 'Criar nova senha'}</h1>
+          <h1 className="text-2xl tracking-[-0.02em]">
+            {primeiroAcesso ? 'Crie sua senha' : 'Criar nova senha'}
+          </h1>
         </CardTitle>
         <CardDescription>
           {primeiroAcesso

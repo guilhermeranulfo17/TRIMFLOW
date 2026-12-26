@@ -130,7 +130,7 @@ function FormTipo({
               key={v}
               type="button"
               onClick={() => inserir(v)}
-              className="hover:bg-accent min-h-9 rounded-full border px-3 font-mono text-xs"
+              className="hover:bg-accent rounded-control min-h-9 border px-3 font-mono text-xs"
             >
               {`{${v}}`}
             </button>
@@ -139,7 +139,7 @@ function FormTipo({
       )}
       {abertura.trim() && (
         <div className="bg-muted/50 rounded-md p-3 text-sm" data-testid="previa-abertura">
-          <p className="text-muted-foreground mb-1 text-xs font-semibold">Como fica na proposta</p>
+          <p className="text-muted-foreground mb-1 text-xs font-medium">Como fica na proposta</p>
           <p>{preencherAbertura(abertura, exemploAbertura(nomeTipo, buffetNome))}</p>
         </div>
       )}

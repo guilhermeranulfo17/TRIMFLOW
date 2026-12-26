@@ -1,5 +1,6 @@
 'use client';
 
+import { buttonVariants } from '@/components/ui/button';
 import { useState, useTransition } from 'react';
 import { classeCampo } from '@/components/app/form/estilos';
 import { useToast } from '@/components/app/toast';
@@ -20,7 +21,7 @@ export function CancelarAssinatura() {
       <button
         type="button"
         onClick={() => setAberto(true)}
-        className="text-muted-foreground min-h-11 text-sm underline underline-offset-2"
+        className="text-muted-foreground denso:min-h-9 min-h-11 text-sm underline underline-offset-2"
         data-testid="abrir-cancelar"
       >
         Cancelar assinatura
@@ -44,16 +45,16 @@ export function CancelarAssinatura() {
       }}
     >
       <fieldset className="flex flex-col gap-1">
-        <legend className="mb-1 text-sm font-semibold">Por que você está cancelando?</legend>
+        <legend className="mb-1 text-sm font-medium">Por que você está cancelando?</legend>
         {MOTIVOS_CANCELAMENTO.map((m) => (
-          <label key={m.valor} className="flex min-h-11 items-center gap-3 text-sm">
+          <label key={m.valor} className="denso:min-h-9 flex min-h-11 items-center gap-3 text-sm">
             <input
               type="radio"
               name="motivo"
               value={m.valor}
               checked={motivo === m.valor}
               onChange={() => setMotivo(m.valor)}
-              className="accent-primary size-5"
+              className="shrink-0"
             />
             {m.rotulo}
           </label>
@@ -76,14 +77,14 @@ export function CancelarAssinatura() {
         <button
           type="submit"
           disabled={!motivo || pendente}
-          className="rounded-control border-erro/40 bg-erro/10 text-erro min-h-11 border px-4 text-sm font-semibold disabled:opacity-60"
+          className="rounded-control border-erro/40 bg-erro/10 text-erro denso:min-h-9 min-h-11 border px-4 text-sm font-medium disabled:opacity-60"
         >
           {pendente ? 'Cancelando…' : 'Confirmar cancelamento'}
         </button>
         <button
           type="button"
           onClick={() => setAberto(false)}
-          className="rounded-control min-h-11 px-4 text-sm"
+          className={buttonVariants({ variant: 'ghost' })}
         >
           Voltar
         </button>
@@ -117,7 +118,11 @@ export function AcessoSuporte({ ate }: { ate: string | null }) {
             type="button"
             disabled={pendente}
             onClick={() => mudar(false)}
-            className="rounded-control min-h-11 border px-4 text-sm font-semibold disabled:opacity-60"
+            className={buttonVariants({
+              variant: 'outline',
+              className:
+                'denso:h-auto denso:min-h-9 h-auto min-h-11 py-2 whitespace-normal sm:w-fit',
+            })}
           >
             Remover acesso do suporte
           </button>
@@ -127,7 +132,10 @@ export function AcessoSuporte({ ate }: { ate: string | null }) {
           type="button"
           disabled={pendente}
           onClick={() => mudar(true)}
-          className="rounded-control min-h-11 border px-4 text-sm font-semibold disabled:opacity-60"
+          className={cn(
+            buttonVariants({ variant: 'outline' }),
+            'denso:h-auto denso:min-h-9 h-auto min-h-11 py-2 whitespace-normal sm:w-fit',
+          )}
           data-testid="permitir-suporte"
         >
           Permitir que o suporte acesse minha conta por 7 dias

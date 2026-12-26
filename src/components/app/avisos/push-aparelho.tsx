@@ -125,7 +125,7 @@ export function PushAparelho({
           className="rounded-control border-info/30 bg-info/10 text-info border p-3 text-sm"
           data-testid="passos-iphone"
         >
-          <p className="font-semibold">No iPhone, o aviso chega pelo app instalado:</p>
+          <p className="font-medium">No iPhone, o aviso chega pelo app instalado:</p>
           <ol className="mt-1 list-decimal pl-5">
             <li>
               Toque em <strong>Compartilhar</strong> (o quadrado com a seta) no Safari.
@@ -152,7 +152,7 @@ export function PushAparelho({
       )}
       {estado === 'ativo' && (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-primary-texto text-sm font-semibold" data-testid="push-ativo">
+          <span className="text-primary-texto text-sm font-medium" data-testid="push-ativo">
             Ativo neste aparelho.
           </span>
           <Button

@@ -73,7 +73,7 @@ export function SecaoFotos({
                 className="object-cover"
               />
               {i === 0 && max > 1 && (
-                <span className="bg-primary text-primary-foreground absolute top-2 left-2 rounded-full px-2 py-0.5 text-xs font-medium">
+                <span className="bg-primary text-primary-foreground absolute top-2 left-2 inline-flex min-h-5.5 items-center rounded-md px-1.5 text-xs font-medium">
                   Capa
                 </span>
               )}

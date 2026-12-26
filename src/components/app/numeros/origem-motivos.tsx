@@ -18,26 +18,28 @@ export function PorOrigem({ linhas }: { linhas: LinhaOrigem[] }) {
         <p className="text-muted-foreground text-sm">Nenhum lead no período.</p>
       ) : (
         <div className="-mx-1 overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm">
+          <table className="w-full text-left text-sm max-sm:text-[0.8125rem]">
             <thead className="text-muted-foreground">
               <tr>
-                <th className="px-1 py-1 font-medium">Origem</th>
-                <th className="px-1 py-1 text-right font-medium">Leads</th>
-                <th className="px-1 py-1 text-right font-medium">Reservas</th>
-                <th className="px-1 py-1 text-right font-medium">Conv.</th>
-                <th className="px-1 py-1 text-right font-medium">Valor</th>
+                <th className="px-1 py-1.5 text-xs font-medium">Origem</th>
+                <th className="px-1 py-1.5 text-right text-xs font-medium">Leads</th>
+                <th className="px-1 py-1.5 text-right text-xs font-medium">Reservas</th>
+                <th className="px-1 py-1.5 text-right text-xs font-medium">Conv.</th>
+                <th className="px-1 py-1.5 text-right text-xs font-medium">Valor</th>
               </tr>
             </thead>
             <tbody>
               {linhas.map((l) => (
                 <tr key={l.origem} className="border-t" data-testid={`origem-${l.origem}`}>
                   <td className="px-1 py-2">{ROTULO_ORIGEM[l.origem] ?? l.origem}</td>
-                  <td className="px-1 py-2 text-right tabular-nums">{l.leads}</td>
-                  <td className="px-1 py-2 text-right tabular-nums">{l.reservas}</td>
-                  <td className="px-1 py-2 text-right tabular-nums">
+                  <td className="px-1 py-2 text-right whitespace-nowrap tabular-nums">{l.leads}</td>
+                  <td className="px-1 py-2 text-right whitespace-nowrap tabular-nums">
+                    {l.reservas}
+                  </td>
+                  <td className="px-1 py-2 text-right whitespace-nowrap tabular-nums">
                     {l.conversaoBp === null ? '—' : formatBp(l.conversaoBp)}
                   </td>
-                  <td className="px-1 py-2 text-right tabular-nums">
+                  <td className="px-1 py-2 text-right whitespace-nowrap tabular-nums">
                     {formatBRL(l.valorReservadoCentavos)}
                   </td>
                 </tr>
@@ -73,7 +75,7 @@ export function MotivosDePerda({ linhas }: { linhas: LinhaMotivo[] }) {
                 <div className="flex items-baseline justify-between gap-2 text-sm">
                   <span>{rotuloMotivoPerda(l.motivo) ?? l.motivo}</span>
                   <span className="tabular-nums">
-                    <strong>{l.quantidade}</strong>{' '}
+                    <strong className="font-semibold">{l.quantidade}</strong>{' '}
                     <span className="text-muted-foreground">· {formatBp(l.bp)}</span>
                   </span>
                 </div>

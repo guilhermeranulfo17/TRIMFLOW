@@ -1,3 +1,4 @@
+import { TituloPagina } from '@/components/app/titulo-pagina';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AREAS_USO } from '@/domain/uso/areas';
@@ -29,18 +30,20 @@ export default async function PaginaRadar() {
 
   return (
     <div className="flex flex-col gap-6" data-testid="radar-uso">
-      <header className="flex flex-col gap-2">
-        <Link href="/interno" className="text-muted-foreground text-sm">
-          Voltar para a visão geral
-        </Link>
-        <h1 className="text-2xl font-bold">Radar de uso</h1>
-        <p className="text-muted-foreground text-sm">
-          Quantas vezes cada área do painel foi aberta pelos buffets nas últimas 8 semanas (só
-          contagem, sem dado pessoal; demo e contas de apresentação ficam fora).{' '}
-          {radar.empresasAtivas} {radar.empresasAtivas === 1 ? 'empresa usou' : 'empresas usaram'} o
-          painel no período.
-        </p>
-      </header>
+      <TituloPagina
+        className="mb-0"
+        voltar={{ href: '/interno', rotulo: 'Voltar para a visão geral' }}
+        descricao={
+          <>
+            Quantas vezes cada área do painel foi aberta pelos buffets nas últimas 8 semanas (só
+            contagem, sem dado pessoal; demo e contas de apresentação ficam fora).{' '}
+            {radar.empresasAtivas} {radar.empresasAtivas === 1 ? 'empresa usou' : 'empresas usaram'}{' '}
+            o painel no período.
+          </>
+        }
+      >
+        Radar de uso
+      </TituloPagina>
 
       <section className="bg-card rounded-card overflow-x-auto border p-4">
         <table className="w-full min-w-[640px] border-separate border-spacing-1 text-sm">
@@ -72,7 +75,7 @@ export default async function PaginaRadar() {
                     {c.acessos || ''}
                   </td>
                 ))}
-                <td className="text-right font-semibold tabular-nums">{l.total}</td>
+                <td className="text-right font-medium tabular-nums">{l.total}</td>
                 <td className="text-right tabular-nums">
                   {l.empresas} <span className="text-muted-foreground text-xs">({l.alcance}%)</span>
                 </td>
@@ -82,9 +85,9 @@ export default async function PaginaRadar() {
         </table>
       </section>
 
-      <section className="grid gap-3 md:grid-cols-2">
+      <section className="grid gap-4 md:grid-cols-2">
         <div className="bg-card rounded-card border p-4">
-          <h2 className="mb-2 font-bold">Pouco usadas (menos de 20% das empresas)</h2>
+          <h2 className="mb-2 text-sm font-semibold">Pouco usadas (menos de 20% das empresas)</h2>
           {poucoUsadas.length ? (
             <ul className="text-sm">
               {poucoUsadas.map((l) => (
@@ -99,7 +102,7 @@ export default async function PaginaRadar() {
           )}
         </div>
         <div className="bg-card rounded-card border p-4">
-          <h2 className="mb-2 font-bold">Nunca abertas no período</h2>
+          <h2 className="mb-2 text-sm font-semibold">Nunca abertas no período</h2>
           {nuncaUsadas.length ? (
             <ul className="text-sm">
               {nuncaUsadas.map((l) => (
@@ -115,12 +118,12 @@ export default async function PaginaRadar() {
       </section>
 
       <section className="bg-card rounded-card border p-4">
-        <h2 className="mb-2 font-bold">Empresas nos últimos 30 dias</h2>
+        <h2 className="mb-2 text-sm font-semibold">Empresas nos últimos 30 dias</h2>
         {empresas.length ? (
           <ul className="flex flex-col divide-y text-sm">
             {empresas.map((e) => (
               <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                <Link href={`/interno/empresas/${e.id}`} className="font-semibold">
+                <Link href={`/interno/empresas/${e.id}`} className="font-medium">
                   {e.nome}
                 </Link>
                 <span className="text-muted-foreground text-xs">

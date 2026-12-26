@@ -1,10 +1,14 @@
+import { buttonVariants } from '@/components/ui/button';
 import { Search, UsersRound } from 'lucide-react';
 import type { Metadata } from 'next';
 import { ChamadaModulo } from '@/components/app/solucoes/chamada-modulo';
 import Form from 'next/form';
 import Link from 'next/link';
+import { AbasUrl } from '@/components/app/abas-url';
 import { EmptyState } from '@/components/app/empty-state';
+import { CabecalhoLista, CLASSE_LINHA, CLASSE_LISTA } from '@/components/app/lista';
 import { PendenteLink } from '@/components/app/pendente-link';
+import { Selo } from '@/components/app/selo';
 import { TituloPagina } from '@/components/app/titulo-pagina';
 import {
   FILTROS_CLIENTES,
@@ -44,27 +48,32 @@ function quandoAniversario(aniversario: DataCivil, hoje: DataCivil): string {
   return `Fez aniversário da festa em ${formatData(aniversario)}`;
 }
 
+const COLUNAS = 'lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1.6fr)_9rem]';
+
 function Linha({ c, hoje, dono }: { c: Cliente; hoje: DataCivil; dono: boolean }) {
   const n = c.festas.length;
+  const festas = `${n} ${n === 1 ? 'festa' : 'festas'}`;
   return (
     <li>
       <Link
         href={`/app/clientes/${c.id}`}
-        className="hover:bg-accent/50 flex flex-col gap-1 p-4 transition-colors sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+        className={cn(CLASSE_LINHA, COLUNAS)}
         data-testid="item-cliente"
       >
-        <span className="min-w-0">
-          <span className="block font-semibold break-words">{c.nome}</span>
-          <span className="text-muted-foreground block text-sm">
-            {c.whatsapp ? formatPhoneBR(c.whatsapp) : 'Sem WhatsApp'}
-            {` · ${n} ${n === 1 ? 'festa' : 'festas'}`}
-          </span>
-          <span
-            className={cn(
-              'block text-sm',
-              c.horaDeChamar ? 'text-primary-texto font-medium' : 'text-muted-foreground',
-            )}
-          >
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium break-words">
+          {c.nome}
+          {c.horaDeChamar && (
+            <Selo tom="primario" data-testid="selo-chamar">
+              Chamar de novo
+            </Selo>
+          )}
+          <PendenteLink />
+        </span>
+        <span className="text-muted-foreground order-3 text-sm tabular-nums lg:order-none">
+          {c.whatsapp ? formatPhoneBR(c.whatsapp) : 'Sem WhatsApp'}
+        </span>
+        <span className="order-5 col-span-2 text-sm lg:order-none lg:col-span-1">
+          <span className={cn(c.horaDeChamar ? 'text-foreground' : 'text-muted-foreground')}>
             {c.proximaFesta
               ? `Próxima festa: ${formatData(c.proximaFesta)}`
               : c.emNegociacao
@@ -76,23 +85,13 @@ function Linha({ c, hoje, dono }: { c: Cliente; hoje: DataCivil; dono: boolean }
                     : null}
           </span>
         </span>
-        <span className="flex shrink-0 items-center gap-3">
-          {dono && c.totalCentavos > 0 && (
-            <span className="text-right text-sm tabular-nums">
-              <span className="block font-semibold">{formatBRL(c.totalCentavos)}</span>
-              <span className="text-muted-foreground block">em festas</span>
-            </span>
-          )}
-          {c.horaDeChamar && (
-            <span
-              className="bg-destaque/15 text-primary-texto border-destaque/40 inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold whitespace-nowrap"
-              data-testid="selo-chamar"
-            >
-              Chamar de novo
-            </span>
-          )}
-          <PendenteLink />
+        <span className="order-2 text-right text-sm font-medium tabular-nums lg:order-none">
+          {dono && c.totalCentavos > 0 && formatBRL(c.totalCentavos)}
+          <span className="text-muted-foreground hidden text-xs font-normal lg:block">
+            {festas}
+          </span>
         </span>
+        <span className="text-muted-foreground order-4 text-right text-sm lg:hidden">{festas}</span>
       </Link>
     </li>
   );
@@ -113,8 +112,13 @@ export default async function ClientesPage({ searchParams }: Props) {
   const dono = usuario.perfil === 'dono';
 
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-4">
-      <TituloPagina>Clientes</TituloPagina>
+    <div className="flex flex-col gap-4">
+      <TituloPagina
+        className="mb-0"
+        descricao="Quem já fechou festa com você, e quem está na hora de chamar de novo."
+      >
+        Clientes
+      </TituloPagina>
 
       {t.total === 0 ? (
         <EmptyState icone={UsersRound} titulo="Ainda não há clientes">
@@ -123,60 +127,47 @@ export default async function ClientesPage({ searchParams }: Props) {
         </EmptyState>
       ) : (
         <>
-          <Form action="/app/clientes" className="flex gap-2" role="search">
-            {filtro !== 'todos' && <input type="hidden" name="filtro" value={filtro} />}
-            <label className="relative flex-1">
-              <span className="sr-only">Buscar cliente</span>
-              <Search
-                className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
-                aria-hidden
-              />
-              <input
-                type="search"
-                name="busca"
-                defaultValue={termo}
-                maxLength={80}
-                placeholder="Nome ou telefone"
-                className="rounded-control border-input bg-background focus-visible:ring-ring/50 h-11 w-full border pr-3 pl-9 text-base focus-visible:ring-[3px] focus-visible:outline-none"
-                data-testid="busca-clientes"
-              />
-            </label>
-            <button
-              type="submit"
-              className="rounded-control hover:bg-accent min-h-11 border px-4 text-sm font-semibold"
-            >
-              Buscar
-            </button>
-          </Form>
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <Form action="/app/clientes" className="flex gap-2 lg:w-96" role="search">
+              {filtro !== 'todos' && <input type="hidden" name="filtro" value={filtro} />}
+              <label className="relative flex-1">
+                <span className="sr-only">Buscar cliente</span>
+                <Search
+                  className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+                  aria-hidden
+                />
+                <input
+                  type="search"
+                  name="busca"
+                  defaultValue={termo}
+                  maxLength={80}
+                  placeholder="Nome ou telefone"
+                  className="rounded-control border-input bg-card focus-visible:border-ring focus-visible:ring-ring/25 denso:h-9 h-11 w-full border pr-3 pl-9 text-base focus-visible:ring-[3px] focus-visible:outline-none md:text-sm"
+                  data-testid="busca-clientes"
+                />
+              </label>
+              <button
+                type="submit"
+                className="rounded-control hover:bg-accent denso:min-h-9 min-h-11 border px-4 text-sm font-medium"
+              >
+                Buscar
+              </button>
+            </Form>
 
-          <nav aria-label="Filtrar clientes" data-testid="filtros-clientes">
-            <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
-              {FILTROS_CLIENTES.map((f) => {
-                const ativo = f === filtro;
-                return (
-                  <li key={f} className="shrink-0">
-                    <Link
-                      href={url(f, termo)}
-                      aria-current={ativo ? 'page' : undefined}
-                      className={cn(
-                        'inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors',
-                        ativo
-                          ? 'bg-primary text-primary-foreground border-primary'
-                          : 'hover:bg-accent',
-                      )}
-                      data-testid={`filtro-clientes-${f}`}
-                    >
-                      {ROTULO_FILTRO_CLIENTES[f]}
-                      <span className={cn('text-xs', !ativo && 'text-muted-foreground')}>
-                        {t.contagem[f]}
-                      </span>
-                      <PendenteLink />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+            <AbasUrl
+              rotulo="Filtrar clientes"
+              data-testid="filtros-clientes"
+              className="lg:order-first"
+              abas={FILTROS_CLIENTES.map((f) => ({
+                chave: f,
+                href: url(f, termo),
+                rotulo: ROTULO_FILTRO_CLIENTES[f],
+                ativo: f === filtro,
+                contagem: t.contagem[f],
+                testid: `filtro-clientes-${f}`,
+              }))}
+            />
+          </div>
 
           {t.clientes.length === 0 ? (
             <EmptyState icone={UsersRound} titulo="Ninguém por aqui">
@@ -187,17 +178,28 @@ export default async function ClientesPage({ searchParams }: Props) {
                   : 'Nenhum cliente com festa marcada.'}
             </EmptyState>
           ) : (
-            <ul className="bg-card rounded-card divide-y border" data-testid="lista-clientes">
-              {t.clientes.map((c) => (
-                <Linha key={c.id} c={c} hoje={hoje} dono={dono} />
-              ))}
-            </ul>
+            <div className={CLASSE_LISTA}>
+              <CabecalhoLista
+                className={COLUNAS}
+                colunas={[
+                  { rotulo: 'Cliente' },
+                  { rotulo: 'WhatsApp' },
+                  { rotulo: 'Situação' },
+                  { rotulo: dono ? 'Total em festas' : 'Festas', direita: true },
+                ]}
+              />
+              <ul className="divide-y" data-testid="lista-clientes">
+                {t.clientes.map((c) => (
+                  <Linha key={c.id} c={c} hoje={hoje} dono={dono} />
+                ))}
+              </ul>
+            </div>
           )}
           {t.temMais && (
             <Link
               href={url(filtro, termo, limite + LIMITE_CLIENTES)}
               scroll={false}
-              className="rounded-control hover:bg-accent mx-auto inline-flex min-h-11 items-center gap-2 border px-5 text-sm font-semibold"
+              className={buttonVariants({ variant: 'outline', className: 'mx-auto' })}
               data-testid="mais-clientes"
             >
               Mostrar mais

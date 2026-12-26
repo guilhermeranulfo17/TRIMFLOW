@@ -88,14 +88,14 @@ export function SinoAvisos({ inicial }: { inicial: number }) {
   return (
     <DropdownMenu open={aberto} onOpenChange={abrir}>
       <DropdownMenuTrigger
-        className="hover:bg-accent focus-visible:ring-ring/50 relative grid size-11 place-items-center rounded-full outline-none focus-visible:ring-[3px]"
+        className="hover:bg-accent focus-visible:ring-ring/50 denso:size-9 rounded-control relative grid size-11 place-items-center outline-none focus-visible:ring-[3px]"
         aria-label={naoLidos > 0 ? `Avisos: ${naoLidos} não lidos` : 'Avisos'}
         data-testid="sino"
       >
         <Bell className="size-5" aria-hidden />
         {naoLidos > 0 && (
           <span
-            className="bg-primary text-primary-foreground absolute top-1 right-1 grid min-w-5 place-items-center rounded-full px-1 text-[11px] leading-5 font-bold"
+            className="bg-primary text-primary-foreground absolute top-1 right-1 grid min-w-5 place-items-center rounded-full px-1 text-[11px] leading-5 font-semibold"
             data-testid="contador-avisos"
           >
             {naoLidos > 99 ? '99+' : naoLidos}
@@ -104,12 +104,12 @@ export function SinoAvisos({ inicial }: { inicial: number }) {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[min(24rem,calc(100vw-2rem))] p-0">
         <div className="flex items-center justify-between gap-2 border-b px-3 py-2">
-          <p className="font-semibold">Avisos</p>
+          <p className="text-sm font-semibold">Avisos</p>
           <button
             type="button"
             onClick={marcarTodos}
             disabled={naoLidos === 0 || carregando}
-            className="text-primary-texto inline-flex min-h-11 items-center gap-1 text-sm font-semibold disabled:opacity-40"
+            className="text-primary-texto denso:min-h-9 inline-flex min-h-11 items-center gap-1 text-sm font-medium disabled:opacity-40"
           >
             <CheckCheck className="size-4" aria-hidden />
             Marcar todos como lidos
@@ -131,7 +131,10 @@ export function SinoAvisos({ inicial }: { inicial: number }) {
                   <Link
                     href={a.caminho}
                     onClick={() => abrirAviso(a)}
-                    className={cn('hover:bg-accent block px-3 py-2.5', !a.lido && 'bg-primary/5')}
+                    className={cn(
+                      'hover:bg-accent focus-visible:bg-accent block px-3 py-2.5 transition-colors focus-visible:outline-none',
+                      !a.lido && 'bg-primary/5',
+                    )}
                     data-testid="item-aviso"
                   >
                     <span className="flex items-start gap-2">
@@ -142,7 +145,7 @@ export function SinoAvisos({ inicial }: { inicial: number }) {
                         />
                       )}
                       <span className="min-w-0">
-                        <span className="block text-sm font-semibold">{a.titulo}</span>
+                        <span className="block text-sm font-medium">{a.titulo}</span>
                         <span className="text-muted-foreground block text-sm">{a.corpo}</span>
                         <span className="text-muted-foreground block text-xs">{a.quando}</span>
                       </span>
@@ -156,7 +159,7 @@ export function SinoAvisos({ inicial }: { inicial: number }) {
         <Link
           href="/app/avisos"
           onClick={() => setAberto(false)}
-          className="text-primary-texto block border-t px-3 py-3 text-center text-sm font-semibold"
+          className="text-primary-texto block border-t px-3 py-3 text-center text-sm font-medium"
         >
           Ver todos os avisos
         </Link>

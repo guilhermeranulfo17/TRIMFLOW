@@ -1,12 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Manrope } from 'next/font/google';
 import './globals.css';
-
-const manrope = Manrope({
-  subsets: ['latin'],
-  variable: '--font-manrope',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: { default: 'Orkestra', template: '%s · Orkestra' },
@@ -30,12 +23,12 @@ function verificacaoDoDominio(): Metadata['verification'] {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0C0C0C',
+  themeColor: '#0D0E0D',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={manrope.variable}>
+    <html lang="pt-BR">
       <body className="min-h-dvh font-sans">{children}</body>
     </html>
   );

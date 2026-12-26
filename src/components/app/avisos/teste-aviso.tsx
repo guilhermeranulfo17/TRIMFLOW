@@ -64,7 +64,7 @@ export function TesteAviso() {
                 className="flex items-center justify-between gap-2 py-2"
                 data-canal={r.canal}
               >
-                <span className="font-semibold">{CANAL[r.canal]}</span>
+                <span className="font-medium">{CANAL[r.canal]}</span>
                 <span className={cn(e.ok ? 'text-primary-texto' : 'text-muted-foreground')}>
                   {e.texto}
                 </span>

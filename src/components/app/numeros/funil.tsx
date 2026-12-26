@@ -33,7 +33,7 @@ export function Funil({ resumo }: { resumo: Resumo }) {
             <div className="flex items-baseline justify-between gap-2 text-sm">
               <span>{e.rotulo}</span>
               <span className="tabular-nums">
-                <strong>{e.quantidade}</strong>
+                <strong className="font-semibold">{e.quantidade}</strong>
                 {e.taxaBp !== null && (
                   <span className="text-muted-foreground"> · {formatBp(e.taxaBp)}</span>
                 )}

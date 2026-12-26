@@ -90,7 +90,7 @@ export function PainelDia({
           if (slots.length === 0) return null;
           return (
             <section key={espaco.id} className="space-y-3">
-              {base.espacos.length > 1 && <h3 className="font-bold">{espaco.nome}</h3>}
+              {base.espacos.length > 1 && <h3 className="text-sm font-semibold">{espaco.nome}</h3>}
               {slots.map((slot) => {
                 const turno = base.turnos.find((t) => t.id === slot.turnoId);
                 if (!turno) return null;
@@ -116,7 +116,7 @@ export function PainelDia({
                     aria-label={`${turno.nome} ${espaco.nome}`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="font-semibold">
+                      <p className="font-medium">
                         {turno.nome}{' '}
                         <span className="text-muted-foreground font-normal">
                           {turno.horaInicio}–{fimDoTurno(turno.horaInicio, turno.duracaoMin)}

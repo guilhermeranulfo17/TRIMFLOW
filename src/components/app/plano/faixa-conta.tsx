@@ -14,7 +14,7 @@ export function FaixaContaPainel({ faixa }: { faixa: FaixaConta }) {
       data-testid="faixa-conta"
       data-tipo={faixa.tipo}
       className={cn(
-        'flex min-h-11 items-center justify-center gap-2 px-4 py-2 text-center text-sm font-medium',
+        'denso:min-h-9 flex min-h-11 items-center justify-center gap-2 px-4 py-2 text-center text-sm font-medium',
         faixa.tipo === 'suspenso' && 'bg-erro/15 text-erro',
         faixa.tipo === 'inadimplente' && 'bg-alerta/15 text-alerta',
         (faixa.tipo === 'teste' || faixa.tipo === 'cancelado') && 'bg-destaque/15 text-foreground',
@@ -23,7 +23,7 @@ export function FaixaContaPainel({ faixa }: { faixa: FaixaConta }) {
       <Icone className="size-4 shrink-0" aria-hidden />
       <span>
         {faixa.texto}{' '}
-        <strong className="font-semibold underline underline-offset-2">{faixa.acao}</strong>
+        <strong className="font-medium underline underline-offset-2">{faixa.acao}</strong>
       </span>
       <ArrowRight className="size-4 shrink-0" aria-hidden />
     </Link>

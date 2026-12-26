@@ -1,3 +1,7 @@
+import { Button } from '@/components/ui/button';
+import { Selo } from '@/components/app/selo';
+import { PendenteLink } from '@/components/app/pendente-link';
+import { CLASSE_SEGMENTADO, classeSegmento } from '@/components/app/segmentado';
 import { Columns3, Inbox, List, ListTodo, UsersRound } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -60,40 +64,38 @@ export default async function LeadsPage({ searchParams }: Props) {
   const somenteLeitura = usuario.empresa.demo || !podeEscrever(usuario.empresa.situacao);
 
   return (
-    <div className={cn('mx-auto flex flex-col gap-4', funil ? 'max-w-7xl' : 'max-w-3xl')}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-extrabold tracking-tight">Início</h1>
-          <AlternarVisao filtros={filtros} />
-        </div>
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-[1.375rem] leading-8 font-semibold tracking-[-0.02em]">Início</h1>
         <div className="flex gap-2">
           {/* no celular Clientes não cabe na barra de baixo: o atalho fica aqui */}
-          <Link
-            href="/app/clientes"
-            className="rounded-control hover:bg-accent inline-flex min-h-11 items-center gap-2 border px-3 text-sm font-semibold md:hidden"
-            data-testid="atalho-clientes"
-          >
-            <UsersRound className="size-4" aria-hidden />
-            Clientes
-          </Link>
-          <Link
-            href="/app/tarefas"
-            className="rounded-control hover:bg-accent inline-flex min-h-11 items-center gap-2 border px-3 text-sm font-semibold"
-          >
-            <ListTodo className="size-4" aria-hidden />
-            Tarefas
-            {resumo.atrasadas + resumo.tarefasHoje > 0 && (
-              <span className="bg-primary text-primary-foreground rounded-full px-1.5 text-xs tabular-nums">
-                {resumo.atrasadas + resumo.tarefasHoje}
-              </span>
-            )}
-          </Link>
+          <Button asChild variant="outline" className="md:hidden">
+            <Link href="/app/clientes" data-testid="atalho-clientes">
+              <UsersRound aria-hidden />
+              Clientes
+            </Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href="/app/tarefas">
+              <ListTodo aria-hidden />
+              Tarefas
+              {resumo.atrasadas + resumo.tarefasHoje > 0 && (
+                <Selo tom={resumo.atrasadas > 0 ? 'erro' : 'alerta'} className="tabular-nums">
+                  {resumo.atrasadas + resumo.tarefasHoje}
+                </Selo>
+              )}
+            </Link>
+          </Button>
         </div>
       </div>
       <ChecklistPainel usuario={usuario} checklist={checklist} />
       <LembretePush />
       {!funil && <TopoHoje resumo={resumo} filtros={filtros} />}
-      <FiltrosCaixa filtros={filtros} usuarios={usuarios} />
+      <FiltrosCaixa
+        filtros={filtros}
+        usuarios={usuarios}
+        visao={<AlternarVisao filtros={filtros} />}
+      />
       {colunas ? (
         <FunilLeads colunas={colunas} somenteLeitura={somenteLeitura} />
       ) : vazioTotal || !pagina ? (
@@ -103,7 +105,7 @@ export default async function LeadsPage({ searchParams }: Props) {
           atender primeiro. Divulgue seu link em{' '}
           <Link
             href="/app/empresa/link"
-            className="text-primary-texto font-semibold underline-offset-2 hover:underline"
+            className="text-primary-texto font-medium underline-offset-2 hover:underline"
           >
             Minha empresa
           </Link>
@@ -124,7 +126,7 @@ function AlternarVisao({ filtros }: { filtros: Filtros }) {
     { visao: 'lista' as const, rotulo: 'Lista', Icone: List },
   ];
   return (
-    <nav aria-label="Visão dos leads" className="bg-muted flex rounded-full p-0.5">
+    <nav aria-label="Visão dos leads" className={cn(CLASSE_SEGMENTADO, 'max-sm:w-full')}>
       {opcoes.map(({ visao, rotulo, Icone }) => {
         const ativo = filtros.visao === visao;
         // o atalho do topo "Hoje" só existe na lista
@@ -138,14 +140,11 @@ function AlternarVisao({ filtros }: { filtros: Filtros }) {
             key={rotulo}
             href={`/app/leads${qs ? `?${qs}` : ''}`}
             aria-current={ativo ? 'page' : undefined}
-            className={cn(
-              'inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold',
-              ativo ? 'bg-card shadow-sm' : 'text-muted-foreground hover:text-foreground',
-            )}
+            className={classeSegmento(ativo, 'max-sm:flex-1')}
             data-testid={`visao-${visao ?? 'funil'}`}
           >
-            <Icone className="size-4" aria-hidden />
-            {rotulo}
+            <Icone className="size-4" aria-hidden /> {rotulo}
+            <PendenteLink />
           </Link>
         );
       })}

@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { classeCampo } from '@/components/app/form/estilos';
+import { buttonVariants } from '@/components/ui/button';
 import { useToast } from '@/components/app/toast';
 import {
   aplicarCupomInterno,
@@ -16,7 +17,7 @@ import {
   type ResultadoInterno,
 } from '@/server/actions/interno';
 
-const BOTAO = 'rounded-control min-h-11 border px-4 text-sm font-semibold disabled:opacity-60';
+const BOTAO = buttonVariants({ variant: 'outline' });
 
 export function BotaoSairInterno() {
   return (
@@ -65,7 +66,7 @@ export function AcoesEmpresa({
   return (
     <div className="flex flex-col gap-5" data-testid="acoes-empresa">
       <div className="flex flex-col gap-2">
-        <h3 className="font-semibold">Acesso de suporte</h3>
+        <h3 className="text-sm font-medium">Acesso de suporte</h3>
         {suporteLiberado ? (
           <button
             type="button"

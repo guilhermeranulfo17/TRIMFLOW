@@ -78,18 +78,18 @@ export function FormVenda({
             <label
               key={m.valor}
               className={cn(
-                'rounded-card flex min-h-11 cursor-pointer items-start gap-3 border p-3 text-sm',
-                modo === m.valor && 'border-primary bg-accent/50',
+                'rounded-card denso:min-h-9 flex min-h-11 cursor-pointer items-start gap-3 border p-3 text-sm',
+                modo === m.valor && 'border-primary-texto bg-accent/50',
               )}
             >
               <input
                 type="radio"
                 value={m.valor}
-                className="accent-primary mt-0.5 size-5 shrink-0"
+                className="mt-0.5 shrink-0"
                 {...form.register('modoVenda')}
               />
               <span>
-                <span className="block font-semibold">{m.titulo}</span>
+                <span className="block font-medium">{m.titulo}</span>
                 <span className="text-muted-foreground">{m.texto}</span>
               </span>
             </label>

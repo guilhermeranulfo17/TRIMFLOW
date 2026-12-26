@@ -29,7 +29,7 @@ export default async function ModeloContratoPage({ params, searchParams }: Props
   const voltar = (
     <Link
       href="/app/contratos/modelos"
-      className="text-muted-foreground hover:text-foreground inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-semibold"
+      className="text-muted-foreground hover:text-foreground denso:min-h-9 inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-medium"
     >
       <ArrowLeft className="size-4" aria-hidden />
       Modelos
@@ -39,7 +39,7 @@ export default async function ModeloContratoPage({ params, searchParams }: Props
 
   if (!modelo) {
     return (
-      <div className="mx-auto flex max-w-3xl flex-col gap-4">
+      <div className="flex max-w-3xl flex-col gap-4">
         {voltar}
         <EmptyState icone={FileX2} titulo="Modelo não encontrado">
           Ele pode ter sido apagado. Volte para a lista de modelos.
@@ -55,12 +55,16 @@ export default async function ModeloContratoPage({ params, searchParams }: Props
   const blocos = Object.entries(BLOCOS).map(([nome, rotulo]) => ({ nome, rotulo }));
 
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-4">
-      {voltar}
-      <TituloPagina>{modelo.id ? 'Editar modelo' : 'Novo modelo (cópia)'}</TituloPagina>
+    <div className="flex max-w-5xl flex-col gap-5">
+      <TituloPagina
+        className="mb-0"
+        voltar={{ href: '/app/contratos/modelos', rotulo: 'Modelos de contrato' }}
+      >
+        {modelo.id ? 'Editar modelo' : 'Novo modelo (cópia)'}
+      </TituloPagina>
       <p
         role="note"
-        className="rounded-card bg-alerta/10 text-alerta border-alerta/30 flex items-start gap-2 border p-3 text-sm font-semibold"
+        className="rounded-card bg-alerta/10 text-alerta border-alerta/30 flex items-start gap-2 border p-3 text-sm"
       >
         <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
         {AVISO_MODELO}

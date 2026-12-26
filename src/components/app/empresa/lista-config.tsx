@@ -104,16 +104,16 @@ export function ListaConfig<T extends ItemBase>({
           ];
           return (
             <div
-              className="rounded-card bg-card border p-3"
+              className="py-2.5 pr-1 pl-4"
               data-testid={`item-${nomeItem}`}
               aria-label={rotulo(item)}
             >
-              <div className="flex items-start gap-2">
+              <div className="flex items-center gap-1">
                 <div className="min-w-0 flex-1">
-                  <p className="flex flex-wrap items-center gap-2 font-semibold">
+                  <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
                     <span className="break-words">{rotulo(item)}</span>
                     {!item.ativo && (
-                      <span className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-xs font-medium">
+                      <span className="bg-muted text-muted-foreground inline-flex min-h-5.5 items-center rounded-md px-1.5 text-xs font-medium">
                         Inativo
                       </span>
                     )}
@@ -135,7 +135,9 @@ export function ListaConfig<T extends ItemBase>({
                 )}
               </div>
               {estaAberto && (
-                <div className="mt-3 border-t pt-3">{renderForm(item, () => setAberto(null))}</div>
+                <div className="mt-3 border-t py-4 pr-3">
+                  {renderForm(item, () => setAberto(null))}
+                </div>
               )}
             </div>
           );
@@ -143,8 +145,8 @@ export function ListaConfig<T extends ItemBase>({
       </ListaOrdenavel>
 
       {aberto === 'novo' && (
-        <div className="rounded-card bg-card border p-3">
-          <p className="mb-3 font-semibold">{textoAdicionar}</p>
+        <div className="rounded-card bg-card border p-4">
+          <p className="mb-3 text-sm font-semibold">{textoAdicionar}</p>
           {renderForm(null, () => setAberto(null))}
         </div>
       )}
@@ -153,7 +155,7 @@ export function ListaConfig<T extends ItemBase>({
         <Button
           type="button"
           variant="outline"
-          className="w-full"
+          className="w-full sm:w-fit"
           onClick={() => setAberto('novo')}
         >
           <Plus aria-hidden />

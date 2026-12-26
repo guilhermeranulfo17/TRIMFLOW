@@ -1,26 +1,29 @@
 import Link from 'next/link';
 import { Logo } from '@/components/app/logo';
 import { FundoAcesso } from '@/components/auth/fundo-acesso';
+import { fonteUi } from '@/lib/fontes';
 
 /**
- * Telas de acesso no escuro da marca ([data-acesso]): o vídeo da recepção ao fundo e o formulário
- * num cartão de vidro (CSS de [data-acesso] em globals.css), no centro no celular e à direita no
- * PC, para não cobrir a recepcionista.
+ * Telas de acesso no escuro da marca ([data-acesso]). No PC, o vídeo da recepção à esquerda e o
+ * formulário numa coluna à direita; no celular e no tablet, só o formulário, sem baixar o vídeo.
  */
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="bg-background text-foreground relative min-h-dvh" data-acesso>
+    <div
+      className={`bg-background text-foreground min-h-dvh lg:grid lg:grid-cols-[minmax(0,1fr)_34rem] ${fonteUi.variable}`}
+      data-acesso
+    >
       <FundoAcesso />
-      <main className="relative flex min-h-dvh flex-col items-center px-4 py-10 sm:justify-center lg:items-end lg:pr-[7vw]">
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 py-8 sm:py-10 lg:max-w-none lg:border-l lg:px-20">
         <Link
           href="/"
-          className="mb-8 rounded-md lg:block lg:w-full lg:max-w-md lg:text-center"
+          className="inline-flex min-h-11 items-center self-start rounded-md"
           aria-label="Orkestra, início"
         >
-          <Logo className="[&_svg]:h-5" />
+          <Logo />
         </Link>
-        <div className="fa-entrar w-full max-w-md">{children}</div>
-        <p className="text-muted-foreground mt-8 text-sm lg:w-full lg:max-w-md lg:text-center">
+        <div className="my-auto w-full py-10">{children}</div>
+        <p className="text-muted-foreground text-sm">
           <Link href="/termos" className="hover:text-foreground underline-offset-4 hover:underline">
             Termos de uso
           </Link>

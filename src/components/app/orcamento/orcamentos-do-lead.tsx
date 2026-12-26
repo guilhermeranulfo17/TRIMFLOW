@@ -17,6 +17,7 @@ import { useToast } from '@/components/app/toast';
 import { IconeWhatsApp } from '@/components/publico/icone-whatsapp';
 import { formatData } from '@/domain/dates';
 import { resumoDaFesta } from '@/domain/leads';
+import { Selo } from '@/components/app/selo';
 import { formatBRL } from '@/domain/money';
 import { numeroProposta } from '@/domain/proposta/arquivo';
 import { marcarOrcamentoEnviado, preReservarOrcamento } from '@/server/actions/orcamentos';
@@ -40,13 +41,13 @@ function rotuloStatus(v: VersaoDoLead): string {
 }
 
 const ACAO =
-  'rounded-control inline-flex min-h-11 items-center justify-center gap-1.5 border px-3 text-sm font-semibold hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-50';
+  'rounded-control inline-flex min-h-11 denso:min-h-9 items-center justify-center gap-1.5 border px-3 text-sm font-medium hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-50';
 
 function Itens({ v }: { v: VersaoDoLead }) {
   return (
     <ul className="mt-2 divide-y">
       {v.itens.map((i, n) => (
-        <li key={n} className="flex justify-between gap-2 py-1">
+        <li key={n} className="flex justify-between gap-2 py-1.5">
           <span className="min-w-0">
             {i.descricao}
             {i.detalhe && <span className="text-muted-foreground block text-xs">{i.detalhe}</span>}
@@ -92,7 +93,7 @@ export function OrcamentosDoLead({
   }
 
   return (
-    <div className="mt-2 flex flex-col gap-3" data-testid="orcamentos-do-lead">
+    <div className="flex flex-col divide-y" data-testid="orcamentos-do-lead">
       {grupos.map(({ numero, versoes }) => {
         const [v, ...anteriores] = versoes as [VersaoDoLead, ...VersaoDoLead[]];
         const podeReservar =
@@ -100,17 +101,15 @@ export function OrcamentosDoLead({
           (v.status === 'enviado' || v.status === 'visualizado') &&
           !v.validade?.expirada;
         return (
-          <article key={numero} className="rounded-md border p-3" data-testid="orcamento-lead">
+          <article key={numero} className="p-4 text-sm" data-testid="orcamento-lead">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold">
+              <span className="font-medium">
                 Nº {numeroProposta(numero)}
                 {v.versao > 1 && (
                   <span className="text-muted-foreground font-normal"> · versão {v.versao}</span>
                 )}
               </span>
-              <span className="bg-muted rounded-full px-2 py-0.5 text-xs font-semibold">
-                {rotuloStatus(v)}
-              </span>
+              <Selo>{rotuloStatus(v)}</Selo>
             </div>
             <p className="text-muted-foreground">{resumoDaFesta(v)}</p>
             {v.datasAlternativas && (
@@ -127,7 +126,7 @@ export function OrcamentosDoLead({
             )}
             <Itens v={v} />
             {v.totalCentavos != null && (
-              <p className="mt-2 flex justify-between font-bold">
+              <p className="mt-1 flex justify-between border-t pt-2.5 text-base font-semibold">
                 <span>Total</span>
                 <span className="tabular-nums">{formatBRL(v.totalCentavos)}</span>
               </p>
@@ -140,7 +139,7 @@ export function OrcamentosDoLead({
               </p>
             )}
 
-            <div className="mt-3 grid grid-cols-2 gap-2">
+            <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               <a href={v.link} target="_blank" rel="noopener noreferrer" className={ACAO}>
                 <ExternalLink className="size-4" aria-hidden />
                 Ver proposta
@@ -206,14 +205,14 @@ export function OrcamentosDoLead({
 
             {anteriores.length > 0 && (
               <details className="mt-3">
-                <summary className="text-primary-texto cursor-pointer text-sm font-semibold">
+                <summary className="text-muted-foreground hover:text-foreground cursor-pointer text-sm font-medium">
                   Versões anteriores ({anteriores.length})
                 </summary>
                 <ol className="mt-2 flex flex-col gap-2">
                   {anteriores.map((a) => (
                     <li key={a.id} className="bg-muted/40 rounded-md p-2 text-xs">
                       <div className="flex justify-between gap-2">
-                        <span className="font-semibold">
+                        <span className="font-medium">
                           Versão {a.versao} · {formatData(a.criadoEm)}
                         </span>
                         <span className="tabular-nums">
@@ -230,7 +229,7 @@ export function OrcamentosDoLead({
                       )}
                       <a
                         href={`/app/orcamentos/${a.id}/pdf`}
-                        className="text-primary-texto mt-1 inline-block font-semibold underline-offset-2 hover:underline"
+                        className="text-primary-texto mt-1 inline-block font-medium underline-offset-2 hover:underline"
                       >
                         PDF da versão {a.versao}
                       </a>

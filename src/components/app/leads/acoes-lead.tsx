@@ -16,6 +16,7 @@ import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { Folha } from '@/components/app/agenda/folha';
 import { Campo } from '@/components/app/form/campo';
+import { classeOpcao } from '@/components/app/segmentado';
 import { useToast } from '@/components/app/toast';
 import { Button } from '@/components/ui/button';
 import {
@@ -27,7 +28,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { MOTIVOS_PERDA, type MotivoPerda } from '@/domain/leads/motivos-perda';
-import { cn } from '@/lib/utils';
 import type { ResultadoAcao } from '@/server/actions/empresa/comum';
 import {
   adicionarNota,
@@ -112,10 +112,10 @@ function FormTarefa({ leadId, fechar }: { leadId: string; fechar: () => void }) 
       <Campo id="tarefa-quando" rotulo="Quando" erro={undefined}>
         <CampoQuando id="tarefa-quando" valor={quando} onChange={setQuando} erro={campos.quando} />
       </Campo>
-      <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm">
+      <label className="denso:min-h-9 flex min-h-11 cursor-pointer items-start gap-3 text-sm">
         <input
           type="checkbox"
-          className="accent-primary mt-0.5 size-5 shrink-0"
+          className="mt-0.5 shrink-0"
           checked={comMensagem}
           onChange={(e) => setComMensagem(e.target.checked)}
           data-testid="tarefa-com-mensagem"
@@ -237,7 +237,7 @@ export function FormPerdido({
     >
       {temPreReserva && (
         <p
-          className="rounded-control border-alerta/30 bg-alerta/10 text-alerta border p-3 text-sm font-semibold"
+          className="rounded-control border-alerta/30 bg-alerta/10 text-alerta border p-3 text-sm font-medium"
           role="alert"
         >
           A pré-reserva deste lead será cancelada e a data ficará livre na Agenda.
@@ -251,10 +251,7 @@ export function FormPerdido({
             role="radio"
             aria-checked={motivo === m.codigo}
             onClick={() => setMotivo(m.codigo)}
-            className={cn(
-              'rounded-card min-h-14 border p-2 text-sm font-semibold',
-              motivo === m.codigo ? 'border-primary bg-accent' : 'hover:bg-accent',
-            )}
+            className={classeOpcao(motivo === m.codigo, 'min-h-14 p-2')}
           >
             {m.rotulo}
           </button>
@@ -366,16 +363,23 @@ export function AcoesLead({ lead }: { lead: LeadParaAcoes }) {
   return (
     <>
       <div
-        className="bg-card md:rounded-card fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t p-2 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] md:static md:border md:shadow-none"
+        className="bg-sidebar fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t p-2 md:static md:border-0 md:bg-transparent md:p-0"
         data-testid="barra-acoes"
       >
-        <div className="mx-auto grid max-w-3xl grid-cols-[1fr_1fr_1fr_auto] gap-2">
-          <BotaoWhatsApp leadId={lead.id} />
-          <BotaoRegistrarContato leadId={lead.id} className="px-2 text-xs sm:text-sm" />
+        <div className="grid grid-cols-[1.1fr_1.2fr_0.75fr_auto] gap-1.5 md:flex md:gap-2">
+          <BotaoWhatsApp
+            leadId={lead.id}
+            principal
+            className="max-md:min-w-0 max-md:gap-1 max-md:px-1.5 max-sm:text-[0.8125rem]"
+          />
+          <BotaoRegistrarContato
+            leadId={lead.id}
+            className="max-md:min-w-0 max-md:px-1.5 max-sm:text-[0.8125rem]"
+          />
           <Button
             type="button"
             variant="outline"
-            className="h-11"
+            className="max-md:min-w-0 max-md:gap-1 max-md:px-1.5 max-sm:text-[0.8125rem]"
             onClick={() => setForm('tarefa')}
           >
             <Plus aria-hidden />
@@ -387,7 +391,7 @@ export function AcoesLead({ lead }: { lead: LeadParaAcoes }) {
                 type="button"
                 variant="outline"
                 size="icon"
-                className="size-11"
+                className="denso:size-9 size-11"
                 aria-label="Mais ações"
               >
                 <MoreHorizontal aria-hidden />

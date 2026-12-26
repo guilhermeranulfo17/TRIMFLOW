@@ -50,7 +50,7 @@ export function ListaAgenda({
               className="rounded-card bg-card hover:bg-accent/40 w-full border p-3 text-left"
             >
               <span className="mb-2 flex items-center justify-between gap-2">
-                <span className="font-bold">
+                <span className="font-semibold">
                   {formatData(data)}{' '}
                   <span className="text-muted-foreground font-normal">{diaDaSemana(data)}</span>
                 </span>

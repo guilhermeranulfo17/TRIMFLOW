@@ -2,8 +2,11 @@ import { Wallet } from 'lucide-react';
 import type { Metadata } from 'next';
 import { ChamadaModulo } from '@/components/app/solucoes/chamada-modulo';
 import Link from 'next/link';
+import { AbasUrl } from '@/components/app/abas-url';
 import { SeloFinanceiro } from '@/components/app/financeiro/selo-financeiro';
 import { EmptyState } from '@/components/app/empty-state';
+import { FaixaIndicadores } from '@/components/app/indicadores';
+import { CabecalhoLista, CLASSE_LINHA, CLASSE_LISTA } from '@/components/app/lista';
 import { PendenteLink } from '@/components/app/pendente-link';
 import { TituloPagina } from '@/components/app/titulo-pagina';
 import { formatData } from '@/domain/dates';
@@ -20,6 +23,8 @@ import { carregarFinanceiro } from '@/server/financeiro/carregar';
 export const metadata: Metadata = { title: 'Financeiro' };
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+
+const COLUNAS = 'lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1.3fr)_minmax(0,1.6fr)_8rem_8rem_6.5rem]';
 
 /** Financeiro (só o dono): o que entrou no mês, o que vence em 30 dias, o atrasado e cada festa. */
 export default async function FinanceiroPage({ searchParams }: Props) {
@@ -39,45 +44,41 @@ export default async function FinanceiroPage({ searchParams }: Props) {
   ];
 
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-4">
-      <TituloPagina>Financeiro</TituloPagina>
-      <dl className="grid grid-cols-2 gap-3 md:grid-cols-4" data-testid="resumo-financeiro">
+    <div className="flex flex-col gap-4">
+      <TituloPagina
+        className="mb-0"
+        descricao="O que entrou, o que vence e o que falta em cada festa."
+      >
+        Financeiro
+      </TituloPagina>
+      <FaixaIndicadores className="grid-cols-2 lg:grid-cols-4" data-testid="resumo-financeiro">
         {cartoes.map(([rotulo, valor, cor, id]) => (
-          <div key={id} className="bg-card rounded-card border p-4" data-testid={id}>
+          <dl key={id} className="bg-card flex flex-col gap-1 px-4 py-3.5" data-testid={id}>
             <dt className="text-muted-foreground text-sm">{rotulo}</dt>
-            <dd className={cn('mt-1 text-xl font-bold tabular-nums sm:text-2xl', cor)}>
+            <dd
+              className={cn(
+                'text-xl leading-tight font-semibold tracking-tight tabular-nums sm:text-2xl',
+                cor,
+              )}
+            >
               {formatBRL(valor)}
             </dd>
-          </div>
+          </dl>
         ))}
-      </dl>
+      </FaixaIndicadores>
 
-      <nav aria-label="Filtrar festas" data-testid="filtros-financeiro">
-        <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
-          {FILTROS_FINANCEIRO.map((f) => {
-            const ativo = f === filtro;
-            return (
-              <li key={f} className="shrink-0">
-                <Link
-                  href={f === 'abertos' ? '/app/financeiro' : `/app/financeiro?status=${f}`}
-                  aria-current={ativo ? 'page' : undefined}
-                  className={cn(
-                    'inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors',
-                    ativo ? 'bg-primary text-primary-foreground border-primary' : 'hover:bg-accent',
-                  )}
-                  data-testid={`filtro-financeiro-${f}`}
-                >
-                  {ROTULO_FILTRO_FINANCEIRO[f]}
-                  <span className={cn('text-xs', !ativo && 'text-muted-foreground')}>
-                    {t.contagem[f]}
-                  </span>
-                  <PendenteLink />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+      <AbasUrl
+        rotulo="Filtrar festas"
+        data-testid="filtros-financeiro"
+        abas={FILTROS_FINANCEIRO.map((f) => ({
+          chave: f,
+          href: f === 'abertos' ? '/app/financeiro' : `/app/financeiro?status=${f}`,
+          rotulo: ROTULO_FILTRO_FINANCEIRO[f],
+          ativo: f === filtro,
+          contagem: t.contagem[f],
+          testid: `filtro-financeiro-${f}`,
+        }))}
+      />
 
       {t.festas.length === 0 ? (
         <EmptyState icone={Wallet} titulo="Nada neste filtro">
@@ -85,26 +86,39 @@ export default async function FinanceiroPage({ searchParams }: Props) {
           plano de pagamento e registra o que recebeu.
         </EmptyState>
       ) : (
-        <ul className="bg-card rounded-card divide-y border" data-testid="lista-financeiro">
-          {t.festas.map((f) => {
-            const s = f.situacao;
-            const p = s.proxima;
-            return (
-              <li key={f.reservaId}>
-                <Link
-                  href={`/app/financeiro/${f.reservaId}`}
-                  className="hover:bg-accent/50 flex flex-col gap-1 p-4 transition-colors sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-                  data-testid="item-financeiro"
-                >
-                  <span className="min-w-0">
-                    <span className="block font-semibold break-words">{f.cliente}</span>
-                    <span className="text-muted-foreground block text-sm">
-                      Festa {formatData(f.data)}
+        <div className={CLASSE_LISTA}>
+          <CabecalhoLista
+            className={COLUNAS}
+            colunas={[
+              { rotulo: 'Cliente' },
+              { rotulo: 'Festa' },
+              { rotulo: 'Próximo passo' },
+              { rotulo: 'Recebido', direita: true },
+              { rotulo: 'Falta', direita: true },
+              { rotulo: 'Situação', direita: true },
+            ]}
+          />
+          <ul className="divide-y" data-testid="lista-financeiro">
+            {t.festas.map((f) => {
+              const s = f.situacao;
+              const p = s.proxima;
+              return (
+                <li key={f.reservaId}>
+                  <Link
+                    href={`/app/financeiro/${f.reservaId}`}
+                    className={cn(CLASSE_LINHA, COLUNAS)}
+                    data-testid="item-financeiro"
+                  >
+                    <span className="font-medium break-words">{f.cliente}</span>
+                    <span className="text-muted-foreground order-3 text-sm lg:order-none">
+                      {' '}
+                      <span className="lg:hidden">Festa </span>
+                      {formatData(f.data)}
                       {f.tipoEvento && ` · ${f.tipoEvento}`}
                     </span>
                     <span
                       className={cn(
-                        'block text-sm',
+                        'order-5 text-sm lg:order-none',
                         s.status === 'atrasado' ? 'text-erro font-medium' : 'text-muted-foreground',
                       )}
                     >
@@ -116,24 +130,27 @@ export default async function FinanceiroPage({ searchParams }: Props) {
                             ? 'Monte o plano de pagamento'
                             : 'Tudo pago'}
                     </span>
-                  </span>
-                  <span className="flex shrink-0 items-center gap-3">
-                    <span className="text-right text-sm tabular-nums">
-                      <span className="block font-semibold">
-                        {formatBRL(s.recebidoCentavos)} de {formatBRL(s.totalCentavos)}
-                      </span>
-                      <span className="text-muted-foreground block">
-                        falta {formatBRL(s.saldoCentavos)}
+                    <span className="order-4 text-right text-sm tabular-nums lg:order-none">
+                      <span className="font-medium">{formatBRL(s.recebidoCentavos)}</span>
+                      <span className="text-muted-foreground lg:block lg:text-xs">
+                        {' '}
+                        de {formatBRL(s.totalCentavos)}
                       </span>
                     </span>
-                    <SeloFinanceiro status={s.status} />
-                    <PendenteLink />
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+                    <span className="text-muted-foreground order-6 text-right text-sm tabular-nums lg:order-none">
+                      <span className="lg:hidden">falta </span>
+                      {formatBRL(s.saldoCentavos)}
+                    </span>
+                    <span className="order-2 flex items-center justify-end gap-2 lg:order-none">
+                      <SeloFinanceiro status={s.status} />
+                      <PendenteLink />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       )}
       <ChamadaModulo
         codigo="orkpay"

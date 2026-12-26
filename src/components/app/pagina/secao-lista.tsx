@@ -74,7 +74,7 @@ export function SecaoDepoimentos({ inicial }: { inicial: DepoimentosEntrada['ite
         }}
       >
         {(f, i) => (
-          <div className="rounded-card space-y-3 border p-3" data-testid="depoimento-editor">
+          <div className="space-y-3 p-3" data-testid="depoimento-editor">
             <div className="grid gap-3 sm:grid-cols-2">
               <Campo
                 id={`dep-nome-${i}`}
@@ -173,14 +173,14 @@ export function SecaoPerguntas({
       sujo={form.formState.isDirty}
     >
       {automaticas.length > 0 && (
-        <details className="rounded-card bg-muted/50 border p-3 text-sm">
+        <details className="rounded-control bg-muted/50 border p-3 text-sm">
           <summary className="cursor-pointer font-medium">
             {automaticas.length} perguntas automáticas
           </summary>
           <ul className="mt-2 space-y-2">
             {automaticas.map((p) => (
               <li key={p.pergunta}>
-                <p className="font-semibold">{p.pergunta}</p>
+                <p className="font-medium">{p.pergunta}</p>
                 <p className="text-muted-foreground">{p.resposta}</p>
               </li>
             ))}
@@ -198,7 +198,7 @@ export function SecaoPerguntas({
         }}
       >
         {(f, i) => (
-          <div className="rounded-card space-y-3 border p-3" data-testid="pergunta-editor">
+          <div className="space-y-3 p-3" data-testid="pergunta-editor">
             <Campo id={`perg-${i}`} rotulo="Pergunta" erro={lerErro(e, `itens.${i}.pergunta`)}>
               <Input
                 id={`perg-${i}`}

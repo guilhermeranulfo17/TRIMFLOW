@@ -50,7 +50,7 @@ export default async function NovoContratoPage({ searchParams }: Props) {
       <TituloPagina>Gerar contrato</TituloPagina>
       <p
         role="note"
-        className="rounded-card bg-alerta/10 text-alerta border-alerta/30 mb-4 flex items-start gap-2 border p-3 text-sm font-semibold"
+        className="rounded-card bg-alerta/10 text-alerta border-alerta/30 mb-4 flex items-start gap-2 border p-3 text-sm"
         data-testid="aviso-modelo"
       >
         <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />

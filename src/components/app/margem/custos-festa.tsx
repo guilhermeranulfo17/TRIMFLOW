@@ -21,7 +21,7 @@ import {
 } from '@/server/actions/margem';
 
 const CAMPO =
-  'rounded-control border-input bg-background focus-visible:ring-ring/50 block h-11 w-full border px-3 text-base font-normal focus-visible:ring-[3px] focus-visible:outline-none disabled:opacity-60';
+  'rounded-control border-input bg-card focus-visible:ring-ring/50 block h-11 denso:h-9 w-full border px-3 text-base font-normal md:text-sm focus-visible:ring-[3px] focus-visible:outline-none disabled:opacity-60';
 
 /** Copiar a previsão do pacote para a festa (primeiro passo). */
 export function PrepararFesta({
@@ -56,7 +56,7 @@ export function PrepararFesta({
       }}
       data-testid="preparar-festa"
     >
-      <label className="flex-1 text-sm font-semibold">
+      <label className="flex-1 text-sm font-medium">
         Pacote vendido
         <select
           className={`${CAMPO} mt-1`}
@@ -71,12 +71,12 @@ export function PrepararFesta({
           ))}
         </select>
       </label>
-      <Button type="submit" disabled={pendente} className="min-h-11">
+      <Button type="submit" disabled={pendente} className="denso:min-h-9 min-h-11">
         {pendente && <Loader2 className="size-4 animate-spin" aria-hidden />}
         {substituir ? 'Copiar a previsão de novo' : 'Copiar a previsão do pacote'}
       </Button>
       {erro && (
-        <p className="text-erro text-sm font-semibold" role="alert">
+        <p className="text-erro text-sm font-medium" role="alert">
           {erro}
         </p>
       )}
@@ -141,11 +141,11 @@ export function CustosFesta({
       data-testid="custos-festa"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="titulo-custos" className="font-bold">
+        <h2 id="titulo-custos" className="text-sm font-semibold">
           Custos variáveis da festa
         </h2>
         {fechada && (
-          <span className="bg-sucesso/10 text-sucesso border-sucesso/30 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold">
+          <span className="bg-sucesso/10 text-sucesso inline-flex min-h-5.5 items-center gap-1 rounded-md px-1.5 text-xs font-medium">
             <Lock className="size-3" aria-hidden />
             Fechada
           </span>
@@ -162,7 +162,7 @@ export function CustosFesta({
             key={i}
             className="grid gap-2 rounded-xl border p-3 sm:grid-cols-[1fr_1fr_9rem_9rem_auto] sm:items-end"
           >
-            <label className="text-xs font-semibold">
+            <label className="text-xs font-medium">
               Categoria
               <select
                 className={`${CAMPO} mt-1`}
@@ -177,7 +177,7 @@ export function CustosFesta({
                 ))}
               </select>
             </label>
-            <label className="text-xs font-semibold">
+            <label className="text-xs font-medium">
               Descrição
               <input
                 className={`${CAMPO} mt-1`}
@@ -187,7 +187,7 @@ export function CustosFesta({
                 onChange={(e) => mudar(i, { descricao: e.target.value })}
               />
             </label>
-            <label className="text-xs font-semibold" htmlFor={`previsto-${i}`}>
+            <label className="text-xs font-medium" htmlFor={`previsto-${i}`}>
               Previsto
               <span className="mt-1 block">
                 <CampoDinheiro
@@ -198,7 +198,7 @@ export function CustosFesta({
                 />
               </span>
             </label>
-            <label className="text-xs font-semibold" htmlFor={`realizado-${i}`}>
+            <label className="text-xs font-medium" htmlFor={`realizado-${i}`}>
               Realizado
               <span className="mt-1 block">
                 <CampoDinheiro
@@ -225,7 +225,7 @@ export function CustosFesta({
         ))}
       </ul>
       {erro && (
-        <p className="text-erro text-sm font-semibold" role="alert">
+        <p className="text-erro text-sm font-medium" role="alert">
           {erro}
         </p>
       )}
@@ -234,7 +234,7 @@ export function CustosFesta({
           <Button
             type="button"
             variant="outline"
-            className="min-h-11"
+            className="denso:min-h-9 min-h-11"
             onClick={() =>
               setItens((xs) => [
                 ...xs,
@@ -253,7 +253,7 @@ export function CustosFesta({
           <Button
             type="button"
             variant="outline"
-            className="min-h-11"
+            className="denso:min-h-9 min-h-11"
             disabled={pendente || itens.every((x) => x.realizadoCentavos !== null)}
             onClick={() => {
               const lista = completarComPrevisto(itens);
@@ -266,7 +266,7 @@ export function CustosFesta({
           </Button>
           <Button
             type="button"
-            className="min-h-11"
+            className="denso:min-h-9 min-h-11"
             disabled={pendente}
             onClick={() => salvar()}
             data-testid="salvar-custos"
@@ -277,7 +277,7 @@ export function CustosFesta({
           <Button
             type="button"
             variant="outline"
-            className="min-h-11"
+            className="denso:min-h-9 min-h-11"
             disabled={pendente}
             onClick={() => rodar(() => fecharFesta(reservaId))}
             data-testid="fechar-festa"
@@ -295,7 +295,7 @@ export function CustosFesta({
             rodar(() => reabrirFesta({ reservaId, motivo }));
           }}
         >
-          <label className="flex-1 text-sm font-semibold">
+          <label className="flex-1 text-sm font-medium">
             Reabrir para corrigir (o motivo fica no histórico)
             <input
               className={`${CAMPO} mt-1`}
@@ -305,7 +305,12 @@ export function CustosFesta({
               placeholder="Ex.: nota do fornecedor chegou depois"
             />
           </label>
-          <Button type="submit" variant="outline" className="min-h-11" disabled={pendente}>
+          <Button
+            type="submit"
+            variant="outline"
+            className="denso:min-h-9 min-h-11"
+            disabled={pendente}
+          >
             <Unlock className="size-4" aria-hidden />
             Reabrir
           </Button>

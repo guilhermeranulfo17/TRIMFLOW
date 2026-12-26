@@ -1,56 +1,45 @@
-import Link from 'next/link';
-import { PERIODOS, type Periodo } from '@/domain/numeros';
 import { cn } from '@/lib/utils';
-import { PendenteLink } from '../pendente-link';
+import { Button } from '@/components/ui/button';
+import { classeCampo } from '@/components/app/form/estilos';
+import { AbasUrl } from '@/components/app/abas-url';
+import { PERIODOS, type Periodo } from '@/domain/numeros';
 
 /** Seletor de período (na URL): atalhos e de/até. Funciona sem JavaScript. */
 export function SeletorPeriodo({ periodo }: { periodo: Periodo }) {
   return (
-    <div className="flex flex-col gap-2">
-      <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label="Período">
-        {PERIODOS.map((p) => (
-          <Link
-            key={p.chave}
-            href={`/app/numeros?periodo=${p.chave}`}
-            aria-current={periodo.chave === p.chave ? 'page' : undefined}
-            className={cn(
-              'inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm font-semibold',
-              periodo.chave === p.chave
-                ? 'bg-foreground text-background border-transparent'
-                : 'hover:bg-accent',
-            )}
-            data-testid={`periodo-${p.chave}`}
-          >
-            {p.rotulo}
-            <PendenteLink className="ml-1.5" />
-          </Link>
-        ))}
-      </nav>
-      <form action="/app/numeros" className="flex flex-wrap items-end gap-2 text-sm">
-        <label className="flex flex-col gap-1">
+    <div className="flex flex-wrap items-end justify-between gap-3">
+      <AbasUrl
+        rotulo="Período"
+        abas={PERIODOS.map((p) => ({
+          chave: p.chave,
+          href: `/app/numeros?periodo=${p.chave}`,
+          rotulo: p.rotulo,
+          ativo: periodo.chave === p.chave,
+          testid: `periodo-${p.chave}`,
+        }))}
+      />
+      <form action="/app/numeros" className="flex flex-wrap items-center gap-2 text-sm">
+        <label className="text-muted-foreground flex items-center gap-2 max-sm:flex-1">
           De
           <input
             type="date"
             name="de"
             defaultValue={periodo.de}
-            className="rounded-control bg-input/30 min-h-11 border px-2"
+            className={cn(classeCampo, 'text-foreground w-auto min-w-0 px-2 max-sm:flex-1')}
           />
         </label>
-        <label className="flex flex-col gap-1">
+        <label className="text-muted-foreground flex items-center gap-2 max-sm:flex-1">
           Até
           <input
             type="date"
             name="ate"
             defaultValue={periodo.ate}
-            className="rounded-control bg-input/30 min-h-11 border px-2"
+            className={cn(classeCampo, 'text-foreground w-auto min-w-0 px-2 max-sm:flex-1')}
           />
         </label>
-        <button
-          type="submit"
-          className="rounded-control hover:bg-accent min-h-11 border px-3 font-semibold"
-        >
+        <Button type="submit" variant="outline">
           Ver
-        </button>
+        </Button>
       </form>
     </div>
   );

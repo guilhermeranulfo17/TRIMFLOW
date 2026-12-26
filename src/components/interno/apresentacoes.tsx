@@ -1,6 +1,7 @@
 'use client';
 
 import { useTransition } from 'react';
+import { buttonVariants } from '@/components/ui/button';
 import { useToast } from '@/components/app/toast';
 import {
   criarApresentacaoInterna,
@@ -8,7 +9,7 @@ import {
   type ResultadoInterno,
 } from '@/server/actions/interno';
 
-const BOTAO = 'rounded-control min-h-11 border px-4 text-sm font-semibold disabled:opacity-60';
+const BOTAO = buttonVariants({ variant: 'outline' });
 
 /** Botões de uma conta de apresentação: criar ou recriar do zero, e entrar como o dono. */
 export function AcoesApresentacao({ chave, existe }: { chave: string; existe: boolean }) {
@@ -28,7 +29,7 @@ export function AcoesApresentacao({ chave, existe }: { chave: string; existe: bo
         <button
           type="button"
           disabled={pendente}
-          className={`${BOTAO} bg-primary text-primary-foreground border-transparent`}
+          className={buttonVariants()}
           onClick={() => rodar(() => entrarApresentacao(chave))}
           data-testid={`entrar-apresentacao-${chave}`}
         >

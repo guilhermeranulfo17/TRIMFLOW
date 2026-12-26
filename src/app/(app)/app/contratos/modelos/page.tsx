@@ -1,4 +1,5 @@
-import { ArrowLeft, Copy, FileText, TriangleAlert } from 'lucide-react';
+import { buttonVariants } from '@/components/ui/button';
+import { Copy, FileText, TriangleAlert } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AlternarModelo } from '@/components/app/contratos/editor-modelo';
@@ -22,26 +23,20 @@ export default async function ModelosContratoPage() {
   const fuso = dono.empresa.fuso;
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-4">
-      <Link
-        href="/app/contratos"
-        className="text-muted-foreground hover:text-foreground inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-semibold"
-      >
-        <ArrowLeft className="size-4" aria-hidden />
-        Contratos
-        <PendenteLink />
-      </Link>
-      <TituloPagina>Modelos de contrato</TituloPagina>
+    <div className="flex max-w-4xl flex-col gap-5">
+      <TituloPagina className="mb-0" voltar={{ href: '/app/contratos', rotulo: 'Contratos' }}>
+        Modelos de contrato
+      </TituloPagina>
       <p
         role="note"
-        className="rounded-card bg-alerta/10 text-alerta border-alerta/30 flex items-start gap-2 border p-3 text-sm font-semibold"
+        className="rounded-card bg-alerta/10 text-alerta border-alerta/30 flex items-start gap-2 border p-3 text-sm"
       >
         <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
         {AVISO_MODELO}
       </p>
 
       <section className="bg-card rounded-card border p-4" aria-labelledby="titulo-meus">
-        <h2 id="titulo-meus" className="font-bold">
+        <h2 id="titulo-meus" className="text-sm font-semibold">
           Do seu buffet
         </h2>
         <p className="text-muted-foreground mt-1 text-sm">
@@ -60,7 +55,7 @@ export default async function ModelosContratoPage() {
                   href={`/app/contratos/modelos/${m.id}`}
                   className="min-w-0 flex-1 hover:underline"
                 >
-                  <span className="block font-semibold break-words">{m.titulo}</span>
+                  <span className="block text-sm font-medium break-words">{m.titulo}</span>
                   <span className="text-muted-foreground block text-sm">
                     {ROTULO_SEGMENTO[m.segmento]} · versão {m.versao} · alterado em{' '}
                     {formatData(m.atualizadoEm, fuso)}
@@ -74,7 +69,7 @@ export default async function ModelosContratoPage() {
       </section>
 
       <section className="bg-card rounded-card border p-4" aria-labelledby="titulo-orkestra">
-        <h2 id="titulo-orkestra" className="font-bold">
+        <h2 id="titulo-orkestra" className="text-sm font-semibold">
           Do Orkestra
         </h2>
         <ul className="mt-3 divide-y">
@@ -83,7 +78,7 @@ export default async function ModelosContratoPage() {
               <span className="flex min-w-0 items-center gap-2">
                 <FileText className="text-muted-foreground size-4 shrink-0" aria-hidden />
                 <span className="min-w-0">
-                  <span className="block font-semibold">{m.titulo}</span>
+                  <span className="block text-sm font-medium">{m.titulo}</span>
                   <span className="text-muted-foreground block text-sm">
                     {ROTULO_SEGMENTO[m.segmento]}
                   </span>
@@ -91,10 +86,10 @@ export default async function ModelosContratoPage() {
               </span>
               <Link
                 href={`/app/contratos/modelos/novo?segmento=${m.segmento}`}
-                className="rounded-control hover:bg-accent inline-flex min-h-11 items-center gap-2 border px-4 text-sm font-semibold"
+                className={buttonVariants({ variant: 'outline' })}
                 data-testid={`copiar-modelo-${m.segmento}`}
               >
-                <Copy className="size-4" aria-hidden />
+                <Copy aria-hidden />
                 Fazer uma cópia
                 <PendenteLink />
               </Link>

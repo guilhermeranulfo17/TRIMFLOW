@@ -1,3 +1,4 @@
+import { buttonVariants } from '@/components/ui/button';
 import { Download, FileText } from 'lucide-react';
 import { qrSvg } from '@/server/divulgacao/qr';
 
@@ -23,7 +24,7 @@ export function QrCodigo({ link }: { link: string }) {
         <a
           href="/app/empresa/link/qr?formato=png"
           download
-          className="rounded-control hover:bg-accent inline-flex min-h-11 items-center gap-2 border px-3 text-sm font-semibold"
+          className={buttonVariants({ variant: 'outline' })}
           data-testid="baixar-qr-png"
         >
           <Download className="size-4" aria-hidden /> Baixar PNG
@@ -31,7 +32,7 @@ export function QrCodigo({ link }: { link: string }) {
         <a
           href="/app/empresa/link/qr?formato=pdf"
           download
-          className="rounded-control hover:bg-accent inline-flex min-h-11 items-center gap-2 border px-3 text-sm font-semibold"
+          className={buttonVariants({ variant: 'outline' })}
           data-testid="baixar-qr-pdf"
         >
           <FileText className="size-4" aria-hidden /> Baixar PDF para imprimir (A4)

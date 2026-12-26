@@ -17,7 +17,7 @@ export function Campo({
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn('space-y-1.5', className)}>
+    <div className={cn('flex flex-col gap-1.5', className)}>
       <label htmlFor={id} className={cn('text-sm font-medium', erro && 'text-destructive')}>
         {rotulo}
       </label>
@@ -45,9 +45,9 @@ export function CampoCheck({
   return (
     <label
       htmlFor={id}
-      className="flex min-h-11 cursor-pointer items-start gap-3 py-2 text-sm has-disabled:cursor-not-allowed"
+      className="denso:min-h-9 flex min-h-11 cursor-pointer items-start gap-2.5 py-2 text-sm has-disabled:cursor-not-allowed"
     >
-      <input id={id} type="checkbox" className="accent-primary mt-0.5 size-5 shrink-0" {...props} />
+      <input id={id} type="checkbox" className="mt-px" {...props} />
       <span>
         <span className="font-medium">{rotulo}</span>
         {dica && <span className="text-muted-foreground block text-xs">{dica}</span>}

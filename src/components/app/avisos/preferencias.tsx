@@ -63,10 +63,10 @@ export function PreferenciasAvisos({
         <table className="w-full text-sm" data-testid="canais-por-tipo">
           <thead>
             <tr className="text-muted-foreground text-left text-xs">
-              <th className="py-2 font-semibold">Aviso</th>
-              <th className="w-16 py-2 text-center font-semibold">Painel</th>
-              <th className="w-16 py-2 text-center font-semibold">Celular</th>
-              <th className="w-20 py-2 text-center font-semibold">WhatsApp</th>
+              <th className="py-2 font-medium">Aviso</th>
+              <th className="w-16 py-2 text-center font-medium">Painel</th>
+              <th className="w-16 py-2 text-center font-medium">Celular</th>
+              <th className="w-20 py-2 text-center font-medium">WhatsApp</th>
             </tr>
           </thead>
           <tbody className="divide-y">
@@ -80,10 +80,10 @@ export function PreferenciasAvisos({
                   return (
                     <td key={c} className="text-center">
                       {pode ? (
-                        <label className="inline-grid size-11 cursor-pointer place-items-center">
+                        <label className="denso:size-9 inline-grid size-11 cursor-pointer place-items-center">
                           <input
                             type="checkbox"
-                            className="accent-primary size-5"
+                            className="shrink-0"
                             checked={canais[t]?.includes(c) ?? false}
                             onChange={() => alternar(t, c)}
                             aria-label={`${ROTULO_TIPO_AVISO[t]} no ${ROTULO_CANAL[c]}`}
@@ -102,7 +102,7 @@ export function PreferenciasAvisos({
       </div>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="font-semibold">Horário de silêncio</legend>
+        <legend className="text-sm font-semibold">Horário de silêncio</legend>
         <p className="text-muted-foreground text-sm">
           Nesse horário, celular e WhatsApp esperam; o aviso aparece no painel na hora. O resumo do
           dia não espera.
@@ -132,10 +132,10 @@ export function PreferenciasAvisos({
       </fieldset>
 
       {dono && (
-        <label className="flex min-h-11 items-center gap-3 text-sm">
+        <label className="denso:min-h-9 flex min-h-11 items-center gap-3 text-sm">
           <input
             type="checkbox"
-            className="accent-primary size-5"
+            className="shrink-0"
             checked={receber}
             onChange={(e) => setReceber(e.target.checked)}
           />

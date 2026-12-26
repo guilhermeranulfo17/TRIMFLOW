@@ -1,3 +1,4 @@
+import { TituloSecao } from '@/components/app/titulo-pagina';
 import { asc } from 'drizzle-orm';
 import { Plus } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -27,15 +28,9 @@ function Cabecalho({
   acao?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-3">
-      <div className="min-w-0">
-        <h2 id={id} className="text-lg font-bold">
-          {titulo}
-        </h2>
-        <p className="text-muted-foreground text-sm">{descricao}</p>
-      </div>
-      {acao}
-    </div>
+    <TituloSecao id={id} descricao={descricao} acao={acao}>
+      {titulo}
+    </TituloSecao>
   );
 }
 
@@ -101,7 +96,7 @@ export default async function CatalogoPage() {
 
       {catalogoVazio && !somenteLeitura && (
         <section className="rounded-card bg-accent/40 space-y-3 border p-4">
-          <h2 className="font-bold">Comece mais rápido</h2>
+          <h2 className="text-sm font-semibold">Comece mais rápido</h2>
           <p className="text-muted-foreground text-sm">
             Carregue um catálogo de exemplo do seu segmento (pacotes, opcionais, turnos e regras) e
             depois ajuste nomes e preços. Ou crie seu primeiro pacote do zero.

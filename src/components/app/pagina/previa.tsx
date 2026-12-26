@@ -110,7 +110,7 @@ export function PreviaPagina({ slug }: { slug: string }) {
       <aside className="hidden lg:block" aria-label="Prévia">
         <div className="bg-card rounded-card sticky top-20 flex h-[calc(100dvh-7rem)] flex-col overflow-hidden border">
           <div className="flex items-center justify-between gap-2 border-b px-3 py-2">
-            <p className="text-sm font-semibold">Prévia</p>
+            <p className="text-sm font-medium">Prévia</p>
             {controles}
           </div>
           <div className="bg-muted min-h-0 flex-1 overflow-hidden">
@@ -140,7 +140,7 @@ export function PreviaPagina({ slug }: { slug: string }) {
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b px-3 py-2">
-            <p className="text-sm font-semibold">Prévia</p>
+            <p className="text-sm font-medium">Prévia</p>
             <Button
               type="button"
               size="icon"

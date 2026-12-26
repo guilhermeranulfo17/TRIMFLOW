@@ -20,7 +20,7 @@ export function BottomNav({
   return (
     <nav
       aria-label="Principal"
-      className="bg-sidebar fixed inset-x-0 bottom-0 z-30 rounded-t-[22px] border-t pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="bg-sidebar/95 fixed inset-x-0 bottom-0 z-30 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
       <ul className={cn('grid', itens.length > 4 ? 'grid-cols-5' : 'grid-cols-4')}>
         {itens.map(({ href, rotulo, curto, icone: Icone }) => {
@@ -32,20 +32,20 @@ export function BottomNav({
                 aria-current={ativo ? 'page' : undefined}
                 aria-label={rotulo}
                 className={cn(
-                  'flex h-16 flex-col items-center justify-center gap-1 px-1 text-[11px] leading-tight font-semibold',
+                  'flex h-15 flex-col items-center justify-center gap-1 px-1 text-[11px] leading-tight font-medium',
                   ativo ? 'text-foreground' : 'text-muted-foreground',
                 )}
               >
                 <span
                   className={cn(
-                    'relative grid h-7 w-12 place-items-center rounded-full transition-colors',
-                    ativo && 'bg-primary text-primary-foreground',
+                    'relative grid h-6 w-12 place-items-center transition-colors',
+                    ativo && 'text-primary-texto',
                   )}
                 >
-                  <Icone className="size-5" aria-hidden />
+                  <Icone className="size-5.5" strokeWidth={ativo ? 2 : 1.75} aria-hidden />
                   <BadgePendencia
                     quantidade={badges[href] ?? 0}
-                    className="absolute -top-2 -right-3"
+                    className="bg-alerta text-background absolute -top-1.5 right-0 min-w-4 text-[10px] leading-4"
                   />
                 </span>
                 <span className="flex max-w-full items-center gap-1 truncate">

@@ -1,5 +1,7 @@
 'use client';
 
+import { cn } from '@/lib/utils';
+import { classeCampo } from '@/components/app/form/estilos';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { Campo } from '@/components/app/form/campo';
@@ -62,7 +64,7 @@ export function RetencaoLeads({ meses }: { meses: number }) {
           id="retencao"
           value={valor}
           onChange={(e) => setValor(Number(e.target.value))}
-          className="border-input bg-background rounded-control h-11 w-full max-w-xs border px-3 text-sm"
+          className={cn(classeCampo, 'max-w-xs')}
         >
           {PRAZOS.map((p) => (
             <option key={p.meses} value={p.meses}>
@@ -89,7 +91,7 @@ export function ExclusaoConta({ agendadaPara }: { agendadaPara: string | null })
         className="rounded-card border-erro/30 bg-erro/10 flex flex-col gap-3 border p-4"
         data-testid="exclusao-agendada"
       >
-        <h2 className="text-erro font-bold">Exclusão da conta agendada para {agendadaPara}</h2>
+        <h2 className="text-erro font-semibold">Exclusão da conta agendada para {agendadaPara}</h2>
         <p className="text-sm">
           Até lá a conta fica em modo leitura e você pode baixar seus dados. Nesse dia apagamos
           tudo: leads, orçamentos, agenda, fotos e os acessos da sua equipe. Mudou de ideia?
@@ -117,6 +119,7 @@ export function ExclusaoConta({ agendadaPara }: { agendadaPara: string | null })
       }}
       salvando={pendente}
       textoBotao="Excluir a conta"
+      perigo
     >
       <Campo
         id="confirmacao-excluir"

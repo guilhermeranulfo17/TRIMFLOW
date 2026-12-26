@@ -10,7 +10,7 @@ import { apagarDadosDoLead } from '@/server/actions/lgpd';
 import { useAcao } from './acoes-lead';
 
 const LINK =
-  'border-input bg-card hover:bg-muted rounded-control inline-flex min-h-11 items-center gap-2 border px-3 text-sm font-semibold';
+  'border-input bg-card hover:bg-muted rounded-control inline-flex min-h-11 denso:min-h-9 items-center gap-2 border px-3 text-sm font-medium';
 
 /**
  * LGPD no detalhe do lead (só o dono): exportar os dados para o titular (JSON e CSV) e apagar a
@@ -22,8 +22,12 @@ export function PrivacidadeLead({ leadId, anonimizado }: { leadId: string; anoni
   const { executar, executando, campos } = useAcao();
 
   return (
-    <section aria-labelledby="titulo-privacidade" data-testid="privacidade-lead">
-      <h2 id="titulo-privacidade" className="font-bold">
+    <section
+      aria-labelledby="titulo-privacidade"
+      className="bg-card rounded-card border p-4"
+      data-testid="privacidade-lead"
+    >
+      <h2 id="titulo-privacidade" className="text-sm font-semibold">
         Privacidade (LGPD)
       </h2>
       <p className="text-muted-foreground mt-1 text-sm">

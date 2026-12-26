@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useToast } from '@/components/app/toast';
 import { IconeWhatsApp } from '@/components/publico/icone-whatsapp';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { formatDataHora } from '@/domain/dates';
 import { numeroProposta } from '@/domain/proposta/arquivo';
 import {
@@ -15,7 +15,7 @@ import {
 } from '@/server/actions/orcamentos';
 
 const ACAO =
-  'rounded-control inline-flex min-h-12 w-full items-center justify-center gap-2 border px-4 font-semibold transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';
+  'rounded-control inline-flex bg-card min-h-12 denso:min-h-10 w-full text-sm items-center justify-center gap-2 border px-4 font-medium transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';
 
 /** Depois de salvar: enviar pelo WhatsApp, copiar o link, baixar o PDF ou pré-reservar. */
 export function SaidasOrcamento({
@@ -54,10 +54,10 @@ export function SaidasOrcamento({
   }
 
   return (
-    <div className="mx-auto flex max-w-md flex-col gap-4" data-testid="saidas-orcamento">
+    <div className="flex max-w-md flex-col gap-3" data-testid="saidas-orcamento">
       <div className="bg-card rounded-card border p-5 text-center">
-        <CircleCheck className="text-primary-texto mx-auto size-10" aria-hidden />
-        <h2 className="mt-2 text-xl font-extrabold">
+        <CircleCheck className="text-primary-texto mx-auto size-8" aria-hidden />
+        <h2 className="mt-2 text-lg font-semibold tracking-[-0.01em]">
           Orçamento nº {numeroProposta(salvo.numero)}
           {salvo.versao > 1 ? ` · versão ${salvo.versao}` : ''} salvo
         </h2>
@@ -67,7 +67,7 @@ export function SaidasOrcamento({
             href={salvo.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-primary-texto font-semibold underline-offset-2 hover:underline"
+            className="text-primary-texto font-medium underline-offset-2 hover:underline"
             data-testid="link-proposta"
           >
             {salvo.link.replace(/^https?:\/\//, '')}
@@ -81,7 +81,7 @@ export function SaidasOrcamento({
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => void marcarOrcamentoEnviado(salvo.id, 'whatsapp')}
-          className="bg-primary text-primary-foreground hover:bg-primary-hover inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 font-bold"
+          className={buttonVariants({ size: 'lg', className: 'w-full' })}
         >
           <IconeWhatsApp />
           Enviar pelo WhatsApp
@@ -110,7 +110,7 @@ export function SaidasOrcamento({
       </a>
       {reservadoAte ? (
         <p
-          className="rounded-control bg-primary/10 text-primary-texto p-3 text-center text-sm font-semibold"
+          className="rounded-control bg-primary/10 text-primary-texto p-3 text-center text-sm font-medium"
           role="status"
         >
           Pré-reservado até {formatDataHora(reservadoAte, fuso)}. Está na Agenda.

@@ -1,4 +1,5 @@
 import type { Tema } from '@/domain/tema';
+import { BotaoOrcamento } from './botao-orcamento';
 import { Logo } from './logo';
 import { UserMenu } from './user-menu';
 
@@ -13,14 +14,15 @@ export function AppHeader({
   usuario: { nome: string; email: string; perfil: 'dono' | 'vendedor'; tema: Tema };
 }) {
   return (
-    <header className="bg-background/90 sticky top-0 z-20 flex h-16 items-center justify-between gap-3 px-4 backdrop-blur md:px-8">
+    <header className="bg-background/90 sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between gap-3 border-b px-4 backdrop-blur md:px-8">
       <div className="flex min-w-0 items-center gap-3">
-        <Logo compacto className="md:hidden" />
-        <p className="truncate text-base font-bold" data-testid="nome-buffet">
+        <Logo compacto className="md:hidden [&_svg]:size-7" />
+        <p className="truncate text-sm font-medium" data-testid="nome-buffet">
           {nomeBuffet}
         </p>
       </div>
-      <div className="flex items-center gap-1">
+      <div className="flex shrink-0 items-center gap-1">
+        <BotaoOrcamento lugar="cabecalho" />
         {sino}
         <UserMenu {...usuario} />
       </div>

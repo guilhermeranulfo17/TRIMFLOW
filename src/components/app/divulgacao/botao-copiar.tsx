@@ -33,7 +33,7 @@ export function BotaoCopiar({
         }
       }}
       className={cn(
-        'rounded-control hover:bg-accent inline-flex min-h-11 shrink-0 items-center gap-1.5 border px-3 text-sm font-semibold',
+        'rounded-control hover:bg-accent denso:min-h-9 inline-flex min-h-11 shrink-0 items-center gap-1.5 border px-3 text-sm font-medium',
         className,
       )}
       aria-label={rotuloAcessivel}

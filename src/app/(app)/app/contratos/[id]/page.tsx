@@ -1,10 +1,11 @@
-import { ArrowLeft, CircleCheck, CircleX, FileX2, Info, TriangleAlert } from 'lucide-react';
+import { CircleCheck, CircleX, FileX2, Info, TriangleAlert } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AcoesContrato, VerCpf } from '@/components/app/contratos/acoes-contrato';
 import { SeloStatusContrato } from '@/components/app/contratos/selo-contrato';
 import { EmptyState } from '@/components/app/empty-state';
-import { PendenteLink } from '@/components/app/pendente-link';
+import { Selo } from '@/components/app/selo';
+import { TituloPagina } from '@/components/app/titulo-pagina';
 import { TextoContrato } from '@/components/contrato/texto-contrato';
 import { podeEscrever } from '@/domain/cobranca/situacao';
 import { formatData, formatDataHora } from '@/domain/dates';
@@ -66,7 +67,7 @@ function Resumo({ c }: { c: DetalheContrato }) {
         .map(([k, v]) => (
           <div key={k} className="min-w-0">
             <dt className="text-muted-foreground">{k}</dt>
-            <dd className="font-semibold break-words">{v}</dd>
+            <dd className="font-medium break-words">{v}</dd>
           </div>
         ))}
     </dl>
@@ -84,7 +85,7 @@ export default async function ContratoPage({ params }: Props) {
     return (
       <EmptyState icone={FileX2} titulo="Contrato não encontrado">
         Ele pode ter sido apagado junto com o cliente. Volte para a{' '}
-        <Link href="/app/contratos" className="text-primary-texto font-semibold underline">
+        <Link href="/app/contratos" className="text-primary-texto font-medium underline">
           lista de contratos
         </Link>
         .
@@ -95,46 +96,42 @@ export default async function ContratoPage({ params }: Props) {
   const somenteLeitura = dono.empresa.demo || !podeEscrever(dono.empresa.situacao);
 
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-4">
-      <Link
-        href="/app/contratos"
-        className="text-muted-foreground hover:text-foreground inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-semibold"
+    <div className="flex flex-col gap-5">
+      <TituloPagina
+        className="mb-0"
+        voltar={{ href: '/app/contratos', rotulo: 'Contratos' }}
+        selo={
+          <>
+            <SeloStatusContrato status={c.status} />
+            {c.versao > 1 && (
+              <span className="text-muted-foreground text-sm">versão {c.versao}</span>
+            )}
+            {c.ehTeste && <Selo>Teste</Selo>}
+          </>
+        }
+        descricao={
+          <>
+            {c.titulo} ·{' '}
+            {c.clienteNome ? (
+              <Link
+                href={`/app/leads/${c.leadId}`}
+                className="text-foreground font-medium underline-offset-2 hover:underline"
+                data-testid="abrir-lead"
+              >
+                {c.clienteNome}
+              </Link>
+            ) : (
+              'Titular removido'
+            )}
+          </>
+        }
       >
-        <ArrowLeft className="size-4" aria-hidden />
-        Contratos
-        <PendenteLink />
-      </Link>
-
-      <header className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl font-semibold tracking-tight">Contrato {c.codigo}</h1>
-          <SeloStatusContrato status={c.status} />
-          {c.versao > 1 && <span className="text-muted-foreground text-sm">versão {c.versao}</span>}
-          {c.ehTeste && (
-            <span className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-xs font-semibold">
-              Teste
-            </span>
-          )}
-        </div>
-        <p className="text-muted-foreground">
-          {c.titulo} ·{' '}
-          {c.clienteNome ? (
-            <Link
-              href={`/app/leads/${c.leadId}`}
-              className="text-primary-texto font-semibold underline-offset-2 hover:underline"
-              data-testid="abrir-lead"
-            >
-              {c.clienteNome}
-            </Link>
-          ) : (
-            'Titular removido'
-          )}
-        </p>
-      </header>
+        Contrato {c.codigo}
+      </TituloPagina>
 
       {c.status === 'recusado' && (
         <Faixa tom="alerta" icone={TriangleAlert} testid="faixa-ajuste">
-          <p className="font-semibold">
+          <p className="font-medium">
             O cliente pediu ajuste
             {c.recusadoEm && ` em ${formatDataHora(c.recusadoEm, fuso)}`}.
           </p>
@@ -157,7 +154,7 @@ export default async function ContratoPage({ params }: Props) {
               Substituído pelo{' '}
               <Link
                 href={`/app/contratos/${c.substituidoPor.id}`}
-                className="font-semibold underline"
+                className="font-medium underline"
               >
                 contrato {c.substituidoPor.codigo}
               </Link>
@@ -177,7 +174,7 @@ export default async function ContratoPage({ params }: Props) {
       {c.substitui && (
         <Faixa tom="info" icone={Info}>
           Este contrato substitui o{' '}
-          <Link href={`/app/contratos/${c.substitui.id}`} className="font-semibold underline">
+          <Link href={`/app/contratos/${c.substitui.id}`} className="font-medium underline">
             contrato {c.substitui.codigo}
           </Link>
           .
@@ -192,98 +189,109 @@ export default async function ContratoPage({ params }: Props) {
         somenteLeitura={somenteLeitura}
       />
 
-      <section className="bg-card rounded-card border p-4" aria-labelledby="titulo-resumo">
-        <h2 id="titulo-resumo" className="mb-3 font-bold">
-          Resumo da festa
-        </h2>
-        <Resumo c={c} />
-      </section>
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="flex min-w-0 flex-col gap-5">
+          <section className="bg-card rounded-card border p-4" aria-labelledby="titulo-resumo">
+            <h2 id="titulo-resumo" className="mb-3 text-sm font-semibold">
+              Resumo da festa
+            </h2>
+            <Resumo c={c} />
+          </section>
 
-      <section className="bg-card rounded-card border p-4" aria-labelledby="titulo-assinaturas">
-        <h2 id="titulo-assinaturas" className="mb-3 font-bold">
-          Assinaturas
-        </h2>
-        <ul className="grid gap-3 sm:grid-cols-2" data-testid="assinaturas">
-          {(['buffet', 'cliente'] as const).map((parte) => {
-            const a = c.assinaturas.find((x) => x.parte === parte);
-            return (
-              <li key={parte} className="rounded-control border p-3 text-sm">
-                <p className="text-muted-foreground text-xs font-semibold uppercase">
-                  {parte === 'buffet' ? 'Buffet' : 'Cliente'}
-                </p>
-                {a ? (
-                  <>
-                    <p className="font-semibold break-words">{a.nome}</p>
-                    {a.representa && <p className="text-muted-foreground">por {a.representa}</p>}
-                    {a.documento && (
-                      <p className="flex flex-wrap items-center gap-x-2">
-                        <span className="tabular-nums">{a.documento}</span>
-                        {a.temCpf && <VerCpf id={c.id} />}
-                      </p>
+          <section className="bg-card rounded-card border p-4" aria-labelledby="titulo-assinaturas">
+            <h2 id="titulo-assinaturas" className="mb-3 text-sm font-semibold">
+              Assinaturas
+            </h2>
+            <ul
+              className="grid gap-y-4 divide-y sm:grid-cols-2 sm:divide-x sm:divide-y-0"
+              data-testid="assinaturas"
+            >
+              {(['buffet', 'cliente'] as const).map((parte) => {
+                const a = c.assinaturas.find((x) => x.parte === parte);
+                return (
+                  <li
+                    key={parte}
+                    className="space-y-0.5 text-sm not-first:pt-4 sm:not-first:pt-0 sm:not-first:pl-4"
+                  >
+                    <p className="text-muted-foreground text-xs font-medium">
+                      {parte === 'buffet' ? 'Buffet' : 'Cliente'}
+                    </p>
+                    {a ? (
+                      <>
+                        <p className="font-medium break-words">{a.nome}</p>
+                        {a.representa && (
+                          <p className="text-muted-foreground">por {a.representa}</p>
+                        )}
+                        {a.documento && (
+                          <p className="flex flex-wrap items-center gap-x-2">
+                            <span className="tabular-nums">{a.documento}</span>
+                            {a.temCpf && <VerCpf id={c.id} />}
+                          </p>
+                        )}
+                        <p>{formatDataHora(a.assinadoEm, fuso)}</p>
+                        <p className="text-muted-foreground">
+                          {a.metodo === 'aceite_com_codigo'
+                            ? 'Aceite com código por e-mail'
+                            : 'Aceite eletrônico'}
+                        </p>
+                        <p className={a.confere ? 'text-sucesso' : 'text-erro'}>
+                          {a.confere ? 'Texto assinado confere' : 'Texto assinado não confere'}
+                        </p>
+                      </>
+                    ) : (
+                      <p className="text-muted-foreground">Ainda não assinou.</p>
                     )}
-                    <p>{formatDataHora(a.assinadoEm, fuso)}</p>
-                    <p className="text-muted-foreground">
-                      {a.metodo === 'aceite_com_codigo'
-                        ? 'Aceite com código por e-mail'
-                        : 'Aceite eletrônico'}
-                    </p>
-                    <p className={a.confere ? 'text-sucesso' : 'text-erro'}>
-                      {a.confere ? 'Texto assinado confere' : 'Texto assinado não confere'}
-                    </p>
-                  </>
-                ) : (
-                  <p className="text-muted-foreground">Ainda não assinou.</p>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
 
-      {c.linhaDoTempo.length > 0 && (
-        <section className="bg-card rounded-card border p-4" aria-labelledby="titulo-historico">
-          <h2 id="titulo-historico" className="mb-3 font-bold">
-            Histórico
-          </h2>
-          <ol className="flex flex-col gap-3" data-testid="historico-contrato">
-            {c.linhaDoTempo.map((e, i) => (
-              <li key={i} className="flex gap-3 text-sm">
-                <span
-                  className={cn(
-                    'mt-1.5 size-2 shrink-0 rounded-full',
-                    e.destaque ? 'bg-primary' : 'bg-muted-foreground/40',
-                  )}
-                  aria-hidden
-                />
-                <span className="min-w-0">
-                  <span className={cn('block', e.destaque && 'font-semibold')}>{e.texto}</span>
-                  <span className="text-muted-foreground block text-xs">
-                    {formatDataHora(e.quando, fuso)}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
-      <details className="bg-card rounded-card group border p-4">
-        <summary className="flex min-h-11 cursor-pointer items-center font-bold">
-          Texto do contrato
-        </summary>
-        <div className="mt-3">
-          {c.anonimizado ? (
-            <p className="text-muted-foreground text-sm">
-              Os dados do cliente foram removidos (LGPD). O texto não fica mais disponível.
-            </p>
-          ) : (
-            <TextoContrato texto={c.texto} />
-          )}
-          <p className="text-muted-foreground mt-4 text-xs break-all">
-            Impressão digital (SHA-256): {c.hash}
-          </p>
+          <details className="bg-card rounded-card group border p-4">
+            <summary className="denso:min-h-9 flex min-h-11 cursor-pointer items-center text-sm font-semibold">
+              Texto do contrato
+            </summary>
+            <div className="mt-3">
+              {c.anonimizado ? (
+                <p className="text-muted-foreground text-sm">
+                  Os dados do cliente foram removidos (LGPD). O texto não fica mais disponível.
+                </p>
+              ) : (
+                <TextoContrato texto={c.texto} />
+              )}
+              <p className="text-muted-foreground mt-4 text-xs break-all">
+                Impressão digital (SHA-256): {c.hash}
+              </p>
+            </div>
+          </details>
         </div>
-      </details>
+        {c.linhaDoTempo.length > 0 && (
+          <section className="bg-card rounded-card border p-4" aria-labelledby="titulo-historico">
+            <h2 id="titulo-historico" className="mb-3 text-sm font-semibold">
+              Histórico
+            </h2>
+            <ol className="flex flex-col gap-3" data-testid="historico-contrato">
+              {c.linhaDoTempo.map((e, i) => (
+                <li key={i} className="flex gap-3 text-sm">
+                  <span
+                    className={cn(
+                      'mt-1.5 size-2 shrink-0 rounded-full',
+                      e.destaque ? 'bg-primary' : 'bg-muted-foreground/40',
+                    )}
+                    aria-hidden
+                  />
+                  <span className="min-w-0">
+                    <span className={cn('block', e.destaque && 'font-medium')}>{e.texto}</span>
+                    <span className="text-muted-foreground block text-xs">
+                      {formatDataHora(e.quando, fuso)}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+      </div>
     </div>
   );
 }

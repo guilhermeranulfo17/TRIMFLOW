@@ -33,6 +33,30 @@
   }
 }
 
+/*
+ * Densidade do painel (§101): alvo de toque de 44px no celular e no tablet; no computador (mouse),
+ * controles mais baixos. Use `min-h-11 denso:min-h-9`. Fora do painel não muda nada.
+ */
+@custom-variant denso {
+  @media (width >= 48rem) and (pointer: fine) {
+    &:where(:root:has([data-painel]) *) {
+      @slot;
+    }
+  }
+}
+
+/*
+ * Fonte da interface (§101): Instrument Sans na Orkestra (site, acesso, painel e documentos) e
+ * Manrope nas páginas do buffet (a mesma do PDF). Cada layout carrega só a sua (lib/fontes.ts); o
+ * nome entra direto aqui porque diálogos e menus abrem no body, fora do layout.
+ */
+:root {
+  --fonte-ui: 'Manrope', 'Manrope Fallback', ui-sans-serif, system-ui, sans-serif;
+}
+:root:has([data-painel], [data-acesso], [data-landing], [data-orkestra-claro]) {
+  --fonte-ui: 'Instrument Sans', 'Instrument Sans Fallback', ui-sans-serif, system-ui, sans-serif;
+}
+
 /* Claro neutro: página pública do buffet, orçamento e proposta (cor padrão do buffet: verde-petróleo) */
 :root,
 .tema-claro {
@@ -84,104 +108,104 @@
   --quente: #9a3412;
 }
 
-/* Escuro da marca: grafite, cartões arredondados, verde-limão de destaque, botões em pílula */
+/* Escuro da marca: grafite levemente esverdeado, linhas finas e o limão só na ação e no dado principal */
 .dark,
 :root:has([data-acesso]),
 :root:has([data-landing]),
 :root:has([data-painel]:not([data-tema='claro'], [data-tema='sistema'])) {
   color-scheme: dark;
-  --radius-card: 22px;
-  --radius-control: 14px;
-  --radius-botao: 9999px;
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-botao: 8px;
 
-  --background: #0c0c0c;
-  --foreground: #f4f4f2;
+  --background: #0d0e0d;
+  --foreground: #f1f2ef;
 
-  --card: #1a1a1a;
-  --card-foreground: #f4f4f2;
-  --popover: #1f1f1f;
-  --popover-foreground: #f4f4f2;
+  --card: #141614;
+  --card-foreground: #f1f2ef;
+  --popover: #1a1c1a;
+  --popover-foreground: #f1f2ef;
 
   --primary: #b2f759;
   --primary-hover: #c2fa7a;
-  --primary-foreground: #0c0c0c;
+  --primary-foreground: #0d0e0d;
   --primary-texto: #b2f759;
 
-  --secondary: #2a2a2a;
-  --secondary-foreground: #f4f4f2;
+  --secondary: #222422;
+  --secondary-foreground: #f1f2ef;
 
-  --muted: #232323;
-  --muted-foreground: #a0a09c;
+  --muted: #1b1d1b;
+  --muted-foreground: #989c95;
 
-  --accent: #2a2a2a;
-  --accent-foreground: #f4f4f2;
+  --accent: #1f221f;
+  --accent-foreground: #f1f2ef;
 
   --destructive: #ef5350;
-  --destructive-foreground: #0c0c0c;
+  --destructive-foreground: #0d0e0d;
 
   --success: #b2f759;
 
-  --border: #2c2c2c;
-  --input: #3a3a3a;
+  --border: #242724;
+  --input: #333733;
   --ring: #b2f759;
 
-  --sidebar: #141414;
-  --sidebar-foreground: #f4f4f2;
+  --sidebar: #0a0b0a;
+  --sidebar-foreground: #f1f2ef;
 
-  --destaque: #f4f4f2;
-  --destaque-foreground: #0c0c0c;
+  --destaque: #f1f2ef;
+  --destaque-foreground: #0d0e0d;
 
-  --alerta: #fcd34d;
-  --erro: #fb7185;
-  --sucesso: #4ade80;
-  --info: #7dd3fc;
-  --quente: #fb923c;
+  --alerta: #f5c451;
+  --erro: #f87f8c;
+  --sucesso: #5bd28a;
+  --info: #7cc4ee;
+  --quente: #f59a5a;
 }
 
-/* Claro da marca: fundo off-white (#F4F4EE, o mesmo da landing), cartão branco, botão limão com texto grafite, textos em verde escuro */
+/* Claro da marca: papel quase branco, cartão branco, botão limão com texto grafite, textos em verde escuro */
 :root:has([data-orkestra-claro]),
 :root:has([data-painel][data-tema='claro']) {
   color-scheme: light;
-  --radius-card: 22px;
-  --radius-control: 14px;
-  --radius-botao: 9999px;
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-botao: 8px;
 
-  --background: #f4f4ee;
-  --foreground: #161616;
+  --background: #f8f8f5;
+  --foreground: #151714;
 
   --card: #ffffff;
-  --card-foreground: #161616;
+  --card-foreground: #151714;
   --popover: #ffffff;
-  --popover-foreground: #161616;
+  --popover-foreground: #151714;
 
   --primary: #b2f759;
   --primary-hover: #a3ec45;
-  --primary-foreground: #0c0c0c;
+  --primary-foreground: #0d0e0d;
   --primary-texto: #3f6d0a;
 
-  --secondary: #e9e9e1;
-  --secondary-foreground: #161616;
+  --secondary: #ebece6;
+  --secondary-foreground: #151714;
 
-  --muted: #ebebe4;
-  --muted-foreground: #565a52;
+  --muted: #f1f2ec;
+  --muted-foreground: #5b6057;
 
-  --accent: #e9e9e1;
-  --accent-foreground: #161616;
+  --accent: #eeefe9;
+  --accent-foreground: #151714;
 
   --destructive: #c62828;
   --destructive-foreground: #ffffff;
 
   --success: #15803d;
 
-  --border: #dfdfd6;
-  --input: #c9cdc4;
+  --border: #e3e5dd;
+  --input: #cdd1c6;
   --ring: #3f6d0a;
 
-  --sidebar: #ffffff;
-  --sidebar-foreground: #161616;
+  --sidebar: #f1f2ec;
+  --sidebar-foreground: #151714;
 
-  --destaque: #161616;
-  --destaque-foreground: #f4f4ee;
+  --destaque: #151714;
+  --destaque-foreground: #f8f8f5;
 
   --alerta: #92400e;
   --erro: #b91c1c;
@@ -215,75 +239,75 @@
 @media (prefers-color-scheme: dark) {
   :root:has([data-painel][data-tema='sistema']) {
     color-scheme: dark;
-    --radius-card: 22px;
-    --radius-control: 14px;
-    --radius-botao: 9999px;
-    --background: #0c0c0c;
-    --foreground: #f4f4f2;
-    --card: #1a1a1a;
-    --card-foreground: #f4f4f2;
-    --popover: #1f1f1f;
-    --popover-foreground: #f4f4f2;
+    --radius-card: 12px;
+    --radius-control: 8px;
+    --radius-botao: 8px;
+    --background: #0d0e0d;
+    --foreground: #f1f2ef;
+    --card: #141614;
+    --card-foreground: #f1f2ef;
+    --popover: #1a1c1a;
+    --popover-foreground: #f1f2ef;
     --primary: #b2f759;
     --primary-hover: #c2fa7a;
-    --primary-foreground: #0c0c0c;
+    --primary-foreground: #0d0e0d;
     --primary-texto: #b2f759;
-    --secondary: #2a2a2a;
-    --secondary-foreground: #f4f4f2;
-    --muted: #232323;
-    --muted-foreground: #a0a09c;
-    --accent: #2a2a2a;
-    --accent-foreground: #f4f4f2;
+    --secondary: #222422;
+    --secondary-foreground: #f1f2ef;
+    --muted: #1b1d1b;
+    --muted-foreground: #989c95;
+    --accent: #1f221f;
+    --accent-foreground: #f1f2ef;
     --destructive: #ef5350;
-    --destructive-foreground: #0c0c0c;
+    --destructive-foreground: #0d0e0d;
     --success: #b2f759;
-    --border: #2c2c2c;
-    --input: #3a3a3a;
+    --border: #242724;
+    --input: #333733;
     --ring: #b2f759;
-    --sidebar: #141414;
-    --sidebar-foreground: #f4f4f2;
-    --destaque: #f4f4f2;
-    --destaque-foreground: #0c0c0c;
-    --alerta: #fcd34d;
-    --erro: #fb7185;
-    --sucesso: #4ade80;
-    --info: #7dd3fc;
-    --quente: #fb923c;
+    --sidebar: #0a0b0a;
+    --sidebar-foreground: #f1f2ef;
+    --destaque: #f1f2ef;
+    --destaque-foreground: #0d0e0d;
+    --alerta: #f5c451;
+    --erro: #f87f8c;
+    --sucesso: #5bd28a;
+    --info: #7cc4ee;
+    --quente: #f59a5a;
   }
 }
 
 @media (prefers-color-scheme: light) {
   :root:has([data-painel][data-tema='sistema']) {
     color-scheme: light;
-    --radius-card: 22px;
-    --radius-control: 14px;
-    --radius-botao: 9999px;
-    --background: #f4f4ee;
-    --foreground: #161616;
+    --radius-card: 12px;
+    --radius-control: 8px;
+    --radius-botao: 8px;
+    --background: #f8f8f5;
+    --foreground: #151714;
     --card: #ffffff;
-    --card-foreground: #161616;
+    --card-foreground: #151714;
     --popover: #ffffff;
-    --popover-foreground: #161616;
+    --popover-foreground: #151714;
     --primary: #b2f759;
     --primary-hover: #a3ec45;
-    --primary-foreground: #0c0c0c;
+    --primary-foreground: #0d0e0d;
     --primary-texto: #3f6d0a;
-    --secondary: #e9e9e1;
-    --secondary-foreground: #161616;
-    --muted: #ebebe4;
-    --muted-foreground: #565a52;
-    --accent: #e9e9e1;
-    --accent-foreground: #161616;
+    --secondary: #ebece6;
+    --secondary-foreground: #151714;
+    --muted: #f1f2ec;
+    --muted-foreground: #5b6057;
+    --accent: #eeefe9;
+    --accent-foreground: #151714;
     --destructive: #c62828;
     --destructive-foreground: #ffffff;
     --success: #15803d;
-    --border: #dfdfd6;
-    --input: #c9cdc4;
+    --border: #e3e5dd;
+    --input: #cdd1c6;
     --ring: #3f6d0a;
-    --sidebar: #ffffff;
-    --sidebar-foreground: #161616;
-    --destaque: #161616;
-    --destaque-foreground: #f4f4ee;
+    --sidebar: #f1f2ec;
+    --sidebar-foreground: #151714;
+    --destaque: #151714;
+    --destaque-foreground: #f8f8f5;
     --alerta: #92400e;
     --erro: #b91c1c;
     --sucesso: #166534;
@@ -298,7 +322,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--fonte-ui);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -337,6 +361,14 @@
   --radius-botao: var(--radius-botao);
 }
 
+/* barras fixas do painel começam onde o menu lateral termina (menu aberto ou recolhido) */
+:root:has([data-painel]) {
+  --largura-menu: 14.5rem;
+}
+:root:has([data-recolhido='true']) {
+  --largura-menu: 3.75rem;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -348,6 +380,80 @@
     @apply bg-background text-foreground antialiased;
     overflow-x: hidden;
   }
+  button:not(:disabled),
+  summary,
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* partes do navegador nas cores da Orkestra (nunca no link público, que é do buffet) */
+  :root:has([data-painel], [data-acesso], [data-orkestra-claro]) {
+    accent-color: var(--primary);
+    caret-color: var(--primary-texto);
+    scrollbar-color: var(--input) transparent;
+    scrollbar-width: thin;
+  }
+  :root:has([data-painel], [data-acesso], [data-orkestra-claro]) ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* caixa de seleção e opção: mesmo desenho em todo navegador */
+  :root:has([data-painel], [data-acesso]) input:is([type='checkbox'], [type='radio']) {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
+    border: 1.5px solid var(--input);
+    border-radius: 5px;
+    background-color: var(--card);
+    cursor: pointer;
+    transition:
+      background-color 120ms,
+      border-color 120ms;
+  }
+  :root:has([data-painel], [data-acesso]) input[type='radio'] {
+    border-radius: 999px;
+  }
+  :root:has([data-painel], [data-acesso]) input:is([type='checkbox'], [type='radio']):hover {
+    border-color: var(--muted-foreground);
+  }
+  :root:has([data-painel], [data-acesso]) input:is([type='checkbox'], [type='radio']):checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+  }
+  :root:has([data-painel], [data-acesso]) input:is([type='checkbox'], [type='radio'])::before {
+    content: '';
+    width: 0.625rem;
+    height: 0.625rem;
+    transform: scale(0);
+    background-color: var(--primary-foreground);
+    transition: transform 120ms ease-out;
+  }
+  :root:has([data-painel], [data-acesso]) input[type='checkbox']::before {
+    clip-path: polygon(14% 47%, 0 62%, 40% 100%, 100% 18%, 85% 5%, 39% 70%);
+  }
+  :root:has([data-painel], [data-acesso]) input[type='radio']::before {
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 999px;
+  }
+  :root:has([data-painel], [data-acesso])
+    input:is([type='checkbox'], [type='radio']):checked::before {
+    transform: scale(1);
+  }
+  :root:has([data-painel], [data-acesso]) input:is([type='checkbox'], [type='radio']):disabled {
+    border-color: var(--muted-foreground);
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  :root:has([data-painel], [data-acesso])
+    input:is([type='checkbox'], [type='radio']):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
 }
 
 /*
@@ -355,16 +461,16 @@
  * raios e decorações. Nenhuma cor nova: tudo sai da cor do buffet (components/publico/marca.ts).
  */
 [data-estilo] {
-  --fonte-titulo: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --fonte-titulo: var(--fonte-ui);
   --radius-card: 16px;
   --radius-control: 12px;
   --radius-foto: 12px;
 }
 [data-estilo='festivo'] {
-  --fonte-titulo: var(--font-festivo), var(--font-manrope), ui-sans-serif, sans-serif;
-  --radius-card: 28px;
+  --fonte-titulo: var(--font-festivo), var(--fonte-ui);
+  --radius-card: 20px;
   --radius-control: 999px;
-  --radius-foto: 24px;
+  --radius-foto: 16px;
 }
 [data-estilo='elegante'] {
   --fonte-titulo: var(--font-elegante), Georgia, 'Times New Roman', serif;
@@ -378,38 +484,6 @@
 }
 @utility rounded-foto {
   border-radius: var(--radius-foto);
-}
-
-/* Título de seção: sublinhado em pílula no festivo, filete fino no elegante, nada no limpo */
-.titulo-secao::after {
-  content: '';
-  display: block;
-  margin-top: 0.6rem;
-}
-[data-estilo='festivo'] .titulo-secao::after {
-  width: 2.75rem;
-  height: 0.4rem;
-  border-radius: 999px;
-  background: var(--primary);
-}
-[data-estilo='elegante'] .titulo-secao {
-  letter-spacing: 0.01em;
-}
-[data-estilo='elegante'] .titulo-secao::after {
-  width: 4rem;
-  height: 1px;
-  background: var(--marca-destaque);
-}
-.centro .titulo-secao::after {
-  margin-inline: auto;
-}
-
-/* Formas suaves do festivo (decoração, nunca atrás de texto pequeno) */
-.formas-festivas {
-  display: none;
-}
-[data-estilo='festivo'] .formas-festivas {
-  display: block;
 }
 
 /*
@@ -467,16 +541,6 @@ dialog.lightbox::backdrop {
  * ExtraBold e a palavra de destaque em Instrument Serif itálico (fontes no layout de marketing).
  * Movimento só com transform e opacidade em decoração, desligado com movimento reduzido.
  */
-@keyframes ld-subir {
-  from {
-    transform: translateY(18px);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
 @keyframes ld-chegar {
   from {
     transform: translateY(22px) scale(0.96);
@@ -485,15 +549,6 @@ dialog.lightbox::backdrop {
   to {
     transform: none;
     opacity: 1;
-  }
-}
-@keyframes ld-brilho {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(6%, -4%, 0) scale(1.12);
   }
 }
 @keyframes ld-valor {
@@ -524,19 +579,10 @@ dialog.lightbox::backdrop {
 }
 
 .ld-titulo {
-  font-family: var(--font-ld-titulo), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+  font-weight: 600;
+  letter-spacing: -0.038em;
+  line-height: 1.02;
   text-wrap: balance;
-}
-/* a palavra de destaque: serifada e itálica (nos títulos, um pouco maior: text-[1.1em]) */
-.ld-serif {
-  font-family: var(--font-ld-serif), Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 0.9;
 }
 
 /* seção clara dentro da landing escura: os tokens passam a valer para o off-white */
@@ -555,25 +601,9 @@ dialog.lightbox::backdrop {
   color: var(--foreground);
 }
 
-/* brilho das telas de acesso (components/auth/fundo-acesso) e do topo da landing */
-.ld-brilho {
-  background: radial-gradient(closest-side, rgb(178 247 89 / 0.22), transparent);
-  filter: blur(20px);
-}
-[data-landing] .ld-brilho {
-  background: radial-gradient(closest-side, rgb(192 240 90 / 0.2), transparent);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .ld-subir {
-    animation: ld-subir 0.7s cubic-bezier(0.2, 0.7, 0.1, 1) both;
-    animation-delay: calc(var(--i, 0) * 90ms + 60ms);
-  }
   .ld-chegar {
     animation: ld-chegar 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-  .ld-brilho {
-    animation: ld-brilho 14s ease-in-out infinite;
   }
   .ld-valor {
     display: inline-block;
@@ -581,48 +611,22 @@ dialog.lightbox::backdrop {
   }
 }
 
-/*
- * Telas de acesso (login, cadastro, recuperar e nova senha): cartão de vidro sobre o fundo
- * animado (components/auth/fundo-acesso), entrada suave e pontos limão subindo.
- */
+/* Telas de acesso: o formulário fica direto no fundo, sem moldura */
 [data-acesso] [data-slot='card'] {
-  background: linear-gradient(180deg, rgb(26 26 26 / 0.78), rgb(16 16 16 / 0.82));
-  border-color: rgb(255 255 255 / 0.1);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow:
-    0 40px 100px -30px rgb(0 0 0 / 0.95),
-    0 0 0 1px rgb(178 247 89 / 0.04);
+  background: transparent;
+  border: 0;
+  padding: 0;
 }
-@keyframes fa-subir {
-  from {
-    transform: translateY(0) scale(1);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.9;
-  }
-  to {
-    transform: translateY(-105vh) scale(0.4);
-    opacity: 0;
-  }
+[data-acesso] [data-slot='card'] > * {
+  padding-inline: 0;
 }
-@keyframes fa-entrar {
-  from {
-    transform: translateY(18px) scale(0.98);
-  }
-  to {
-    transform: none;
-  }
-}
-.fa-ponto {
-  opacity: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .fa-ponto {
-    animation: fa-subir var(--duracao, 10s) linear infinite;
-  }
-  .fa-entrar {
-    animation: fa-entrar 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
+
+/* Seta dos <select>: a mesma em todo navegador e tema (cinza com contraste nos dois) */
+select:not([multiple], [size]) {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23838880' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1rem;
 }

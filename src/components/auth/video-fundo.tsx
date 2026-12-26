@@ -3,8 +3,8 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Vídeo do fundo das telas de acesso (arquivo nosso em public/acesso, sem som). Com movimento
- * reduzido ou economia de dados, fica parado na primeira imagem (poster).
+ * Vídeo das telas de acesso (arquivo nosso em public/acesso, sem som). Só é baixado onde aparece
+ * (a partir de 1024 px). Com movimento reduzido ou economia de dados, fica na primeira imagem.
  */
 export function VideoFundo({ className }: { className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -14,12 +14,8 @@ export function VideoFundo({ className }: { className?: string }) {
     if (!video) return;
     const economia = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
       ?.saveData;
-    if (economia || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      video.pause();
-      video.removeAttribute('autoplay');
-      return;
-    }
-    // alguns navegadores só tocam depois de pedir de novo
+    if (economia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!matchMedia('(min-width: 1024px)').matches) return;
     video.play().catch(() => {});
   }, []);
 
@@ -27,11 +23,10 @@ export function VideoFundo({ className }: { className?: string }) {
     <video
       ref={ref}
       className={className}
-      autoPlay
       muted
       loop
       playsInline
-      preload="auto"
+      preload="none"
       poster="/acesso/fundo.webp"
       aria-hidden
       tabIndex={-1}

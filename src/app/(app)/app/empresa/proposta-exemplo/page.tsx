@@ -1,3 +1,4 @@
+import { buttonVariants } from '@/components/ui/button';
 import { Download, Eye } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -20,7 +21,7 @@ export default async function PropostaExemploPage() {
         espaço e um pacote com preço em{' '}
         <Link
           href="/app/empresa/catalogo"
-          className="text-primary-texto font-semibold hover:underline"
+          className="text-primary-texto font-medium hover:underline"
         >
           Catálogo
         </Link>
@@ -38,7 +39,7 @@ export default async function PropostaExemploPage() {
         </p>
         <a
           href="/app/empresa/proposta-exemplo/pdf"
-          className="rounded-control hover:bg-accent inline-flex min-h-11 items-center gap-2 border px-4 text-sm font-semibold"
+          className={buttonVariants({ variant: 'outline' })}
           data-testid="pdf-exemplo"
         >
           <Download className="size-4" aria-hidden />
@@ -46,7 +47,7 @@ export default async function PropostaExemploPage() {
         </a>
       </div>
       <div
-        className="tema-claro bg-background rounded-card mx-auto max-w-2xl overflow-hidden border p-4 shadow-sm"
+        className="tema-claro bg-background rounded-card mx-auto max-w-2xl overflow-hidden border p-4"
         style={estiloDaMarca(exemplo.buffet.corMarca)}
         data-tema="claro"
         data-testid="proposta-exemplo"

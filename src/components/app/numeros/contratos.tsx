@@ -18,7 +18,7 @@ export function ContratosNumeros({ m }: { m: MetricasContratos }) {
         {itens.map(([k, v]) => (
           <div key={k} className="min-w-0">
             <dt className="text-muted-foreground text-sm">{k}</dt>
-            <dd className="text-2xl font-bold tabular-nums">{v}</dd>
+            <dd className="text-xl font-semibold tracking-tight tabular-nums">{v}</dd>
           </div>
         ))}
       </dl>

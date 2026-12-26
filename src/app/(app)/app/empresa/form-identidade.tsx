@@ -132,11 +132,11 @@ export function FormIdentidade({
             onChange={(ev) =>
               setValue('corMarca', ev.target.value.toUpperCase(), { shouldDirty: true })
             }
-            className="rounded-control bg-card h-11 w-14 shrink-0 cursor-pointer border p-1 disabled:cursor-not-allowed"
+            className="rounded-control bg-card denso:h-9 h-11 w-14 shrink-0 cursor-pointer border p-1 disabled:cursor-not-allowed"
           />
           <Input
             id="cor"
-            className="max-w-36 font-mono uppercase"
+            className="max-w-36 font-mono"
             aria-invalid={!!e.corMarca || undefined}
             {...register('corMarca')}
           />

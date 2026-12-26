@@ -1,4 +1,6 @@
-import { ArrowLeft, FileX2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { TituloPagina, VoltarPara } from '@/components/app/titulo-pagina';
+import { FileX2 } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EmptyState } from '@/components/app/empty-state';
@@ -24,18 +26,10 @@ export default async function MargemFestaPage({ params }: Props) {
   if (dono.perfil !== 'dono')
     return <AcessoRestrito texto="Custos e margens das festas: só o dono do buffet vê." />;
   const m = await carregarMargemDaFesta(dono, reservaId);
-  const voltar = (
-    <Link
-      href="/app/margem"
-      className="text-muted-foreground hover:text-foreground inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-semibold"
-    >
-      <ArrowLeft className="size-4" aria-hidden />
-      OrkMargem
-    </Link>
-  );
+  const voltar = <VoltarPara href="/app/margem" rotulo="OrkMargem" />;
   if (!m) {
     return (
-      <div className="mx-auto flex max-w-3xl flex-col gap-4">
+      <div className="flex max-w-3xl flex-col gap-4">
         {voltar}
         <EmptyState icone={FileX2} titulo="Festa não encontrada">
           Só reservas confirmadas têm resultado. Confirme a pré-reserva na Agenda.
@@ -45,7 +39,7 @@ export default async function MargemFestaPage({ params }: Props) {
   }
   if (!m.acesso && !m.preparada) {
     return (
-      <div className="mx-auto flex max-w-3xl flex-col gap-4">
+      <div className="flex max-w-3xl flex-col gap-4">
         {voltar}
         <ChamadaModulo codigo="orkmargem" />
       </div>
@@ -81,23 +75,25 @@ export default async function MargemFestaPage({ params }: Props) {
   ];
 
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-4">
-      {voltar}
-      <header>
-        <h1 className="text-3xl font-semibold tracking-tight break-words">{m.cliente}</h1>
-        <p className="text-muted-foreground">
-          Festa {formatData(m.data)}
-          {m.convidados ? ` · ${m.convidados} convidados` : ''}
-          {m.pacote && ` · ${m.pacote}`}
-          {' · '}
-          <Link
-            href={`/app/financeiro/${m.reservaId}`}
-            className="text-primary-texto font-semibold underline-offset-2 hover:underline"
-          >
-            Pagamentos da festa
-          </Link>
-        </p>
-      </header>
+    <div className="flex max-w-5xl flex-col gap-5">
+      <TituloPagina
+        className="mb-0"
+        voltar={{ href: '/app/margem', rotulo: 'OrkMargem' }}
+        descricao={
+          <>
+            Festa {formatData(m.data)}
+            {m.convidados ? ` · ${m.convidados} convidados` : ''}
+            {m.pacote && ` · ${m.pacote}`}
+          </>
+        }
+        acoes={
+          <Button asChild variant="outline">
+            <Link href={`/app/financeiro/${m.reservaId}`}>Pagamentos da festa</Link>
+          </Button>
+        }
+      >
+        {m.cliente}
+      </TituloPagina>
       {!m.acesso && (
         <p className="bg-muted rounded-control p-3 text-sm">
           O OrkMargem não está ativo: estes valores ficam para consulta.
@@ -111,25 +107,25 @@ export default async function MargemFestaPage({ params }: Props) {
       )}
       {m.pendencias.length > 0 && (
         <p
-          className="bg-alerta/10 text-alerta border-alerta/30 rounded-control border p-3 text-sm font-semibold"
+          className="bg-alerta/10 text-alerta border-alerta/30 rounded-control border p-3 text-sm font-medium"
           data-testid="pendencias-margem"
         >
           Pendências: {m.pendencias.map((x) => TEXTO_PENDENCIA[x]).join(' · ')}
         </p>
       )}
       <dl
-        className="bg-card rounded-card grid gap-x-6 gap-y-3 border p-4 sm:grid-cols-2"
+        className="bg-border rounded-card grid gap-px overflow-hidden border sm:grid-cols-2 lg:grid-cols-4"
         data-testid="resumo-margem"
       >
         {linhas.map(([rotulo, valor, nota]) => (
-          <div key={rotulo} className="border-b pb-2">
+          <div key={rotulo} className="bg-card px-4 py-3.5">
             <dt className="text-muted-foreground text-sm">{rotulo}</dt>
-            <dd className="text-lg font-bold tabular-nums">{valor}</dd>
+            <dd className="text-lg font-semibold tracking-tight tabular-nums">{valor}</dd>
             {nota && <dd className="text-muted-foreground text-xs">{nota}</dd>}
           </div>
         ))}
         {m.receitaOrcamento && (
-          <div className="sm:col-span-2">
+          <div className="bg-card px-4 py-3.5">
             <dt className="text-muted-foreground text-sm">No orçamento</dt>
             <dd className="text-sm tabular-nums">
               Pacote {formatBRL(m.receitaOrcamento.pacoteCentavos)} · adicionais e ajustes{' '}
@@ -142,7 +138,7 @@ export default async function MargemFestaPage({ params }: Props) {
       {!m.preparada ? (
         editavel && (
           <section className="bg-card rounded-card border p-4">
-            <h2 className="mb-3 font-bold">Copiar a previsão</h2>
+            <h2 className="mb-3 text-sm font-semibold">Copiar a previsão</h2>
             <PrepararFesta
               reservaId={m.reservaId}
               pacotes={m.pacotes}
@@ -161,7 +157,7 @@ export default async function MargemFestaPage({ params }: Props) {
           />
           {editavel && !m.fechada && m.itens.every((i) => i.realizadoCentavos === null) && (
             <details className="bg-card rounded-card border p-4">
-              <summary className="cursor-pointer text-sm font-semibold">
+              <summary className="cursor-pointer text-sm font-medium">
                 Mudou o pacote ou os convidados? Copiar a previsão de novo
               </summary>
               <div className="mt-3">

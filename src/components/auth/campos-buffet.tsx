@@ -78,7 +78,7 @@ export function CamposDoBuffet({ focoNoNome = false }: { focoNoNome?: boolean })
                       className={cn(
                         'rounded-control flex min-h-16 flex-col items-start justify-center border px-3 py-2 text-left',
                         ativo
-                          ? 'border-primary bg-primary/10 ring-primary ring-1'
+                          ? 'border-primary-texto bg-primary/10 ring-primary ring-1'
                           : 'hover:border-ring',
                         fieldState.error && !ativo && 'border-destructive',
                       )}
@@ -139,7 +139,7 @@ export function CampoAceite() {
               checked={field.value}
               onChange={(e) => field.onChange(e.target.checked)}
               onBlur={field.onBlur}
-              className="accent-primary mt-0.5 size-4 shrink-0"
+              className="mt-0.5 shrink-0"
               aria-describedby="aceite-descricao"
             />
             <span id="aceite-descricao">

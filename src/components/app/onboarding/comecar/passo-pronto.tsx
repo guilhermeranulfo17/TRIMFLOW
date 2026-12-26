@@ -1,5 +1,6 @@
 'use client';
 
+import { buttonVariants } from '@/components/ui/button';
 import { ExternalLink, Inbox } from 'lucide-react';
 import Link from 'next/link';
 import { BotaoCopiar } from '@/components/app/divulgacao/botao-copiar';
@@ -23,7 +24,7 @@ export function PassoPronto({
         Pronto! Este é o seu link. Coloque na bio do Instagram e na resposta automática do WhatsApp.
       </p>
       <div className="bg-card rounded-card border p-4">
-        <p className="text-primary-texto text-lg font-bold break-all" data-testid="link-pronto">
+        <p className="text-primary-texto text-lg font-semibold break-all" data-testid="link-pronto">
           {link}
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -32,7 +33,7 @@ export function PassoPronto({
             href={`/b/${slug}`}
             target="_blank"
             rel="noopener"
-            className="bg-primary text-primary-foreground rounded-control inline-flex min-h-11 items-center gap-2 px-4 text-sm font-semibold"
+            className={buttonVariants()}
             data-testid="testar-como-cliente"
           >
             <ExternalLink className="size-4" aria-hidden /> Testar como cliente
@@ -40,14 +41,14 @@ export function PassoPronto({
         </div>
       </div>
       <div className="bg-card rounded-card border p-4">
-        <h2 className="mb-3 font-semibold">QR code</h2>
+        <h2 className="mb-3 font-medium">QR code</h2>
         {qr}
       </div>
       <div className="bg-card rounded-card flex flex-col gap-4 border p-4">
         {textos.map((t) => (
           <div key={t.chave} className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-sm font-semibold">{t.titulo}</p>
+              <p className="text-sm font-medium">{t.titulo}</p>
               <BotaoCopiar texto={t.texto} rotuloAcessivel={`Copiar: ${t.titulo}`} />
             </div>
             <p className="rounded-control bg-muted text-muted-foreground px-3 py-2 text-sm break-words whitespace-pre-line">
@@ -56,11 +57,7 @@ export function PassoPronto({
           </div>
         ))}
       </div>
-      <Link
-        href="/app/leads"
-        className="bg-primary text-primary-foreground rounded-control inline-flex min-h-11 items-center justify-center gap-2 px-4 font-semibold"
-        data-testid="ir-para-caixa"
-      >
+      <Link href="/app/leads" className={buttonVariants()} data-testid="ir-para-caixa">
         <Inbox className="size-4" aria-hidden /> Ir para minha caixa de leads
       </Link>
     </div>

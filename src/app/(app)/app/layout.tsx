@@ -18,6 +18,7 @@ import { FaixaDemo } from '@/components/app/plano/faixa-demo';
 import { FaixaExclusao } from '@/components/app/plano/faixa-exclusao';
 import { FaixaSuporte } from '@/components/app/plano/faixa-suporte';
 import { precisaAceitarTermos } from '@/domain/legal/versao';
+import { fonteUi } from '@/lib/fontes';
 import { exigirSessao } from '@/server/auth/sessao';
 import { lerTema } from '@/server/tema/ler';
 import { lerMenuRecolhido } from '@/server/tema/menu';
@@ -38,7 +39,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <TooltipProvider delayDuration={150}>
       <ProvedorToast>
         {/* data-painel + data-tema escolhem os tokens do painel (globals.css, ARQUITETURA §59) */}
-        <div className="flex min-h-dvh" data-painel data-tema={tema}>
+        <div className={`flex min-h-dvh ${fonteUi.variable}`} data-painel data-tema={tema}>
           <Suspense
             fallback={<Sidebar dono={usuario.perfil === 'dono'} recolhido={menuRecolhido} />}
           >
@@ -67,10 +68,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
               }
               usuario={{ nome: usuario.nome, email: usuario.email, perfil: usuario.perfil, tema }}
             />
-            <main className="flex-1 px-4 pt-6 pb-40 md:px-8 md:pb-28">{children}</main>
+            {/* mesma borda esquerda e mesmo topo em todas as telas */}
+            <main className="flex-1 px-4 pt-5 pb-36 md:px-8 md:pt-7 md:pb-16">
+              <div className="mx-auto w-full max-w-[1200px]">{children}</div>
+            </main>
           </div>
         </div>
-        <BotaoOrcamento />
+        <BotaoOrcamento lugar="flutuante" />
         <RastreioUso />
         <Suspense fallback={<BottomNav dono={usuario.perfil === 'dono'} />}>
           <BottomNavComBadges usuario={usuario} />

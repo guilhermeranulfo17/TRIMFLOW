@@ -57,8 +57,8 @@ export function ProvedorToast({ children }: { children: React.ReactNode }) {
               role={t.tipo === 'erro' ? 'alert' : 'status'}
               data-testid="toast"
               className={cn(
-                'rounded-card bg-card pointer-events-auto flex w-full max-w-sm items-start gap-2 border px-4 py-3 text-sm shadow-lg',
-                t.tipo === 'erro' ? 'border-destructive/40 text-destructive' : 'border-success/40',
+                'rounded-control bg-popover animate-in fade-in-0 slide-in-from-top-2 md:slide-in-from-bottom-2 pointer-events-auto flex w-full max-w-sm items-start gap-2.5 border px-3.5 py-3 text-sm shadow-xl shadow-black/25 duration-200 motion-reduce:animate-none',
+                t.tipo === 'erro' && 'border-destructive/40 text-destructive',
               )}
             >
               <Icone

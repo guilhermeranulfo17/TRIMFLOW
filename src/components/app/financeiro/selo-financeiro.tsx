@@ -3,17 +3,17 @@ import { cn } from '@/lib/utils';
 
 /** Selo da situação financeira da festa (só tokens de estado). */
 const CLASSE: Record<StatusFinanceiro, string> = {
-  quitado: 'bg-sucesso/10 text-sucesso border-sucesso/30',
-  em_dia: 'bg-info/10 text-info border-info/30',
-  atrasado: 'bg-erro/10 text-erro border-erro/30',
-  sem_plano: 'bg-muted text-muted-foreground border-border',
+  quitado: 'bg-sucesso/10 text-sucesso',
+  em_dia: 'bg-info/10 text-info',
+  atrasado: 'bg-erro/10 text-erro',
+  sem_plano: 'bg-secondary text-secondary-foreground',
 };
 
 export function SeloFinanceiro({ status }: { status: StatusFinanceiro }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold whitespace-nowrap',
+        'inline-flex min-h-5.5 items-center rounded-md px-1.5 text-xs font-medium whitespace-nowrap',
         CLASSE[status],
       )}
       data-testid="selo-financeiro"

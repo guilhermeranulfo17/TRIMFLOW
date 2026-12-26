@@ -1,4 +1,6 @@
-import { ArrowLeft, Check, Minus } from 'lucide-react';
+import { buttonVariants } from '@/components/ui/button';
+import { TituloPagina } from '@/components/app/titulo-pagina';
+import { Check, Minus } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -29,9 +31,9 @@ function Lista({
   if (itens.length === 0) return null;
   const Icone = marca === 'check' ? Check : Minus;
   return (
-    <section className="bg-card rounded-card border p-5">
-      <h2 className="font-bold">{titulo}</h2>
-      <ul className="mt-3 space-y-2 text-sm">
+    <section className="py-5 first:pt-0">
+      <h2 className="text-sm font-semibold">{titulo}</h2>
+      <ul className="text-muted-foreground mt-3 space-y-2 text-sm">
         {itens.map((i) => (
           <li key={i} className="flex items-start gap-2">
             <Icone
@@ -71,118 +73,119 @@ export default async function SolucaoPage({ params }: Props) {
     ['pagamento_pendente', 'ativo', 'falha_pagamento'].includes(s.situacao);
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-4">
-      <Link
-        href="/app/solucoes"
-        className="text-muted-foreground hover:text-foreground inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-semibold"
+    <div className="flex max-w-5xl flex-col gap-5">
+      <TituloPagina
+        className="mb-0"
+        voltar={{ href: '/app/solucoes', rotulo: 'Nossas soluções' }}
+        selo={<EtiquetaSolucao texto={etiqueta.texto} tom={etiqueta.tom} />}
+        descricao={
+          <>
+            <strong className="text-foreground font-medium">{s.beneficio}.</strong> {s.explicacao}
+          </>
+        }
       >
-        <ArrowLeft className="size-4" aria-hidden />
-        Nossas soluções
-      </Link>
-      <header className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl font-semibold tracking-tight">{s.nome}</h1>
-          <EtiquetaSolucao texto={etiqueta.texto} tom={etiqueta.tom} />
-        </div>
-        <p className="text-lg font-semibold">{s.beneficio}</p>
-        <p className="text-muted-foreground">{s.explicacao}</p>
-      </header>
+        {s.nome}
+      </TituloPagina>
 
-      <section
-        className="bg-card rounded-card flex flex-col gap-3 border p-5"
-        aria-labelledby="titulo-preco"
-      >
-        <h2 id="titulo-preco" className="font-bold">
-          Preço e cobrança
-        </h2>
-        <p className="text-2xl font-bold tabular-nums">{precoComPeriodo(s)}</p>
-        <p className="text-muted-foreground text-sm">
-          {regraDeCobranca({ ...s, precoCentavos: s.precoCentavos })}
-        </p>
-        {s.situacao === 'ativo' && s.pagoAte && (
-          <p className="text-sm">Pago até {dataBR(s.pagoAte)}.</p>
-        )}
-        {s.situacao === 'cancelamento_agendado' && s.pagoAte && (
-          <p className="text-sm">
-            Assinatura cancelada: nada mais será cobrado e o acesso vai até {dataBR(s.pagoAte)}.
+      <div className="grid items-start gap-x-8 gap-y-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <section
+          className="bg-card rounded-card flex flex-col gap-3 border p-5 lg:order-2"
+          aria-labelledby="titulo-preco"
+        >
+          <h2 id="titulo-preco" className="text-sm font-semibold">
+            Preço e cobrança
+          </h2>
+          <p className="text-xl font-semibold tracking-tight tabular-nums">{precoComPeriodo(s)}</p>
+          <p className="text-muted-foreground text-sm">
+            {regraDeCobranca({ ...s, precoCentavos: s.precoCentavos })}
           </p>
-        )}
-        {s.situacao === 'falha_pagamento' && (
-          <p className="text-erro text-sm font-semibold">
-            A mensalidade venceu sem pagamento. As operações do {s.nome} ficam paradas até o
-            pagamento; o que você registrou continua visível.
-          </p>
-        )}
-        {s.situacao === 'estornado' && (
-          <p className="text-erro text-sm font-semibold">
-            O pagamento foi estornado e o acesso foi suspenso. O histórico continua visível.
-          </p>
-        )}
-        {s.situacao === 'expirado' && (
-          <p className="text-sm">A assinatura foi encerrada. O histórico continua visível.</p>
-        )}
-        {!s.contratavel && s.situacao === 'nao_contratado' && (
-          <p className="bg-muted rounded-control p-3 text-sm" data-testid="indisponivel">
-            Esta solução ainda não pode ser contratada pelo painel. Estamos finalizando o que ela
-            precisa para funcionar do jeito descrito aqui; nada é cobrado antes disso.
-          </p>
-        )}
-        <div className="flex flex-wrap gap-2">
-          {s.situacao === 'pagamento_pendente' && t.podeContratar && s.linkFatura && (
-            <a
-              href={s.linkFatura}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-primary text-primary-foreground inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold"
-              data-testid="continuar-pagamento"
-            >
-              Continuar pagamento
-            </a>
+          {s.situacao === 'ativo' && s.pagoAte && (
+            <p className="text-sm">Pago até {dataBR(s.pagoAte)}.</p>
           )}
-          {(s.situacao === 'falha_pagamento' || s.situacao === 'pagamento_pendente') &&
-            t.podeContratar && (
-              <>
-                {s.situacao === 'falha_pagamento' && s.linkFatura && (
-                  <a
-                    href={s.linkFatura}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-primary text-primary-foreground inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold"
-                  >
-                    Pagar a mensalidade
-                  </a>
-                )}
-                <VerificarPagamento codigo={s.codigo} />
-              </>
+          {s.situacao === 'cancelamento_agendado' && s.pagoAte && (
+            <p className="text-sm">
+              Assinatura cancelada: nada mais será cobrado e o acesso vai até {dataBR(s.pagoAte)}.
+            </p>
+          )}
+          {s.situacao === 'falha_pagamento' && (
+            <p className="text-erro text-sm font-medium">
+              A mensalidade venceu sem pagamento. As operações do {s.nome} ficam paradas até o
+              pagamento; o que você registrou continua visível.
+            </p>
+          )}
+          {s.situacao === 'estornado' && (
+            <p className="text-erro text-sm font-medium">
+              O pagamento foi estornado e o acesso foi suspenso. O histórico continua visível.
+            </p>
+          )}
+          {s.situacao === 'expirado' && (
+            <p className="text-sm">A assinatura foi encerrada. O histórico continua visível.</p>
+          )}
+          {!s.contratavel && s.situacao === 'nao_contratado' && (
+            <p className="border-t pt-3 text-sm" data-testid="indisponivel">
+              Esta solução ainda não pode ser contratada pelo painel. Estamos finalizando o que ela
+              precisa para funcionar do jeito descrito aqui; nada é cobrado antes disso.
+            </p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            {s.situacao === 'pagamento_pendente' && t.podeContratar && s.linkFatura && (
+              <a
+                href={s.linkFatura}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants()}
+                data-testid="continuar-pagamento"
+              >
+                Continuar pagamento
+              </a>
             )}
-          {acao.tipo !== 'conhecer' && acao.tipo !== 'pagar' && (
-            <Link
-              href={hrefDaAcao(s, acao.tipo)}
-              className="bg-primary text-primary-foreground inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold"
-              data-testid="acao-detalhe"
-            >
-              {acao.rotulo}
-            </Link>
-          )}
-        </div>
-        {comAssinatura && t.podeContratar && (
-          <div className="border-t pt-3">
-            <h3 className="mb-2 text-sm font-bold">Gerenciar assinatura</h3>
-            <CancelarSolucao codigo={s.codigo} nome={s.nome} />
+            {(s.situacao === 'falha_pagamento' || s.situacao === 'pagamento_pendente') &&
+              t.podeContratar && (
+                <>
+                  {s.situacao === 'falha_pagamento' && s.linkFatura && (
+                    <a
+                      href={s.linkFatura}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={buttonVariants()}
+                    >
+                      Pagar a mensalidade
+                    </a>
+                  )}
+                  <VerificarPagamento codigo={s.codigo} />
+                </>
+              )}
+            {acao.tipo !== 'conhecer' && acao.tipo !== 'pagar' && (
+              <Link
+                href={hrefDaAcao(s, acao.tipo)}
+                className={buttonVariants()}
+                data-testid="acao-detalhe"
+              >
+                {acao.rotulo}
+              </Link>
+            )}
           </div>
-        )}
-      </section>
+          {comAssinatura && t.podeContratar && (
+            <div className="border-t pt-3">
+              <h3 className="mb-2 text-sm font-semibold">Gerenciar assinatura</h3>
+              <CancelarSolucao codigo={s.codigo} nome={s.nome} />
+            </div>
+          )}
+        </section>
 
-      <section className="bg-card rounded-card border p-5">
-        <h2 className="font-bold">O problema</h2>
-        <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{s.problema}</p>
-      </section>
-      <Lista titulo="Como funciona no Orkestra" itens={s.comoFunciona} />
-      <Lista titulo="O que está incluído" itens={s.incluso} />
-      <Lista titulo="Limites e cuidados" itens={s.limites} marca="menos" />
-      <Lista titulo="Custos fora do Orkestra" itens={s.custosExternos} marca="menos" />
-      <Lista titulo="Já faz parte do seu plano (sem custo extra)" itens={s.jaNoPlano} />
-      <Lista titulo="Fora desta versão" itens={s.foraDoEscopo} marca="menos" />
+        <div className="divide-y lg:order-1">
+          <section className="pb-5">
+            <h2 className="text-sm font-semibold">O problema</h2>
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{s.problema}</p>
+          </section>
+          <Lista titulo="Como funciona no Orkestra" itens={s.comoFunciona} />
+          <Lista titulo="O que está incluído" itens={s.incluso} />
+          <Lista titulo="Limites e cuidados" itens={s.limites} marca="menos" />
+          <Lista titulo="Custos fora do Orkestra" itens={s.custosExternos} marca="menos" />
+          <Lista titulo="Já faz parte do seu plano (sem custo extra)" itens={s.jaNoPlano} />
+          <Lista titulo="Fora desta versão" itens={s.foraDoEscopo} marca="menos" />
+        </div>
+      </div>
 
       {s.temDemonstracao && s.codigo === 'orkmargem' && <DemonstracaoMargem />}
     </div>

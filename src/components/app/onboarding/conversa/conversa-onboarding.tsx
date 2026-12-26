@@ -8,7 +8,7 @@ import { CampoDinheiro } from '@/components/app/campos/campo-dinheiro';
 import { UploadImagem } from '@/components/app/campos/upload-imagem';
 import { classeCampo } from '@/components/app/form/estilos';
 import { useToast } from '@/components/app/toast';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { formatBRL } from '@/domain/money';
 import { OPCOES_MODO_PRECO } from '@/domain/onboarding/modo-preco';
@@ -273,20 +273,20 @@ export function ConversaOnboarding({ d }: { d: DadosConversa }) {
         <div className="flex items-center justify-between gap-2 text-sm">
           <Link
             href={`/app/comecar?passo=${passoAtual}`}
-            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+            className="text-muted-foreground hover:text-foreground denso:min-h-9 inline-flex min-h-11 items-center underline-offset-4 hover:underline"
             data-testid="prefiro-formulario"
           >
             Prefiro o formulário
           </Link>
           <Link
             href="/app/leads"
-            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+            className="text-muted-foreground hover:text-foreground denso:min-h-9 inline-flex min-h-11 items-center underline-offset-4 hover:underline"
           >
             Sair e terminar depois
           </Link>
         </div>
         <div
-          className="bg-muted h-2 overflow-hidden rounded-full"
+          className="bg-muted h-1 overflow-hidden rounded-full"
           role="progressbar"
           aria-valuenow={percentualProgresso(passoAtual)}
           aria-valuemin={0}
@@ -298,7 +298,7 @@ export function ConversaOnboarding({ d }: { d: DadosConversa }) {
             style={{ width: `${percentualProgresso(passoAtual)}%` }}
           />
         </div>
-        <h1 className="text-2xl font-extrabold tracking-tight">Vamos montar seu link</h1>
+        <h1 className="text-xl font-semibold tracking-[-0.02em]">Vamos montar seu link</h1>
       </header>
 
       <ol className="flex flex-col gap-3" aria-live="polite">
@@ -308,7 +308,7 @@ export function ConversaOnboarding({ d }: { d: DadosConversa }) {
         <Balao de="bot" texto={pergunta} dica={dica} atual />
       </ol>
 
-      <div className="bg-card rounded-card flex flex-col gap-3 border p-4" data-testid="resposta">
+      <div className="flex flex-col gap-3 pl-9" data-testid="resposta">
         {etapa.t === 'boas_vindas' && (
           <Opcoes
             ocupado={ocupado}
@@ -456,7 +456,7 @@ export function ConversaOnboarding({ d }: { d: DadosConversa }) {
             <Enviar ocupado={ocupado} desabilitado={valor === null || valor <= 0} />
             <button
               type="button"
-              className="text-muted-foreground min-h-11 text-sm underline-offset-4 hover:underline"
+              className="text-muted-foreground denso:min-h-9 min-h-11 text-sm underline-offset-4 hover:underline"
               onClick={() => {
                 falou(pergunta, 'Não vendo este pacote agora');
                 proximoPacote(etapa.i);
@@ -510,7 +510,7 @@ export function ConversaOnboarding({ d }: { d: DadosConversa }) {
             <Enviar ocupado={ocupado} desabilitado={valor === null || valor < 0} />
             <button
               type="button"
-              className="text-muted-foreground min-h-11 text-sm underline-offset-4 hover:underline"
+              className="text-muted-foreground denso:min-h-9 min-h-11 text-sm underline-offset-4 hover:underline"
               onClick={() => {
                 falou(pergunta, 'Não ofereço este');
                 proximoExtra(etapa.i);
@@ -576,10 +576,7 @@ export function ConversaOnboarding({ d }: { d: DadosConversa }) {
               {ocupado ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
               Está certo, terminar
             </Button>
-            <Link
-              href="/app/comecar?passo=4"
-              className="rounded-control hover:bg-accent inline-flex min-h-11 items-center justify-center border px-4 text-sm font-semibold"
-            >
+            <Link href="/app/comecar?passo=4" className={buttonVariants({ variant: 'outline' })}>
               Ajustar horários
             </Link>
           </div>
@@ -607,7 +604,7 @@ function Balao({
     <li className={cn('flex gap-2', bot ? 'justify-start' : 'justify-end')}>
       {bot && (
         <span
-          className="bg-primary text-primary-foreground mt-1 grid size-7 shrink-0 place-items-center rounded-full"
+          className="bg-card text-primary-texto mt-1 grid size-7 shrink-0 place-items-center rounded-md border"
           aria-hidden
         >
           <Bot className="size-4" />
@@ -616,13 +613,13 @@ function Balao({
       <div
         className={cn(
           'rounded-card max-w-[85%] px-3 py-2 text-sm whitespace-pre-line',
-          bot ? 'bg-card border' : 'bg-primary text-primary-foreground',
-          atual && 'ring-ring/40 ring-1',
+          bot ? 'text-muted-foreground px-0' : 'bg-secondary text-secondary-foreground',
+          atual && 'text-foreground text-base font-medium',
         )}
         data-testid={atual ? 'pergunta-atual' : undefined}
       >
         {texto}
-        {dica && <p className="text-muted-foreground mt-1 text-xs">{dica}</p>}
+        {dica && <p className="text-muted-foreground mt-1 text-sm font-normal">{dica}</p>}
       </div>
     </li>
   );
@@ -643,9 +640,9 @@ function Opcoes({
           type="button"
           disabled={ocupado}
           onClick={o.acao}
-          className="rounded-control hover:border-ring flex min-h-11 flex-col items-start border px-3 py-2 text-left disabled:opacity-60"
+          className="rounded-control bg-card hover:bg-accent hover:border-foreground/30 focus-visible:ring-ring/50 denso:min-h-10 flex min-h-12 flex-col items-start justify-center border px-4 py-2 text-left text-sm transition-colors focus-visible:ring-[3px] focus-visible:outline-none disabled:opacity-60"
         >
-          <span className="font-semibold">{o.rotulo}</span>
+          <span className="font-medium">{o.rotulo}</span>
           {o.dica && <span className="text-muted-foreground text-xs">{o.dica}</span>}
         </button>
       ))}

@@ -70,14 +70,14 @@ export function FormDeslocamento({
             <label
               key={m.valor}
               className={cn(
-                'rounded-card flex min-h-11 cursor-pointer items-center gap-3 border p-3 text-sm',
-                modelo === m.valor && 'border-primary bg-accent/50',
+                'rounded-card denso:min-h-9 flex min-h-11 cursor-pointer items-center gap-3 border p-3 text-sm',
+                modelo === m.valor && 'border-primary-texto bg-accent/50',
               )}
             >
               <input
                 type="radio"
                 value={m.valor}
-                className="accent-primary size-5 shrink-0"
+                className="shrink-0"
                 {...form.register('modelo')}
               />
               {m.titulo}

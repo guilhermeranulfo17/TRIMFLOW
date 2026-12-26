@@ -1,5 +1,5 @@
+import { TituloPagina } from '@/components/app/titulo-pagina';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { AcoesApresentacao } from '@/components/interno/apresentacoes';
 import { CONTAS_APRESENTACAO } from '@/domain/apresentacao/contas';
 import { formatData } from '@/domain/dates';
@@ -23,18 +23,20 @@ export default async function PaginaApresentacoes() {
   const site = siteUrl();
   return (
     <div className="flex flex-col gap-6" data-testid="apresentacoes">
-      <header className="flex flex-col gap-2">
-        <Link href="/interno" className="text-muted-foreground text-sm">
-          Voltar para a visão geral
-        </Link>
-        <h1 className="text-2xl font-bold">Contas de apresentação</h1>
-        <p className="text-muted-foreground text-sm">
-          Uma conta por modelo de negócio, com catálogo, leads, orçamentos, agenda e números
-          fictícios. Sem cobrança e editáveis: o que for mexido numa apresentação fica salvo até
-          alguém recriar. Ao entrar, este navegador sai do /interno; para voltar, entre de novo.
-        </p>
-      </header>
-      <ul className="grid gap-3 md:grid-cols-2">
+      <TituloPagina
+        className="mb-0"
+        voltar={{ href: '/interno', rotulo: 'Voltar para a visão geral' }}
+        descricao={
+          <>
+            Uma conta por modelo de negócio, com catálogo, leads, orçamentos, agenda e números
+            fictícios. Sem cobrança e editáveis: o que for mexido numa apresentação fica salvo até
+            alguém recriar. Ao entrar, este navegador sai do /interno; para voltar, entre de novo.
+          </>
+        }
+      >
+        Contas de apresentação
+      </TituloPagina>
+      <ul className="grid gap-4 md:grid-cols-2">
         {contas.map((c) => (
           <li
             key={c.conta.chave}
@@ -43,7 +45,7 @@ export default async function PaginaApresentacoes() {
           >
             <div className="flex flex-col gap-1">
               <span className="text-muted-foreground text-xs">{c.conta.rotulo}</span>
-              <span className="font-semibold">{c.conta.nome}</span>
+              <span className="font-medium">{c.conta.nome}</span>
               {c.empresaId ? (
                 <span className="text-muted-foreground text-xs">
                   {c.leads} leads · criada em {formatData(c.criadaEm!)} ·{' '}

@@ -5,13 +5,14 @@ import { useEffect, useState } from 'react';
 import { Folha } from '@/components/app/agenda/folha';
 import { useToast } from '@/components/app/toast';
 import { IconeWhatsApp } from '@/components/publico/icone-whatsapp';
+import { classeFiltro } from '@/components/app/segmentado';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import {
   ROTULO_SITUACAO,
   SITUACOES_MENSAGEM,
   type SituacaoMensagem,
 } from '@/domain/leads/mensagens';
-import { cn } from '@/lib/utils';
 import { prepararMensagem, registrarMensagem } from '@/server/actions/leads';
 
 /**
@@ -24,6 +25,7 @@ export function BotaoWhatsApp({
   textoInicial,
   className,
   rotulo = 'WhatsApp',
+  principal = false,
   situacaoInicial,
 }: {
   leadId: string;
@@ -32,6 +34,8 @@ export function BotaoWhatsApp({
   textoInicial?: string | null;
   className?: string;
   rotulo?: string;
+  /** ação principal da tela (limão); nas listas o botão é discreto */
+  principal?: boolean;
   /** situação da tarefa automática (mensagem pronta da regra) */
   situacaoInicial?: SituacaoMensagem;
 }) {
@@ -64,17 +68,15 @@ export function BotaoWhatsApp({
 
   return (
     <>
-      <button
+      <Button
         type="button"
+        variant={principal ? 'default' : 'outline'}
         onClick={() => setAberto(true)}
-        className={cn(
-          'bg-primary text-primary-foreground hover:bg-primary-hover inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-semibold',
-          className,
-        )}
+        className={className}
       >
         <IconeWhatsApp className="size-4" />
         {rotulo}
-      </button>
+      </Button>
       <Folha
         aberto={aberto}
         onAbertoChange={setAberto}
@@ -90,12 +92,7 @@ export function BotaoWhatsApp({
                 role="radio"
                 aria-checked={situacao === s}
                 onClick={() => void carregar(s)}
-                className={cn(
-                  'min-h-9 rounded-full border px-3 text-xs font-semibold',
-                  situacao === s
-                    ? 'bg-primary text-primary-foreground border-primary'
-                    : 'hover:bg-accent',
-                )}
+                className={classeFiltro(situacao === s, 'text-xs')}
               >
                 {ROTULO_SITUACAO[s]}
               </button>
@@ -127,7 +124,7 @@ export function BotaoWhatsApp({
               if (situacao) void registrarMensagem(leadId, situacao, tarefaId ?? null);
               setAberto(false);
             }}
-            className="bg-primary text-primary-foreground hover:bg-primary-hover inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 font-bold aria-disabled:opacity-50"
+            className={buttonVariants({ size: 'lg' })}
             data-testid="abrir-whatsapp"
           >
             <IconeWhatsApp />

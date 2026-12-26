@@ -12,31 +12,31 @@ export const ESTADOS: Record<
 > = {
   livre: {
     rotulo: 'Livre',
-    selo: 'bg-sucesso/10 text-sucesso border-sucesso/30',
+    selo: 'bg-sucesso/10 text-sucesso',
     fundo: 'bg-sucesso/10',
     texto: 'text-sucesso',
   },
   pre_reservado: {
     rotulo: 'Pré-reservado',
-    selo: 'bg-alerta/10 text-alerta border-alerta/30',
+    selo: 'bg-alerta/10 text-alerta',
     fundo: 'bg-alerta/10',
     texto: 'text-alerta',
   },
   reservado: {
     rotulo: 'Reservado',
-    selo: 'bg-info/10 text-info border-info/30',
+    selo: 'bg-info/10 text-info',
     fundo: 'bg-info/10',
     texto: 'text-info',
   },
   lotado: {
     rotulo: 'Lotado',
-    selo: 'bg-info/10 text-info border-info/30',
+    selo: 'bg-info/10 text-info',
     fundo: 'bg-info/10',
     texto: 'text-info',
   },
   bloqueado: {
     rotulo: 'Bloqueado',
-    selo: 'bg-erro/10 text-erro border-erro/30',
+    selo: 'bg-erro/10 text-erro',
     fundo: 'bg-erro/10',
     texto: 'text-erro',
   },
@@ -74,7 +74,7 @@ export function SeloEstado({
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold',
+        'inline-flex min-h-5.5 items-center rounded-md px-1.5 text-xs font-medium',
         e.selo,
         className,
       )}

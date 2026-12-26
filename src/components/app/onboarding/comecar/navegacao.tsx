@@ -15,18 +15,18 @@ export function CabecalhoPasso({ passo }: { passo: number }) {
   return (
     <header className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2 text-sm">
-        <span className="text-muted-foreground font-semibold" data-testid="passo-onboarding">
+        <span className="text-muted-foreground font-medium" data-testid="passo-onboarding">
           Passo {passo} de {PASSOS_ONBOARDING.length}
         </span>
         <Link
           href="/app/leads"
-          className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+          className="text-muted-foreground hover:text-foreground denso:min-h-9 inline-flex min-h-11 items-center underline-offset-4 hover:underline"
         >
           Sair e terminar depois
         </Link>
       </div>
       <div
-        className="bg-muted h-2 overflow-hidden rounded-full"
+        className="bg-muted h-1 overflow-hidden rounded-full"
         role="progressbar"
         aria-valuenow={percentualProgresso(passo)}
         aria-valuemin={0}
@@ -38,7 +38,7 @@ export function CabecalhoPasso({ passo }: { passo: number }) {
           style={{ width: `${percentualProgresso(passo)}%` }}
         />
       </div>
-      <h1 className="text-2xl font-extrabold tracking-tight">{atual.titulo}</h1>
+      <h1 className="text-xl font-semibold tracking-[-0.02em]">{atual.titulo}</h1>
     </header>
   );
 }
@@ -75,7 +75,7 @@ export function RodapePasso({
       router.refresh();
     });
   return (
-    <div className="bg-background/95 fixed inset-x-0 bottom-0 z-20 border-t px-4 py-3 backdrop-blur">
+    <div className="bg-background fixed inset-x-0 bottom-0 z-20 border-t px-4 py-3">
       <div className="mx-auto flex max-w-xl items-center gap-2">
         {passo > 1 && (
           <Button

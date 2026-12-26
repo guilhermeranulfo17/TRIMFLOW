@@ -1,3 +1,4 @@
+import { buttonVariants } from '@/components/ui/button';
 import { CreditCard, ExternalLink, Lock } from 'lucide-react';
 import type { Metadata } from 'next';
 import { EmptyState } from '@/components/app/empty-state';
@@ -50,7 +51,7 @@ export default async function PlanoPage({
   const whatsapp = linkWhatsappVendas();
 
   return (
-    <div className="flex max-w-3xl flex-col gap-6">
+    <div className="flex flex-col gap-5">
       {pagamento === 'ok' && (
         <p
           className="rounded-card border-sucesso/30 bg-sucesso/10 text-sucesso border p-4 text-sm"
@@ -62,8 +63,8 @@ export default async function PlanoPage({
       )}
 
       <section className="bg-card rounded-card border p-4 sm:p-5" data-testid="situacao-plano">
-        <h2 className="flex items-center gap-2 text-lg font-bold">
-          <CreditCard className="text-primary-texto size-5" aria-hidden />
+        <h2 className="flex items-center gap-2 text-sm font-semibold">
+          <CreditCard className="text-muted-foreground size-4" aria-hidden />
           {rotuloPlano(t.situacao, dias)}
         </h2>
         <div className="text-muted-foreground mt-2 space-y-1 text-sm">
@@ -114,16 +115,16 @@ export default async function PlanoPage({
         {proxima?.link && (
           <a
             href={proxima.link}
-            className="bg-primary text-primary-foreground rounded-control mt-4 inline-flex min-h-11 items-center gap-2 px-4 font-semibold"
+            className={buttonVariants({ className: 'mt-4' })}
             data-testid="pagar-fatura"
           >
-            Pagar fatura <ExternalLink className="size-4" aria-hidden />
+            Pagar fatura <ExternalLink aria-hidden />
           </a>
         )}
       </section>
 
       <section className="bg-card rounded-card border p-4 sm:p-5">
-        <h2 className="mb-4 text-lg font-bold">
+        <h2 className="mb-4 text-sm font-semibold">
           {!aberta
             ? 'Assinar'
             : t.planos.every((p) => p.codigo === aberta.planoCodigo)
@@ -141,12 +142,7 @@ export default async function PlanoPage({
           <div className="text-muted-foreground space-y-3 text-sm" data-testid="cobranca-desligada">
             <p>A assinatura pelo painel ainda não está ligada. Fale com a gente para assinar.</p>
             {whatsapp && (
-              <a
-                href={whatsapp}
-                target="_blank"
-                rel="noopener"
-                className="bg-primary text-primary-foreground rounded-control inline-flex min-h-11 items-center px-4 font-semibold"
-              >
+              <a href={whatsapp} target="_blank" rel="noopener" className={buttonVariants()}>
                 Fale com a gente no WhatsApp
               </a>
             )}
@@ -156,7 +152,7 @@ export default async function PlanoPage({
 
       {t.faturas.length > 0 && (
         <section className="bg-card rounded-card border p-4 sm:p-5">
-          <h2 className="mb-3 text-lg font-bold">Faturas</h2>
+          <h2 className="mb-3 text-sm font-semibold">Faturas</h2>
           <ul className="divide-y" data-testid="lista-faturas">
             {t.faturas.map((f) => {
               const s = STATUS_FATURA[f.status] ?? STATUS_FATURA.pendente!;
@@ -169,13 +165,18 @@ export default async function PlanoPage({
                   {f.tipo === 'implantacao' && (
                     <span className="text-muted-foreground text-xs">Implantação</span>
                   )}
-                  <span className={cn('rounded-full px-2 py-0.5 text-xs font-semibold', s.classe)}>
+                  <span
+                    className={cn(
+                      'inline-flex min-h-5.5 items-center rounded-md px-1.5 text-xs font-medium',
+                      s.classe,
+                    )}
+                  >
                     {s.rotulo}
                   </span>
                   {f.link && (
                     <a
                       href={f.link}
-                      className="text-primary-texto ml-auto inline-flex min-h-11 items-center gap-1 font-semibold"
+                      className="text-primary-texto denso:min-h-9 ml-auto inline-flex min-h-11 items-center gap-1 font-medium"
                     >
                       {f.status === 'pendente' || f.status === 'vencida' ? 'Pagar' : 'Ver'}
                       <ExternalLink className="size-3.5" aria-hidden />
@@ -189,7 +190,7 @@ export default async function PlanoPage({
       )}
 
       <section className="bg-card rounded-card border p-4 sm:p-5">
-        <h2 className="mb-3 text-lg font-bold">Suporte</h2>
+        <h2 className="mb-3 text-sm font-semibold">Suporte</h2>
         <AcessoSuporte ate={t.suporteAte ? formatDataHora(t.suporteAte, t.fuso) : null} />
       </section>
 

@@ -7,7 +7,7 @@ import { useState, useTransition } from 'react';
 import { PendenteLink } from '@/components/app/pendente-link';
 import { useToast } from '@/components/app/toast';
 import { IconeWhatsApp } from '@/components/publico/icone-whatsapp';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -33,7 +33,7 @@ import {
  */
 
 const ACAO =
-  'rounded-control inline-flex min-h-11 items-center justify-center gap-2 border px-4 text-sm font-semibold transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-50';
+  'rounded-control inline-flex min-h-11 denso:min-h-9 items-center justify-center gap-2 border px-4 text-sm font-medium transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-50';
 
 export function AcoesContrato(p: {
   id: string;
@@ -92,7 +92,7 @@ export function AcoesContrato(p: {
   return (
     <section
       aria-label="Ações do contrato"
-      className="bg-card rounded-card flex flex-col gap-3 border p-4"
+      className="flex flex-col gap-3"
       data-testid="acoes-contrato"
     >
       {link && (
@@ -100,7 +100,7 @@ export function AcoesContrato(p: {
           className="bg-sucesso/10 border-sucesso/30 rounded-control flex flex-col gap-2 border p-3"
           data-testid="link-novo"
         >
-          <p className="text-sm font-semibold">
+          <p className="text-sm font-medium">
             Link novo pronto (vale até {formatData(link.expiraEm)}). O anterior parou de abrir.
           </p>
           <p className="truncate text-sm" title={link.link}>
@@ -108,7 +108,7 @@ export function AcoesContrato(p: {
               href={link.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary-texto font-semibold underline-offset-2 hover:underline"
+              className="text-primary-texto font-medium underline-offset-2 hover:underline"
               data-testid="link-contrato"
             >
               {link.link.replace(/^https?:\/\//, '')}
@@ -120,7 +120,7 @@ export function AcoesContrato(p: {
                 href={link.linkWhatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-primary text-primary-foreground hover:bg-primary-hover inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-4 text-sm font-bold"
+                className={buttonVariants({ className: 'flex-1' })}
               >
                 <IconeWhatsApp />
                 Lembrar pelo WhatsApp
@@ -139,7 +139,7 @@ export function AcoesContrato(p: {
           // download: nada de <Link> (o prefetch baixaria o PDF)
           <a
             href={`/app/contratos/${p.id}/pdf`}
-            className="bg-primary text-primary-foreground hover:bg-primary-hover inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold"
+            className={buttonVariants()}
             data-testid="baixar-pdf-contrato"
           >
             <Download className="size-4" aria-hidden />
@@ -194,10 +194,10 @@ export function AcoesContrato(p: {
               guardado como cancelado.
             </DialogDescription>
           </DialogHeader>
-          <label className="text-sm font-semibold">
+          <label className="text-sm font-medium">
             Motivo (opcional, só o buffet vê)
             <input
-              className="rounded-control border-input bg-background focus-visible:ring-ring/50 mt-1 block h-11 w-full border px-3 text-base font-normal focus-visible:ring-[3px] focus-visible:outline-none"
+              className="rounded-control border-input bg-card focus-visible:ring-ring/50 denso:h-9 mt-1 block h-11 w-full border px-3 text-base font-normal focus-visible:ring-[3px] focus-visible:outline-none md:text-sm"
               value={motivo}
               maxLength={300}
               onChange={(e) => setMotivo(e.target.value)}
@@ -237,7 +237,7 @@ export function VerCpf({ id }: { id: string }) {
   const [pendente, iniciar] = useTransition();
   if (cpf) {
     return (
-      <span className="font-semibold tabular-nums" data-testid="cpf-completo">
+      <span className="font-medium tabular-nums" data-testid="cpf-completo">
         {cpf}
       </span>
     );
@@ -245,7 +245,7 @@ export function VerCpf({ id }: { id: string }) {
   return (
     <button
       type="button"
-      className="text-primary-texto inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline-offset-2 hover:underline"
+      className="text-primary-texto denso:min-h-9 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline-offset-2 hover:underline"
       onClick={() =>
         iniciar(async () => {
           const r = await verCpfContrato(id);

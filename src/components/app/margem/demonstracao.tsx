@@ -50,32 +50,32 @@ export function DemonstracaoMargem() {
       data-testid="demonstracao"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="titulo-demo" className="font-bold">
+        <h2 id="titulo-demo" className="text-sm font-semibold">
           Demonstração
         </h2>
-        <span className="rounded-full border px-2.5 py-0.5 text-xs font-semibold">
+        <span className="bg-muted text-muted-foreground inline-flex min-h-5.5 items-center rounded-md px-1.5 text-xs font-medium">
           Dados fictícios
         </span>
       </div>
       <p className="text-muted-foreground mt-1 text-sm">Uma festa de exemplo com 60 convidados.</p>
-      <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+      <dl className="mt-4 grid gap-x-10 gap-y-2 text-sm sm:grid-cols-2">
         {linhas.map(([rotulo, v]) => (
           <div key={rotulo} className="flex justify-between gap-3 border-b pb-2">
             <dt className="text-muted-foreground">{rotulo}</dt>
-            <dd className="text-right font-semibold whitespace-nowrap tabular-nums">
+            <dd className="text-right font-medium whitespace-nowrap tabular-nums">
               {formatBRL(v)}
             </dd>
           </div>
         ))}
         <div className="flex justify-between gap-3 border-b pb-2">
           <dt className="text-muted-foreground">Margem de contribuição prevista</dt>
-          <dd className="text-right font-semibold whitespace-nowrap tabular-nums">
+          <dd className="text-right font-medium whitespace-nowrap tabular-nums">
             {formatBRL(r.margemPrevistaCentavos)} ({formatBp(r.margemPrevistaBp ?? 0)})
           </dd>
         </div>
         <div className="flex justify-between gap-3 border-b pb-2">
           <dt className="text-muted-foreground">Margem de contribuição realizada</dt>
-          <dd className="text-right font-semibold whitespace-nowrap tabular-nums">
+          <dd className="text-right font-medium whitespace-nowrap tabular-nums">
             {formatBRL(r.margemRealizadaCentavos ?? 0)} ({formatBp(r.margemRealizadaBp ?? 0)})
           </dd>
         </div>
