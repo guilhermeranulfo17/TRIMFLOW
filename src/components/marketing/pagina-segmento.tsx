@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { codigoPlanoVigente } from '@/domain/cobranca/limites';
@@ -18,7 +18,8 @@ import {
 } from '@/domain/marketing';
 import { siteUrl } from '@/server/env';
 import { carregarPrecosVitrine } from '@/server/marketing/carregar';
-import { BotaoTeste } from './ctas';
+import { BOTAO_LANDING_CONTORNO, BotaoTeste } from './ctas';
+import { PainelDeExemplo } from './maquetes';
 import { RastreioLanding } from './rastreio';
 import {
   Cabecalho,
@@ -65,7 +66,7 @@ function whatsappVendas(): string | null {
 
 function TopoSegmento({ p }: { p: PaginaSegmento }) {
   return (
-    <section className="px-5 pt-8 pb-16 md:pt-12 md:pb-24" aria-labelledby="titulo-topo">
+    <section className="overflow-hidden px-5 pt-8 md:px-8 md:pt-12" aria-labelledby="titulo-topo">
       <div className="mx-auto max-w-6xl">
         <nav aria-label="Você está em" className="text-sm text-white/60">
           <ol className="flex flex-wrap items-center gap-1">
@@ -84,37 +85,29 @@ function TopoSegmento({ p }: { p: PaginaSegmento }) {
         </nav>
         <h1
           id="titulo-topo"
-          className="ld-titulo mt-6 max-w-4xl text-[clamp(2.6rem,9vw,5rem)]"
+          className="ld-titulo mt-10 max-w-4xl text-[clamp(2.5rem,9vw,4.5rem)] md:mt-16"
           data-testid="titulo-segmento"
         >
           {p.h1}
         </h1>
-        <p className="mt-5 max-w-2xl text-lg text-white/80 md:text-xl">{p.abertura}</p>
-        <div className="mt-8 flex max-w-md flex-col gap-3 lg:max-w-none lg:flex-row">
-          <BotaoTeste className="w-full lg:w-auto">
-            Testar grátis por {DIAS_TESTE_GRATIS} dias
-          </BotaoTeste>
-          <Link
-            href="/#demonstracao"
-            className="inline-flex min-h-14 items-center justify-between gap-4 rounded-[1.75rem] border border-white/25 px-6 py-4 text-base font-bold text-white transition-colors hover:bg-white/10 lg:w-auto"
-          >
-            <span>Montar um orçamento de exemplo</span>
-            <ArrowRight className="size-5 shrink-0" aria-hidden />
+        <p className="mt-6 max-w-2xl text-lg text-white/70 md:text-xl">{p.abertura}</p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <BotaoTeste>Testar grátis por {DIAS_TESTE_GRATIS} dias</BotaoTeste>
+          <Link href="/#demonstracao" className={BOTAO_LANDING_CONTORNO}>
+            Montar um orçamento de exemplo
           </Link>
         </div>
-        <div className="mt-8">
-          <p className="text-sm font-semibold text-white/60">Já vem com modelo pronto para</p>
-          <ul className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-8 pb-14 md:pb-16">
+          <p className="text-white/60">Já vem com modelo pronto para</p>
+          <ul className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1">
             {p.festas.map((f) => (
-              <li
-                key={f}
-                className="rounded-full border border-white/15 px-4 py-2 text-sm font-semibold"
-              >
+              <li key={f} className="font-medium">
                 {f}
               </li>
             ))}
           </ul>
         </div>
+        <PainelDeExemplo className="hidden h-96 rounded-t-xl border-b-0 md:flex" />
       </div>
     </section>
   );
@@ -123,21 +116,18 @@ function TopoSegmento({ p }: { p: PaginaSegmento }) {
 function FeitoParaSegmento({ p }: { p: PaginaSegmento }) {
   return (
     <section
-      className="border-y border-white/10 px-5 py-16 md:py-24"
+      className="border-y border-white/10 px-5 py-20 md:px-8 md:py-32"
       aria-labelledby="titulo-feito-para"
       data-testid="recursos-segmento"
     >
       <div className="mx-auto max-w-6xl">
-        <h2 id="titulo-feito-para" className="ld-titulo max-w-3xl text-[2.2rem] md:text-5xl">
+        <h2 id="titulo-feito-para" className="ld-titulo max-w-3xl text-[2.25rem] md:text-[3.5rem]">
           Feito para quem trabalha com {p.rotulo.toLowerCase()}
         </h2>
-        <ul className="mt-10 grid gap-4 md:grid-cols-2">
+        <ul className="mt-10 grid gap-x-10 md:mt-16 md:grid-cols-2">
           {p.recursos.map((r) => (
-            <li key={r.titulo} className="rounded-[1.75rem] border border-white/10 p-6">
-              <h3 className="flex items-center gap-2 text-lg font-bold">
-                <Check className="size-5 shrink-0 text-[var(--ld-limao)]" aria-hidden />
-                {r.titulo}
-              </h3>
+            <li key={r.titulo} className="border-t border-white/10 py-7">
+              <h3 className="text-xl font-semibold tracking-[-0.015em]">{r.titulo}</h3>
               <p className="mt-2 text-white/70">{r.texto}</p>
             </li>
           ))}
